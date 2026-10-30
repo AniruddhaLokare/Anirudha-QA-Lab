@@ -227,3 +227,101 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 .qa-tour-active .reveal{opacity:1!important;transform:none!important}
 .qa-tour-highlight{outline:2px solid rgba(94,224,241,.6);outline-offset:-3px}
 @media(max-width:600px){#qaTourPanel{font-size:11px}#qaTourPanel button{padding:5px 7px}}
+
+/* ===== Dedicated Playwright showcase (isolated pw- classes) ===== */
+#playwrightLab{scroll-margin-top:85px;padding:72px 0 64px}
+#playwrightLab .pw-eyebrow{font:700 11px/1.6 system-ui,sans-serif;letter-spacing:2px;color:#70e7e0;margin-bottom:14px}
+#playwrightLab .pw-header{display:flex;align-items:end;justify-content:space-between;gap:22px;flex-wrap:wrap;margin-bottom:26px}
+#playwrightLab .pw-header h2{font-size:clamp(32px,4.3vw,58px);line-height:1.12;margin:0 0 12px;color:#f0f8ff}
+#playwrightLab .pw-header h2 span{color:#65e7d5}
+#playwrightLab .pw-header p{max-width:690px;color:#9db6c7;font-size:14px;line-height:1.8;margin:0}
+#playwrightLab .pw-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+#playwrightLab .pw-metrics>div,#playwrightLab .pw-panel,#playwrightLab .pw-footer{background:linear-gradient(145deg,rgba(16,38,54,.97),rgba(8,20,33,.96));border:1px solid #24475a;border-radius:15px;box-shadow:0 12px 35px #0002}
+#playwrightLab .pw-metrics>div{padding:19px 20px}
+#playwrightLab .pw-metrics b{font:800 clamp(26px,3vw,40px)/1.1 system-ui;color:#e8fbff;display:block}
+#playwrightLab .pw-metrics b span{color:#5d9cae;font-size:.52em}
+#playwrightLab .pw-metrics small{display:block;font-size:10px;letter-spacing:1.1px;color:#91adbf;margin-top:9px}
+#playwrightLab .pw-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+#playwrightLab .pw-panel{padding:23px;min-width:0}
+#playwrightLab .pw-panel-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#e5f7ff;font-size:11px;font-weight:800;letter-spacing:1px;margin-bottom:23px}
+#playwrightLab .pw-tag{font-size:9px;color:#8ab8ca;background:#123042;border:1px solid #2b596c;border-radius:30px;padding:5px 9px}
+#playwrightLab .pw-live-dot{display:inline-block;width:7px;height:7px;background:#5de8ba;border-radius:50%;margin-right:7px;box-shadow:0 0 10px #5de8ba}
+#playwrightLab .pw-actions{display:flex;gap:8px;flex-wrap:wrap}
+#playwrightLab .pw-actions button,#playwrightLab .pw-steps button{border:1px solid #366079;background:#153348;color:#d9f5ff;border-radius:9px;padding:12px 14px;font:700 12px system-ui;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+#playwrightLab .pw-actions button:first-child{background:#146f70;border-color:#26ada5;color:white}
+#playwrightLab .pw-actions button:nth-child(2){border-color:#99505b;color:#ffc6ce}
+#playwrightLab .pw-actions button:hover,#playwrightLab .pw-steps button:hover{background:#20506a;transform:translateY(-1px)}
+#playwrightLab button:focus-visible,#playwrightLab a:focus-visible{outline:2px solid #79efff;outline-offset:3px}
+#playwrightLab button:disabled{opacity:.5;cursor:wait;transform:none}
+#playwrightLab .pw-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:20px 0}
+#playwrightLab .pw-counts>div{background:#0b2232;border:1px solid #23485b;border-radius:10px;text-align:center;padding:15px 5px}
+#playwrightLab .pw-counts strong{display:block;font:800 27px system-ui;color:#dff8ff}
+#playwrightLab .pw-counts>div:nth-child(2) strong{color:#5ae6b3}
+#playwrightLab .pw-counts>div:nth-child(3) strong{color:#ff8997}
+#playwrightLab .pw-counts>div:nth-child(4) strong{color:#ffd27e}
+#playwrightLab .pw-counts span{display:block;font:700 9px system-ui;color:#87a9ba;letter-spacing:1px;margin-top:4px}
+#playwrightLab .pw-progress{height:6px;border-radius:9px;background:#244154;overflow:hidden;margin-bottom:16px}
+#playwrightLab .pw-progress div{height:100%;width:100%;background:linear-gradient(90deg,#3daec5,#5ce5b5);transition:width .3s}
+#playwrightLab .pw-console{min-height:205px;max-height:205px;overflow:auto;background:#061521;border:1px solid #1e3b4e;border-radius:10px;padding:15px;color:#b1e8d8;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.8 Consolas,monospace}
+#playwrightLab .pw-disclaimer{font-size:11px;color:#819fb1;margin:12px 0 0}
+#playwrightLab .pw-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#playwrightLab .pw-steps button{text-align:left;font-size:10px;color:#5ec9d6}
+#playwrightLab .pw-steps button b{display:block;color:#dff4ff;font-size:12px;margin-top:5px}
+#playwrightLab .pw-steps button.active{border-color:#54c9d0;background:#1b4555}
+#playwrightLab .pw-detail{background:#0a2333;border:1px solid #285469;border-radius:10px;padding:19px;margin-top:15px;min-height:118px}
+#playwrightLab .pw-detail strong{color:#76eee2;font-size:15px}
+#playwrightLab .pw-detail p{font-size:12px;color:#a9c3d2;line-height:1.75;margin:9px 0 0}
+#playwrightLab .pw-ci{display:flex;flex-direction:column;gap:8px;margin-top:18px;padding-top:17px;border-top:1px solid #23465a}
+#playwrightLab .pw-ci span{font-size:10px;color:#5fe2ac;letter-spacing:1px;font-weight:700}
+#playwrightLab .pw-ci b{font-size:13px;color:#e4f5fa}
+#playwrightLab .pw-ci a{font-size:12px;color:#79d9ec;text-decoration:underline;text-underline-offset:3px}
+#playwrightLab .pw-footer{margin-top:16px;padding:21px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+#playwrightLab .pw-footer b{color:#dff8ff;font-size:14px}
+#playwrightLab .pw-footer p{color:#9bb7c8;font-size:12px;line-height:1.7;max-width:760px;margin:8px 0 0}
+#playwrightLab .pw-footer code{color:#82e8ce}
+@media(max-width:850px){#playwrightLab .pw-layout{grid-template-columns:1fr}}
+@media(max-width:560px){#playwrightLab{padding:44px 0}#playwrightLab .pw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#playwrightLab .pw-panel{padding:15px}#playwrightLab .pw-counts strong{font-size:22px}#playwrightLab .pw-actions button{flex:1 1 44%;padding:11px 6px}#playwrightLab .pw-header h2{font-size:34px}}
+
+
+/* Combined QA Engineering Workflow: compact vertical explorer */
+.workflow-shell{padding:22px;overflow:hidden}.workflow-tabs{display:flex;gap:10px;padding:5px;border:1px solid #203746;border-radius:12px;background:#09131c;width:fit-content;max-width:100%;margin-bottom:20px}.workflow-tab{background:transparent;border:0;border-radius:9px;color:#9bb6c6;padding:13px 18px;cursor:pointer;font-weight:800;font-size:13px}.workflow-tab.active{background:linear-gradient(125deg,#123b52,#164d63);color:#d7f8ff;box-shadow:0 0 20px #49d9ff22}.workflow-tab:focus-visible,.workflow-step:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.workflow-panel[hidden]{display:none!important}.workflow-intro{color:var(--muted);font-size:13px;margin:0 0 20px;line-height:1.6}.workflow-layout{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(260px,1.1fr);gap:22px;align-items:start}.workflow-layout .arch,.workflow-layout .bugline{display:flex;flex-direction:column;gap:8px;max-width:none;margin:0;max-height:345px;overflow-y:auto;padding:3px 9px 3px 3px;scrollbar-color:#27546a transparent}.workflow-step{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:#0a151e;color:#b4c9d6;border:1px solid #203949;border-radius:10px;padding:12px 14px;cursor:pointer;min-height:52px;transition:background .2s,border-color .2s,transform .2s}.workflow-step:hover{border-color:#40839b;transform:translateX(3px)}.workflow-step.selected{border-color:var(--cyan);background:#102b3a;color:#fff}.workflow-number{font:700 11px ui-monospace,monospace;color:var(--cyan)}.workflow-name{font-size:12px;font-weight:750;flex:1}.workflow-chevron{color:var(--cyan);font-size:23px}.workflow-detail{border:1px solid #214154;border-radius:12px;background:radial-gradient(circle at 100% 0%,#12374b,#0a131c 70%);padding:28px;min-height:270px;display:flex;flex-direction:column;justify-content:center}.workflow-detail-label{font:11px ui-monospace,monospace;color:var(--cyan);letter-spacing:.14em}.workflow-detail h3{font-size:25px;margin:15px 0 10px}.workflow-detail p{color:#afc3d0;font-size:14px;line-height:1.8;margin:0}.workflow-detail-foot{border-top:1px solid #214154;margin-top:24px;padding-top:14px;color:var(--green);font:11px ui-monospace,monospace}@media(max-width:700px){.workflow-shell{padding:15px}.workflow-tabs{width:100%}.workflow-tab{flex:1;padding:12px 8px;font-size:11px}.workflow-layout{grid-template-columns:1fr;gap:14px}.workflow-layout .arch,.workflow-layout .bugline{max-height:215px}.workflow-detail{min-height:170px;padding:20px}.workflow-detail h3{font-size:21px}}
+
+/* Compact featured Playwright showcase: architecture belongs to QA Engineering Workflow. */
+#playwrightLab .pw-layout{display:block;max-width:100%}
+#playwrightLab .pw-layout>.pw-panel{width:100%}
+#playwrightLab .pw-ci-feature{margin-top:18px;padding:18px 22px;border:1px solid #285469;border-radius:14px;background:linear-gradient(110deg,#102e3c,#102339);display:flex;flex-direction:row;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+#playwrightLab .pw-ci-feature a{white-space:normal}
+
+
+/* ===== Playwright showcase refinement: match portfolio cards and conserve height ===== */
+#playwrightLab{padding:55px 0 56px}
+#playwrightLab .pw-eyebrow{font:700 11px/1.6 ui-monospace,monospace;letter-spacing:1.5px;color:var(--cyan);margin-bottom:13px}
+#playwrightLab .pw-header{margin-bottom:22px}
+#playwrightLab .pw-header h2{font-size:clamp(30px,3.5vw,46px)}
+#playwrightLab .pw-header h2 span{color:var(--cyan)}
+#playwrightLab .pw-header p{color:var(--muted)}
+#playwrightLab .pw-metrics{gap:10px;margin-bottom:12px}
+#playwrightLab .pw-metrics>div{padding:15px 17px;background:var(--panel);border-color:var(--line);border-radius:12px;box-shadow:none}
+#playwrightLab .pw-metrics b{font-size:clamp(25px,2.6vw,35px)}
+#playwrightLab .pw-panel{background:linear-gradient(160deg,#0e1721,#09121b);border:1px solid var(--line);border-radius:15px;box-shadow:none;padding:21px}
+#playwrightLab .pw-panel-top{margin-bottom:16px}
+#playwrightLab .pw-counts{margin:14px 0}
+#playwrightLab .pw-counts>div{padding:11px 5px;background:#0a141e;border-color:#1c3544}
+#playwrightLab .pw-console{min-height:140px;max-height:170px}
+#playwrightLab .pw-resource-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px;align-items:stretch}
+#playwrightLab .pw-resource-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:22px 24px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(155deg,#101923,#0a1119);transition:border-color .2s ease,transform .2s ease}
+#playwrightLab .pw-resource-card:hover{border-color:#36758c;transform:translateY(-2px)}
+#playwrightLab .pw-resource-label{display:flex;align-items:center;gap:9px;font:800 10px ui-monospace,monospace;letter-spacing:1.2px;color:var(--cyan)}
+#playwrightLab .pw-resource-ci .pw-resource-label{color:var(--green)}
+#playwrightLab .pw-resource-icon{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#133a3b;border:1px solid #236c69;font-size:14px}
+#playwrightLab .pw-resource-guide .pw-resource-icon{background:#123147;border-color:#285d79}
+#playwrightLab .pw-resource-card h3{font-size:19px;line-height:1.3;color:var(--text);margin:14px 0 6px}
+#playwrightLab .pw-resource-card p{font-size:12px;line-height:1.65;color:#9cb1c0;margin:0 0 15px;max-width:460px}
+#playwrightLab .pw-resource-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;margin-bottom:17px}
+#playwrightLab .pw-resource-meta span{font:700 10px ui-monospace,monospace;color:#8ce7bd;border:1px solid #285444;background:#0b231e;padding:6px 8px;border-radius:6px}
+#playwrightLab .pw-command{font:12px ui-monospace,monospace;color:#9be9da;background:#07111b;border:1px solid #20394a;padding:10px 12px;border-radius:8px;margin-top:auto;margin-bottom:13px;overflow-wrap:anywhere}
+#playwrightLab .pw-command span{color:var(--green);margin-right:7px}
+#playwrightLab .pw-resource-link{align-self:flex-start;font-size:12px;font-weight:750;color:var(--cyan);text-decoration:none;border-bottom:1px solid #376a7c;padding-bottom:3px}
+#playwrightLab .pw-resource-link:hover{color:#b6f2ff;border-color:currentColor}
+@media(max-width:700px){#playwrightLab .pw-resource-grid{grid-template-columns:1fr}#playwrightLab .pw-resource-card{padding:19px}#playwrightLab .pw-header{align-items:start}#playwrightLab .pw-header .btn{width:auto}}
+@media(prefers-reduced-motion:reduce){#playwrightLab .pw-resource-card{transition:none}#playwrightLab .pw-resource-card:hover{transform:none}}

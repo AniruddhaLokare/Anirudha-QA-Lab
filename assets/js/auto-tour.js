@@ -10,10 +10,9 @@
     {name:'CI/CD Pipeline',find:'04 / CI/CD',duration:6500},
     {name:'Meet the QA Crew',selector:'#characters',duration:8500},
     {name:'Featured Projects',selector:'#projects',duration:6500},
-    {name:'Framework Architecture',selector:'#framework',duration:6500},
-    {name:'Defect Lifecycle',find:'08 / DEFECT LIFECYCLE',duration:6500},
-    {name:'Interactive Automation Lab',selector:'#automationLab',duration:9000},
+    {name:'QA Engineering Workflow',selector:'#framework',duration:8000},
     {name:'Interactive Test Simulation (Demo)',selector:'#realTestingLab',duration:7500},
+    {name:'Playwright Automation Lab Showcase',selector:'#playwrightLab',duration:9000},
     {name:'Connect & Download Resume',selector:'#contact',duration:6500}
   ];
   const findStage = s => s.selector ? document.querySelector(s.selector) :
