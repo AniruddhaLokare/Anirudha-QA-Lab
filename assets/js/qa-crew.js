@@ -63,7 +63,13 @@
         ()=>exchange('Astra','Hunter, UI checks are ready. Please cover the negative paths.','Hunter','Got it. I will reproduce and document anything suspicious.'),
         ()=>exchange('Pixel','Astra, CI/CD is healthy and the regression slot is ready.','Astra','Perfect. I will hand over after smoke validation.'),
         async()=>{think('Reviewing coverage and risk before the next execution...');await wait(2500);anchorBubble('Hunter','I am checking the previous failure pattern too.',2200)},
-        ()=>exchange('Hunter','Pixel, the defect is verified. Can you prepare the retest run?','Pixel','Yes. I will trigger regression after the corrected build arrives.')
+        ()=>exchange('Hunter','Pixel, the defect is verified. Can you prepare the retest run?','Pixel','Yes. I will trigger regression after the corrected build arrives.'),
+        ()=>exchange('Astra','Hunter, the Booking API CRUD suite is ready for review.','Hunter','I will validate GET, POST, PUT and DELETE responses with Playwright assertions.'),
+        ()=>exchange('Ani','Hunter, how are protected API requests authenticated?','Hunter','AuthClient generates a token before authenticated booking operations.'),
+        ()=>exchange('Hunter','Astra, the API returned an unexpected status code.','Astra','Let us check status and response-body assertions, then capture the failure.'),
+        ()=>exchange('Ani','How do we keep booking test data isolated?','Hunter','We use dynamic booking data and try/finally cleanup after each scenario.'),
+        ()=>exchange('Pixel','GitHub Actions is running the API automation workflow.','Astra','Great! We can review the actual execution logs and Playwright report.'),
+        ()=>exchange('Ani','Hunter, have we covered negative API scenarios?','Hunter','Yes, invalid booking IDs and authentication failures are part of the checks.')
        ];
        await scenes[Math.floor(Math.random()*scenes.length)]();
      }

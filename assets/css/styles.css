@@ -325,3 +325,74 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 #playwrightLab .pw-resource-link:hover{color:#b6f2ff;border-color:currentColor}
 @media(max-width:700px){#playwrightLab .pw-resource-grid{grid-template-columns:1fr}#playwrightLab .pw-resource-card{padding:19px}#playwrightLab .pw-header{align-items:start}#playwrightLab .pw-header .btn{width:auto}}
 @media(prefers-reduced-motion:reduce){#playwrightLab .pw-resource-card{transition:none}#playwrightLab .pw-resource-card:hover{transform:none}}
+
+/* API Automation Lab — scoped to preserve the existing portfolio design */
+#apiAutomationLab{scroll-margin-top:85px}#apiAutomationLab .section-head{align-items:end;gap:20px;flex-wrap:wrap}#apiAutomationLab h2 span{color:var(--green)}
+#apiAutomationLab .api-lab-intro{color:var(--muted);font-size:14px;line-height:1.8;max-width:800px;margin:0 0 22px}
+#apiAutomationLab .api-lab-panel{background:linear-gradient(160deg,#0e1721,#09121b);border:1px solid var(--line);border-radius:15px;padding:23px}
+#apiAutomationLab .api-lab-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;color:#e5f7ff;font:800 11px system-ui;letter-spacing:1px;margin-bottom:20px}
+#apiAutomationLab .api-lab-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#8094a5;margin-right:7px}#apiAutomationLab .api-lab-dot.live{background:var(--green);box-shadow:0 0 12px var(--green)}
+#apiAutomationLab #apiFetchState{color:var(--muted);font-weight:500;letter-spacing:0}
+#apiAutomationLab .api-lab-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#apiAutomationLab .api-lab-metrics>div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+#apiAutomationLab .api-lab-metrics small{display:block;font-size:10px;color:#91adbf;letter-spacing:1px;margin-bottom:10px}
+#apiAutomationLab .api-lab-metrics strong{display:block;color:#e8fbff;font-size:clamp(15px,2vw,22px);overflow-wrap:anywhere}
+#apiAutomationLab .api-lab-info{margin:16px 0;background:#07121b;border:1px solid var(--line);border-radius:10px;padding:16px;color:#b3cbd8;font:12px/1.8 ui-monospace,monospace;overflow-wrap:anywhere}
+#apiAutomationLab .api-lab-actions{display:flex;flex-wrap:wrap;gap:10px}#apiAutomationLab .api-lab-actions .btn{cursor:pointer;text-align:center}
+#apiAutomationLab .api-lab-note{font-size:11px;color:var(--muted);line-height:1.8;margin:18px 0 0}
+@media(max-width:680px){#apiAutomationLab .api-lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}#apiAutomationLab .api-lab-panel{padding:15px}#apiAutomationLab .api-lab-actions .btn{width:100%}}
+
+/* Screenshot-matched API Automation Lab; scoped so all other sections remain unchanged */
+#apiAutomationLab .api-lab-heading{align-items:center;margin-bottom:40px}
+#apiAutomationLab .api-lab-heading h2{font-size:clamp(34px,4vw,48px);margin:0 0 12px}
+#apiAutomationLab .api-lab-subtitle{color:#8ba9c3;font-size:14px;line-height:1.9;margin:0}
+#apiAutomationLab .api-repo-btn{font-size:12px;white-space:nowrap}
+#apiAutomationLab .api-explorer-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:18px}
+#apiAutomationLab .api-explorer-card,#apiAutomationLab .api-code-card{background:linear-gradient(130deg,#101e2e,#101b2b);border:1px solid #29465e;border-radius:16px;min-width:0;overflow:hidden}
+#apiAutomationLab .api-explorer-card{padding:30px 19px 20px}
+#apiAutomationLab .api-explorer-card h3{font-size:20px;color:#f0f7ff;margin:12px 0 24px}
+#apiAutomationLab .api-explorer-card p{font-size:14px;color:#b2cce4;line-height:1.8;margin:0 0 14px}
+#apiAutomationLab .api-method-tabs{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+#apiAutomationLab .api-method-tabs button{background:#1b344a;color:#c5e2f6;border:1px solid #375770;border-radius:8px;padding:9px 16px;cursor:pointer;font:600 13px system-ui}
+#apiAutomationLab .api-method-tabs button.active{background:#096f60;border-color:#30dcac;color:#fff}
+#apiAutomationLab .api-method-tabs button:focus-visible,#apiAutomationLab .api-code-toolbar button:focus-visible{outline:2px solid #5bdff1;outline-offset:2px}
+#apiAutomationLab .api-endpoint{display:flex;align-items:center;gap:10px;min-width:0;background:#071525;border-radius:10px;padding:17px 15px;margin:10px 0 23px;font:700 12px ui-monospace,monospace}
+#apiAutomationLab .api-endpoint strong{color:#4af0c6;font-size:15px}
+#apiAutomationLab .api-endpoint code{color:#d4e6ff;overflow-wrap:anywhere}
+#apiAutomationLab .api-endpoint small{margin-left:auto;color:#56f4b5;white-space:nowrap;font-size:11px}
+#apiAutomationLab .api-explorer-card h4{font-size:15px;color:#f4f7ff;margin:0 0 22px}
+#apiAutomationLab .api-assertion-tags{display:flex;flex-wrap:wrap;gap:9px}
+#apiAutomationLab .api-assertion-tags span{font:11px/1.4 ui-monospace,monospace;color:#9ff2df;background:#0d1e2d;border:1px solid #35546c;padding:9px 10px;border-radius:7px}
+#apiAutomationLab .api-code-card{display:flex;flex-direction:column}
+#apiAutomationLab .api-code-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#1d3148;padding:13px 17px;font-size:11px;color:#d4eaff}
+#apiAutomationLab .api-code-toolbar button{background:#155348;color:#e6fff7;border:1px solid #4d9c86;border-radius:7px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+#apiAutomationLab .api-code-card pre{margin:0;padding:30px 20px;overflow:auto;flex:1;min-height:305px;color:#64f5d5;font:11px/1.95 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+#apiAutomationLab .api-ci-card{border:1px solid #29465e;border-radius:15px;padding:25px 16px 18px;margin-top:12px;background:#050a10}
+#apiAutomationLab .api-ci-card h3{font-size:18px;margin:9px 0 22px;color:#f1f7ff}
+#apiAutomationLab .api-ci-layout{display:grid;grid-template-columns:1.25fr .9fr;gap:24px;align-items:start}
+#apiAutomationLab .api-ci-layout p{color:#93b6d1;font-size:14px;line-height:1.85;margin:0 0 14px}
+#apiAutomationLab .api-ci-layout p code{color:#67f0d5;font-size:12px}
+#apiAutomationLab .api-ci-links{display:flex;gap:6px;flex-wrap:wrap;font-size:13px;color:#91b6d2}
+#apiAutomationLab .api-ci-links a{color:#91c8ef;text-decoration:none}
+#apiAutomationLab .api-ci-commands{display:flex;gap:8px;flex-wrap:wrap;padding-top:6px;align-content:start}
+#apiAutomationLab .api-ci-commands code{font:11px ui-monospace,monospace;background:#172d42;color:#66efd0;padding:11px 10px;border-radius:7px}
+#apiAutomationLab .api-live-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:11px}
+#apiAutomationLab .api-live-label{border:1px solid #34536b;background:#152637;border-radius:5px;padding:4px 6px;color:#f1f7ff}
+#apiAutomationLab .api-live-row strong{background:#25384a;color:#e3f0ff;padding:5px 8px;border-radius:4px;font-size:11px}
+#apiAutomationLab #apiFetchState{font-size:11px}
+#apiAutomationLab .api-live-details{display:flex;gap:12px;flex-wrap:wrap;margin-top:11px;color:#8faac1;font:11px/1.6 ui-monospace,monospace}
+#apiAutomationLab .api-live-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#apiAutomationLab .api-live-actions a,#apiAutomationLab .api-live-actions button{color:#8bcdf2;font-size:12px;background:none;border:0;padding:0;text-decoration:none;cursor:pointer}
+#apiAutomationLab .api-live-note{font-size:10px;line-height:1.6;color:#7895a9;margin:12px 0 0}
+@media(max-width:800px){#apiAutomationLab .api-explorer-grid,#apiAutomationLab .api-ci-layout{grid-template-columns:1fr}#apiAutomationLab .api-lab-heading{align-items:flex-start}#apiAutomationLab .api-code-card pre{min-height:240px}#apiAutomationLab .api-ci-layout{gap:8px}}
+@media(max-width:500px){#apiAutomationLab .api-explorer-card{padding:20px 14px}#apiAutomationLab .api-endpoint{flex-wrap:wrap}#apiAutomationLab .api-endpoint small{margin-left:0}#apiAutomationLab .api-code-card pre{padding:16px 12px;font-size:10px}#apiAutomationLab .api-ci-card{padding:18px 13px}#apiAutomationLab .api-repo-btn{white-space:normal}}
+
+/* Compact simulation inside the existing workflow tab explorer */
+#panelSimulation .qa-live{margin:0;max-width:none;padding:15px;border-radius:12px;background:#09131c}
+#panelSimulation .qa-live-top h2{font-size:19px;margin:0}
+#panelSimulation .qa-live-top p{font-size:12px;max-width:650px}
+#panelSimulation .qa-grid{gap:12px;margin-top:14px}
+#panelSimulation .qa-tests,#panelSimulation .qa-defect{min-width:0}
+#panelSimulation .qa-log{max-height:125px;overflow-y:auto;font-size:11px}
+#panelSimulation .qa-run-btn{padding:10px 14px;font-size:12px}
+@media(max-width:700px){.workflow-tabs{flex-wrap:wrap;width:100%}.workflow-tab{flex:1 1 42%}#panelSimulation .qa-live{padding:10px}#panelSimulation .qa-live-top{align-items:flex-start}}

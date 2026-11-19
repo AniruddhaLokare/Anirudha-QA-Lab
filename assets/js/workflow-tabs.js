@@ -1,7 +1,7 @@
 /* Compact, keyboard-accessible QA workflow explorer. Uses existing portfolio data. */
 (() => {
  const tabs=[...document.querySelectorAll('[data-workflow]')];
- const panels={framework:document.getElementById('panelFramework'),defects:document.getElementById('panelDefects')};
+ const panels={framework:document.getElementById('panelFramework'),defects:document.getElementById('panelDefects'),simulation:document.getElementById('panelSimulation')};
  const descriptions={
   architecture:[
    'Define positive, negative and end-to-end scenarios that cover critical user journeys.',

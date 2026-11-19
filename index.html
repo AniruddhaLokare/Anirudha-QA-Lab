@@ -11,7 +11,7 @@
 </head>
 <body>
 <div class="grid-bg"></div><div class="glow"></div>
-<nav class="nav"><div class="wrap navin"><a class="brand" href="#top">ANIRUDDHA<span>_QA_LAB</span></a><button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰ Menu</button><div class="navlinks" id="primaryNav"><a href="#about">About</a><a href="#experience">EXPERIENCE</a><a href="#caseStudies">CASE STUDIES</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#framework">Framework</a><a href="#playwrightLab">Playwright Lab</a><a href="#contact">Contact</a></div><div class="status">● <span id="navStatus">OPEN TO OPPORTUNITIES</span></div></div></nav>
+<nav class="nav"><div class="wrap navin"><a class="brand" href="#top">ANIRUDDHA<span>_QA_LAB</span></a><button id="mobileNavToggle" class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation">☰ Menu</button><div class="navlinks" id="primaryNav"><a href="#about">About</a><a href="#experience">EXPERIENCE</a><a href="#caseStudies">CASE STUDIES</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#framework">Framework</a><a href="#playwrightLab">Playwright Lab</a><a href="#apiAutomationLab">API Lab</a><a href="#contact">Contact</a></div><div class="status">● <span id="navStatus">OPEN TO OPPORTUNITIES</span></div></div></nav>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">&gt; SYSTEM INITIALIZED / QA LAB ONLINE</div><h1 id="name">ANIRUDDHA <span>LOKARE</span></h1><div class="role" id="role">QA AUTOMATION ENGINEER</div><p class="tagline" id="tagline"></p><div class="chips" id="heroSkills"></div><div class="btns"><button class="btn primary" id="runTests">▶ RUN PORTFOLIO TESTS</button><a class="btn" href="#projects">EXPLORE WORK</a></div></div><div class="terminal"><div class="termbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i></div><div class="terminal-body"><div><span class="prompt">qa@lab:~$</span> initializing_aniruddha.exe</div><div>Loading automation profile...</div><div class="scan"><i></i></div><div>✓ Playwright</div><div>✓ TypeScript</div><div>✓ Selenium Java</div><div>✓ API Testing</div><div>✓ BDD / Cucumber</div><div>✓ SQL</div><div>✓ Jenkins / Azure DevOps</div><br><div><span class="prompt">qa@lab:~$</span> quality_status --live</div><div style="color:var(--green)">SYSTEM READY / ALL SYSTEMS NOMINAL</div><div><span class="prompt">qa@lab:~$</span> <span class="cursor"></span></div></div></div></div></section>
 <section class="section reveal" id="about"><div class="wrap"><div class="section-head"><div><div class="kicker">01 / ENGINEER PROFILE</div><h2>Quality by design.</h2></div><div class="muted">Automation • APIs • CI/CD • QA</div></div><p class="muted" id="intro" style="max-width:780px;line-height:1.8"></p><div class="stats" id="stats" style="margin-top:30px"></div></div></section>
@@ -37,14 +37,37 @@
 <section class="section reveal" id="characters"><div class="wrap"><div class="section-head"><div><div class="kicker">04 / QA CREW</div><h2>Meet the quality team.</h2></div><div class="muted">Every character has a job. Every job protects quality.</div></div><div class="characters"><article class="card character"><div class="char-scene"><div class="speech">RUNNING TESTS...</div><div class="char qa"><div class="antenna"></div><div class="head"><i class="eye l"></i><i class="eye r"></i></div><div class="body"><span class="badge">QA</span></div><div class="arm l"></div><div class="arm r"></div></div></div><div class="char-name">Astra</div><div class="char-role">AUTOMATION ENGINEER</div><div class="char-desc">Designs UI automation, framework components and CI/CD test execution.</div><div class="mini-status">● AUTOMATING</div></article><article class="card character"><div class="char-scene"><div class="speech">BUG FOUND!</div><div class="char bug"><div class="antenna"></div><div class="head"><i class="eye l"></i><i class="eye r"></i></div><div class="body"><span class="badge">BUG</span></div><div class="arm l"></div><div class="arm r"></div></div></div><div class="char-name">Hunter</div><div class="char-role">DEFECT HUNTER</div><div class="char-desc">Explores edge cases, reproduces failures and follows defects through closure.</div><div class="mini-status" style="color:var(--red)">● SCANNING</div></article><article class="card character"><div class="char-scene"><div class="speech">PIPELINE PASS ✓</div><div class="char dev"><div class="antenna"></div><div class="head"><i class="eye l"></i><i class="eye r"></i></div><div class="body"><span class="badge">CI</span></div><div class="arm l"></div><div class="arm r"></div></div></div><div class="char-name">Pixel</div><div class="char-role">CI/CD GUARDIAN</div><div class="char-desc">Watches builds, regression runs and reporting so releases stay reliable.</div><div class="mini-status" style="color:var(--yellow)">● MONITORING</div></article></div></div></section>
 <section class="section reveal" id="projects"><div class="wrap"><div class="section-head"><div><div class="kicker">05 / FEATURED WORK</div><h2>Projects that tell the story.</h2></div></div><div class="projects" id="projectsGrid"></div></div></section>
 <section class="section reveal" id="framework"><div class="wrap">
- <div class="section-head"><div><div class="kicker">06 / QA ENGINEERING WORKFLOW</div><h2>From automation to resolution.</h2></div><div class="muted">Two workflows. One compact explorer.</div></div>
+ <div class="section-head"><div><div class="kicker">06 / QA ENGINEERING WORKFLOW</div><h2>From automation to resolution.</h2></div><div class="muted">Three workflows. One compact explorer.</div></div>
  <div class="card workflow-shell">
   <div class="workflow-tabs" role="tablist" aria-label="QA engineering workflows">
    <button class="workflow-tab active" type="button" role="tab" id="tabFramework" aria-controls="panelFramework" aria-selected="true" data-workflow="framework">🏗️ Framework Architecture</button>
    <button class="workflow-tab" type="button" role="tab" id="tabDefects" aria-controls="panelDefects" aria-selected="false" data-workflow="defects">🐞 Defect Lifecycle</button>
+   <button class="workflow-tab" type="button" role="tab" id="tabSimulation" aria-controls="panelSimulation" aria-selected="false" data-workflow="simulation">🧪 Test Simulation</button>
   </div>
   <div class="workflow-panel" id="panelFramework" role="tabpanel" aria-labelledby="tabFramework"><p class="workflow-intro">Explore the layers behind a maintainable automation framework. Select a step for details.</p><div class="workflow-layout"><div class="arch" id="architecture"></div><div class="workflow-detail" id="architectureDetail" aria-live="polite"></div></div></div>
   <div class="workflow-panel" id="panelDefects" role="tabpanel" aria-labelledby="tabDefects" hidden><p class="workflow-intro">Follow a defect from discovery to closure, including retesting and regression checks.</p><div class="workflow-layout"><div class="bugline" id="bugline"></div><div class="workflow-detail" id="defectDetail" aria-live="polite"></div></div></div>
+  <div class="workflow-panel" id="panelSimulation" role="tabpanel" aria-labelledby="tabSimulation" hidden>
+<section class="qa-live" id="realTestingLab">
+ <div class="qa-live-top"><div><h2>🧪 Interactive Test Simulation</h2><p>Illustrative browser-only simulation: intentional failure → defect analysis → simulated fix → retest. No backend or real API calls.</p></div><button class="qa-run-btn" id="qaRunV3">▶ RUN TEST SUITE</button></div>
+ <div class="qa-grid">
+  <div class="qa-tests">
+   <div id="testRows"></div>
+   <div class="qa-summary">
+    <div class="sum"><b id="sTotal">8</b><span>TOTAL</span></div>
+    <div class="sum"><b id="sPass">0</b><span>PASSED</span></div>
+    <div class="sum"><b id="sFail">0</b><span>FAILED</span></div>
+    <div class="sum"><b id="sRate">0%</b><span>PASS RATE</span></div>
+   </div>
+  </div>
+  <div class="qa-defect">
+   <h3>🐞 Defect Console</h3>
+   <p style="font-size:11px;color:#7f94a8">Hunter opens defects when a test fails.</p>
+   <div class="defect-card" id="defectCard"><h4>BUG-1042 · API Profile Timeout</h4><p><b>Severity:</b> Medium</p><p><b>Expected:</b> Profile API responds &lt; 2s</p><p><b>Actual:</b> Request timed out</p><div class="defect-flow" id="defectFlow">FOUND → ANALYZE</div></div>
+  </div>
+ </div>
+ <div class="qa-log" id="qaLogV3">[READY] QA crew standing by...</div>
+</section>
+  </div>
  </div>
  </div></section>
 <template id="archivedPortfolioUnderTest">
@@ -66,50 +89,29 @@
 
 <script src="assets/js/case-studies.js"></script>
 
-<section class="qa-live" id="realTestingLab">
- <div class="qa-live-top"><div><h2>🧪 Interactive Test Simulation</h2><p>Illustrative browser-only simulation: intentional failure → defect analysis → simulated fix → retest. No backend or real API calls.</p></div><button class="qa-run-btn" id="qaRunV3">▶ RUN TEST SUITE</button></div>
- <div class="qa-grid">
-  <div class="qa-tests">
-   <div id="testRows"></div>
-   <div class="qa-summary">
-    <div class="sum"><b id="sTotal">8</b><span>TOTAL</span></div>
-    <div class="sum"><b id="sPass">0</b><span>PASSED</span></div>
-    <div class="sum"><b id="sFail">0</b><span>FAILED</span></div>
-    <div class="sum"><b id="sRate">0%</b><span>PASS RATE</span></div>
-   </div>
-  </div>
-  <div class="qa-defect">
-   <h3>🐞 Defect Console</h3>
-   <p style="font-size:11px;color:#7f94a8">Hunter opens defects when a test fails.</p>
-   <div class="defect-card" id="defectCard"><h4>BUG-1042 · API Profile Timeout</h4><p><b>Severity:</b> Medium</p><p><b>Expected:</b> Profile API responds &lt; 2s</p><p><b>Actual:</b> Request timed out</p><div class="defect-flow" id="defectFlow">FOUND → ANALYZE</div></div>
-  </div>
- </div>
- <div class="qa-log" id="qaLogV3">[READY] QA crew standing by...</div>
-</section>
-
-<!-- Dedicated Playwright portfolio showcase: interactive simulation, not a remote runner -->
+<!-- Playwright showcase: real GitHub Actions results, manual authenticated dispatch on GitHub -->
 <section class="playwright-showcase section reveal" id="playwrightLab" aria-labelledby="pwTitle">
  <div class="wrap">
-  <div class="kicker pw-eyebrow">07 / FEATURED AUTOMATION BUILD · VERIFIED IN GITHUB ACTIONS</div>
-  <div class="pw-header"><div><h2 id="pwTitle">Playwright <span>Automation Lab</span></h2><p>Explore simulated test execution, intentional failure analysis and verified CI/CD results from my Playwright + TypeScript project.</p></div><a class="btn primary" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab" target="_blank" rel="noopener noreferrer">↗ VIEW SOURCE ON GITHUB</a></div>
-  <div class="pw-metrics" aria-label="Verified CI results"><div><b>14<span>/14</span></b><small>CI TESTS PASSED</small></div><div><b>2</b><small>BROWSER PROJECTS</small></div><div><b>7</b><small>STANDARD SCENARIOS</small></div><div><b>12.1<span>s</span></b><small>RECORDED TEST RUN</small></div></div>
+  <div class="kicker pw-eyebrow">07 / FEATURED AUTOMATION BUILD · LIVE GITHUB ACTIONS</div>
+  <div class="pw-header"><div><h2 id="pwTitle">Playwright <span>Automation Lab</span></h2><p>Explore the real Playwright + TypeScript framework and monitor GitHub Actions execution results.</p></div><a class="btn primary" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab" target="_blank" rel="noopener noreferrer">↗ VIEW SOURCE ON GITHUB</a></div>
+  <div class="pw-metrics" aria-label="Playwright project coverage"><div><b id="pwLiveConclusion">CHECKING</b><small>LATEST CI STATUS</small></div><div><b>2</b><small>BROWSER PROJECTS</small></div><div><b>7</b><small>STANDARD SCENARIOS</small></div><div><b id="pwLiveUpdated">—</b><small>LATEST RUN</small></div></div>
   <div class="pw-layout">
-   <div class="pw-panel"><div class="pw-panel-top"><span><i class="pw-live-dot"></i> AUTOMATION COMMAND CENTER</span><span class="pw-tag">PORTFOLIO SIMULATION</span></div>
-    <div class="pw-actions"><button type="button" id="pwRun">▶ Run 14 Tests</button><button type="button" id="pwFail">⚠ Simulate Failure</button><button type="button" id="pwReset">↺ Reset</button></div>
-    <div class="pw-counts" aria-live="polite"><div><strong id="pwTotal">14</strong><span>TOTAL</span></div><div><strong id="pwPassed">14</strong><span>PASSED</span></div><div><strong id="pwFailed">0</strong><span>FAILED</span></div><div><strong id="pwSkipped">0</strong><span>SKIPPED</span></div></div>
+   <div class="pw-panel"><div class="pw-panel-top"><span><i class="pw-live-dot"></i> AUTOMATION COMMAND CENTER</span><span class="pw-tag">GITHUB ACTIONS · LIVE STATUS</span></div>
+    <div class="pw-actions"><button type="button" id="pwRun">▶ Run Real Tests on GitHub</button><button type="button" id="pwFail">↗ Local Dashboard Setup</button><button type="button" id="pwReset">↻ Refresh CI Status</button></div>
+    <div class="pw-counts" aria-live="polite"><div><strong id="pwTotal">—</strong><span>TOTAL</span></div><div><strong id="pwPassed">—</strong><span>PASSED</span></div><div><strong id="pwFailed">—</strong><span>FAILED</span></div><div><strong id="pwSkipped">—</strong><span>SKIPPED</span></div></div>
     <div class="pw-progress" aria-hidden="true"><div id="pwProgress"></div></div>
     <div class="pw-console" id="pwConsole" role="log" aria-live="polite">&gt; Ready. Select an execution mode to explore the framework.
 &gt; These controls replay illustrative results; they do not run remote tests.</div>
-    <p class="pw-disclaimer">Demo interaction only · Real automation runs locally or in GitHub Actions.</p>
+    <p class="pw-disclaimer">Actual CI status is fetched from GitHub. To start tests, sign in to GitHub and select Run workflow. Test counts appear when the workflow publishes a machine-readable summary; otherwise view the GitHub run logs.</p>
    </div>
   </div>
   <div class="pw-resource-grid" aria-label="Automation verification and setup resources">
    <article class="pw-resource-card pw-resource-ci">
     <div class="pw-resource-label"><span class="pw-resource-icon" aria-hidden="true">✓</span> VERIFIED CI/CD RUN</div>
-    <h3>14 tests. All green.</h3>
-    <p>7 scenarios across Chromium and Firefox, verified in GitHub Actions.</p>
-    <div class="pw-resource-meta"><span>14 PASSED</span><span>0 FAILED</span><span>2 BROWSERS</span></div>
-    <a class="pw-resource-link" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">View execution proof <span aria-hidden="true">↗</span></a>
+    <h3 id="pwCiCardTitle">Latest GitHub Actions execution</h3>
+    <p id="pwCiCardDescription">Checking the latest workflow run for real execution details.</p>
+    <div class="pw-resource-meta"><span id="pwCiBranch">BRANCH —</span><span id="pwCiTrigger">TRIGGER —</span><span>2 BROWSERS</span></div>
+    <a class="pw-resource-link" id="pwViewRun" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">View actual execution <span aria-hidden="true">↗</span></a>
    </article>
    <article class="pw-resource-card pw-resource-guide">
     <div class="pw-resource-label"><span class="pw-resource-icon" aria-hidden="true">▶</span> WATCH REAL AUTOMATION</div>
@@ -119,6 +121,28 @@
     <a class="pw-resource-link" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab#installation--setup" target="_blank" rel="noopener noreferrer">Open setup guide <span aria-hidden="true">↗</span></a>
    </article>
   </div>
+ </div>
+</section>
+
+
+<!-- API Automation Lab — visual explorer + verified GitHub Actions results -->
+<section class="section reveal" id="apiAutomationLab" aria-labelledby="apiLabTitle">
+ <div class="wrap">
+  <div class="section-head api-lab-heading"><div><h2 id="apiLabTitle">API <span>Automation Lab</span></h2><p class="api-lab-subtitle">Restful Booker API tests covering authenticated CRUD, negative scenarios and reusable clients.<br>Examples are illustrative; real tests run locally or in GitHub Actions.</p></div><a class="btn primary api-repo-btn" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab" target="_blank" rel="noopener noreferrer">↗ VIEW PROJECT ON GITHUB</a></div>
+  <div class="api-explorer-grid">
+   <article class="api-explorer-card"><h3>Booking API Test Explorer</h3><p>Choose a request method to inspect the automated scenario.</p>
+    <div class="api-method-tabs" role="group" aria-label="Select API request method"><button type="button" class="active" data-api-method="GET" aria-pressed="true">GET</button><button type="button" data-api-method="POST" aria-pressed="false">POST</button><button type="button" data-api-method="PUT" aria-pressed="false">PUT</button><button type="button" data-api-method="DELETE" aria-pressed="false">DELETE</button></div>
+    <div class="api-endpoint"><strong id="apiMethodLabel">GET</strong><code id="apiEndpointLabel">/booking/{id}</code><small id="apiExpectedStatus">200 expected</small></div>
+    <h4 id="apiScenarioTitle">Retrieve a booking and verify details</h4><p id="apiScenarioDescription">Create a booking, retrieve by ID, validate the data, then clean up.</p><div class="api-assertion-tags" id="apiAssertions"><span>✓ Create → GET chaining</span><span>✓ HTTP 200</span><span>✓ Booking data assertions</span><span>✓ Cleanup in finally</span></div>
+   </article>
+   <article class="api-code-card"><div class="api-code-toolbar"><span>Playwright + TypeScript · representative example</span><button type="button" id="apiCopyCode">Copy code</button></div><pre><code id="apiCodeExample"></code></pre></article>
+  </div>
+  <article class="api-ci-card"><h3>Real tests · GitHub Actions CI</h3><div class="api-ci-layout"><div><p>Reusable <code>BookingClient</code> and <code>AuthClient</code>, dynamic booking dates, status/body assertions and <code>try/finally</code> cleanup. Tests run against Restful Booker; actual results are visible in the GitHub Actions logs and Playwright HTML reports.</p><div class="api-ci-links"><a href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">View CI execution ↗</a><span>·</span><a href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab#readme" target="_blank" rel="noopener noreferrer">Read setup instructions ↗</a></div></div><div class="api-ci-commands"><code>npm ci</code><code>npm run typecheck</code><code>npm run test:api</code><code>npm run test:report</code></div></div>
+   <div class="api-live-row"><span class="api-live-label"><i class="api-lab-dot" id="apiLiveDot"></i> Playwright API Automation Tests</span><strong id="apiRunResult" aria-live="polite">Checking…</strong><span id="apiFetchState" aria-live="polite">Connecting to GitHub…</span></div>
+   <div class="api-live-details"><span id="apiRunStatus">Loading latest run…</span><span id="apiRunBranch"></span><span id="apiRunStarted"></span><span id="apiRunDetails"></span></div>
+   <div class="api-live-actions"><a id="apiRunWorkflow" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">Run real tests on GitHub ↗</a><a id="apiViewRun" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">View latest run &amp; report ↗</a><button type="button" id="apiRefresh">↻ Refresh status</button></div>
+   <p class="api-live-note">Live result is fetched from GitHub Actions (not simulated). To start a run, open the workflow in GitHub Actions and choose Run workflow if enabled and authorized.</p>
+  </article>
  </div>
 </section>
 
@@ -171,6 +195,7 @@
 
 
 <script src="assets/js/playwright-showcase.js"></script>
+<script src="assets/js/api-live.js" defer></script>
 <script src="assets/js/workflow-tabs.js"></script>
 <script src="assets/js/mobile-nav.js"></script>
 <script src="assets/js/page-meta.js"></script><script src="assets/js/auto-tour.js" defer></script>
