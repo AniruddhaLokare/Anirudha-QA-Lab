@@ -1,146 +1,248 @@
-const AdmZip = require("adm-zip");
 
-module.exports = async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
+/* Real Playwright execution status via Vercel backend.
+   No simulated results and no exposed GitHub token. */
 
-  if (req.method !== "GET") {
-    return res.status(405).json({
-      error: "Method not allowed",
-    });
-  }
+(() => {
+  "use strict";
 
-  const token = process.env.GITHUB_ACTIONS_TOKEN;
-  const workflow = process.env.PLAYWRIGHT_WORKFLOW_FILE;
+  const host = document.getElementById("playwrightLab");
+  if (!host) return;
+
+  const $ = (id) => host.querySelector("#" + id);
+
   const repo = "AniruddhaLokare/Ani-Playwright-Automation-Lab";
-  const api = `https://api.github.com/repos/${repo}`;
+  const actionsUrl = `https://github.com/${repo}/actions`;
 
-  if (!token || !workflow) {
-    return res.status(503).json({
-      error: "Server configuration incomplete",
-    });
-  }
+  let refreshing = false;
+  let triggering = false;
 
-  const headers = {
-    Authorization: `Bearer ${token}`,
-    Accept: "application/vnd.github+json",
-    "X-GitHub-Api-Version": "2022-11-28",
+  const log = (message) => {
+    $("pwConsole").textContent = message;
   };
 
-  try {
-    // Fetch latest workflow execution
-    const runsResponse = await fetch(
-      `${api}/actions/workflows/${encodeURIComponent(workflow)}/runs?branch=main&per_page=1`,
-      { headers },
-    );
+  const counts = (
+    total = "—",
+    passed = "—",
+    failed = "—",
+    skipped = "—"
+  ) => {
+    $("pwTotal").textContent = total;
+    $("pwPassed").textContent = passed;
+    $("pwFailed").textContent = failed;
+    $("pwSkipped").textContent = skipped;
+  };
 
-    if (!runsResponse.ok) {
-      throw new Error("Unable to fetch workflow runs");
-    }
+  const statusText = (run) =>
+    run.status !== "completed"
+      ? run.status
+      : run.conclusion || "unknown";
 
-    const runsData = await runsResponse.json();
-    const run = runsData.workflow_runs?.[0];
+  async function refresh() {
+    if (refreshing || triggering) return;
 
-    if (!run) {
-      return res.status(404).json({
-        error: "No workflow runs found",
-      });
-    }
+    refreshing = true;
+    $("pwReset").disabled = true;
 
-    if (run.status !== "completed") {
-      return res.status(202).json({
-        available: false,
-        status: run.status,
-        runId: run.id,
-        runNumber: run.run_number,
-      });
-    }
+    log("> Fetching real Playwright execution results...");
 
-    // Fetch artifacts for this execution
-    const artifactsResponse = await fetch(
-      `${api}/actions/runs/${run.id}/artifacts`,
-      { headers },
-    );
+    try {
+      // Single authenticated backend endpoint
+      const response = await fetch("/api/playwright-results");
 
-    if (!artifactsResponse.ok) {
-      throw new Error("Unable to fetch artifacts");
-    }
+      const run = await response.json();
 
-    const artifactsData = await artifactsResponse.json();
+      if (!response.ok) {
+        throw new Error(
+          run.error || `Backend API HTTP ${response.status}`
+        );
+      }
 
-    const artifact = artifactsData.artifacts?.find(
-      (item) => item.name === "playwright-results" && !item.expired,
-    );
+      if (!run.runId || !run.status) {
+        throw new Error("Invalid workflow response");
+      }
 
-    if (!artifact) {
-      return res.status(404).json({
-        error: "Playwright results artifact not found",
-      });
-    }
+      const status = statusText(run);
 
-    // Download artifact ZIP
-    const downloadResponse = await fetch(
-      `${api}/actions/artifacts/${artifact.id}/zip`,
-      { headers },
-    );
+      // Live CI status
+      $("pwLiveConclusion").textContent = status
+        .toUpperCase()
+        .replaceAll("_", " ");
 
-    if (!downloadResponse.ok) {
-      throw new Error("Unable to download artifact");
-    }
+      $("pwLiveUpdated").textContent = `#${run.runNumber}`;
 
-    const buffer = Buffer.from(await downloadResponse.arrayBuffer());
+      // Execution details
+      $("pwCiCardTitle").textContent =
+        `Run #${run.runNumber} · ${status}`;
 
-    const zip = new AdmZip(buffer);
+      $("pwCiCardDescription").textContent =
+        `Workflow: ${run.workflowName || "GitHub Actions"} · ${
+          run.createdAt
+            ? new Date(run.createdAt).toLocaleString()
+            : "Date unavailable"
+        }`;
 
-    const reportEntry = zip
-      .getEntries()
-      .find(
-        (entry) =>
-          !entry.isDirectory && /(^|\/)results\.json$/.test(entry.entryName),
+      $("pwCiBranch").textContent =
+        `BRANCH ${run.branch || "—"}`;
+
+      $("pwCiTrigger").textContent =
+        `TRIGGER ${run.trigger || "—"}`;
+
+      // Verified GitHub execution link
+      $("pwViewRun").href = actionsUrl;
+
+      if (
+        typeof run.htmlUrl === "string" &&
+        run.htmlUrl.startsWith(`${actionsUrl}/runs/`)
+      ) {
+        $("pwViewRun").href = run.htmlUrl;
+      }
+
+      // Workflow progress indicator
+      $("pwProgress").style.width =
+        run.status === "completed"
+          ? "100%"
+          : run.status === "in_progress"
+            ? "45%"
+            : "10%";
+
+      // Actual Playwright test counts
+      if (run.available) {
+        counts(
+          run.total,
+          run.passed,
+          run.failed,
+          run.skipped
+        );
+
+        const duration =
+          typeof run.duration === "number"
+            ? `${(run.duration / 1000).toFixed(2)} seconds`
+            : "Unavailable";
+
+        log(
+          `> REAL GITHUB ACTIONS RUN #${run.runNumber}\n` +
+          `> Status: ${status.toUpperCase()}\n` +
+          `> Workflow: ${run.workflowName || "—"}\n` +
+          `> Branch: ${run.branch || "—"}\n` +
+          `> Trigger: ${run.trigger || "—"}\n` +
+          `> Started: ${run.startedAt || run.createdAt || "—"}\n` +
+          `> Total Tests: ${run.total}\n` +
+          `> Passed: ${run.passed}\n` +
+          `> Failed: ${run.failed}\n` +
+          `> Skipped: ${run.skipped}\n` +
+          `> Flaky: ${run.flaky}\n` +
+          `> Pass Rate: ${run.passRate}%\n` +
+          `> Duration: ${duration}\n` +
+          `> Results verified from Playwright JSON report.\n` +
+          `> Open "View actual execution" for detailed logs.`
+        );
+
+      } else {
+        counts();
+
+        log(
+          `> REAL GITHUB ACTIONS RUN #${run.runNumber}\n` +
+          `> Status: ${status.toUpperCase()}\n` +
+          `> ${run.message || "Waiting for test results..."}\n` +
+          `> Dashboard refreshes automatically every 30 seconds.`
+        );
+      }
+
+    } catch (error) {
+      $("pwLiveConclusion").textContent = "UNAVAILABLE";
+      $("pwLiveUpdated").textContent = "—";
+
+      $("pwCiCardTitle").textContent =
+        "Unable to fetch CI status";
+
+      $("pwCiCardDescription").textContent =
+        "Live execution data is temporarily unavailable.";
+
+      $("pwProgress").style.width = "0%";
+
+      counts();
+
+      log(
+        `> Live status unavailable: ${error.message}\n` +
+        `> Try Refresh CI Status or view GitHub Actions.`
       );
 
-    if (!reportEntry) {
-      return res.status(404).json({
-        error: "results.json not found",
-      });
+    } finally {
+      refreshing = false;
+      $("pwReset").disabled = false;
     }
-
-    const report = JSON.parse(reportEntry.getData().toString("utf8"));
-
-    const stats = report.stats;
-
-    if (
-      !stats ||
-      !["expected", "unexpected", "skipped", "flaky"].every(
-        (key) => Number.isInteger(stats[key]) && stats[key] >= 0,
-      )
-    ) {
-      throw new Error("Invalid report statistics");
-    }
-
-    const passed = stats.expected + stats.flaky;
-    const failed = stats.unexpected;
-    const skipped = stats.skipped;
-    const flaky = stats.flaky;
-    const total = passed + failed + skipped;
-
-    return res.status(200).json({
-      available: true,
-      runId: run.id,
-      runNumber: run.run_number,
-      status: run.status,
-      conclusion: run.conclusion,
-      total,
-      passed,
-      failed,
-      skipped,
-      flaky,
-      duration: stats.duration,
-    });
-  } catch (error) {
-    console.error("Playwright results:", error.message);
-
-    return res.status(502).json({
-      error: "Unable to retrieve Playwright results",
-    });
   }
-};
+
+  // Trigger real Playwright workflow
+  $("pwRun").addEventListener("click", async () => {
+    if (triggering || refreshing) return;
+
+    const passphrase = window.prompt(
+      "Enter Playwright execution passphrase:"
+    );
+
+    if (!passphrase) return;
+
+    const button = $("pwRun");
+
+    triggering = true;
+    button.disabled = true;
+
+    log("> Requesting real Playwright execution...");
+
+    try {
+      const response = await fetch("/api/trigger-playwright", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ passphrase })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Unable to trigger workflow"
+        );
+      }
+
+      log(
+        "> Playwright workflow triggered successfully!\n" +
+        "> GitHub Actions is starting the tests.\n" +
+        "> Waiting for real execution results..."
+      );
+
+      // Allow time for GitHub and backend cache to update
+      setTimeout(refresh, 35000);
+
+    } catch (error) {
+      log(`> Execution request failed: ${error.message}`);
+
+    } finally {
+      triggering = false;
+      button.disabled = false;
+    }
+  });
+
+  // Existing local dashboard setup button
+  $("pwFail").addEventListener("click", () =>
+    window.open(
+      `https://github.com/${repo}#installation--setup`,
+      "_blank",
+      "noopener,noreferrer"
+    )
+  );
+
+  // Manual refresh
+  $("pwReset").addEventListener("click", refresh);
+
+  // Initial execution status
+  refresh();
+
+  // Automatic refresh every 30 seconds
+  setInterval(() => {
+    if (!document.hidden) refresh();
+  }, 30000);
+
+})();
