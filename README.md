@@ -9,7 +9,6 @@ Playwright + TypeScript frameworks, API automation and CI/CD.
 
 - **Live projects:** [Playwright Automation Lab](https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab) and [API Automation Lab](https://github.com/AniruddhaLokare/Ani-API-Automation-Lab), with live GitHub Actions CI status shown on the page.
 - **Experience & impact:** banking (2023–present) and telecom (2021–22), 115+ automated tests, ~30% lower framework maintenance.
-- **Case studies:** Playwright POM framework and CI/CD test pipeline.
 - **QA crew:** Ani, Astra, Hunter and Pixel — the quality team behind the lab.
 - **Self-tested:** this site has its own Playwright + TypeScript test suite, run in GitHub Actions on every push.
 
@@ -29,7 +28,7 @@ npm test         # run the Playwright suite
 
 ## Edit content
 
-Name, stats, skills, experience and case studies live in `content/data.js`.
+Name, stats, skills and experience live in `content/data.js`.
 Layout is in `index.html`, styling in `assets/css/styles.css`, behaviour in `assets/js/`.
 Replace `Aniruddha_Lokare_Resume.pdf` to update the resume download.
 

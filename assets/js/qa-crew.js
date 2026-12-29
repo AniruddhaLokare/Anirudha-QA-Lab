@@ -229,9 +229,8 @@
  const REACTIONS={
    about:['Ani','5.6 years, banking & telecom — and yes, I still read the trace first.'],
    projects:['Pixel','These really run on GitHub Actions. Hit Run real tests — passphrase is in the hint.'],
-   experience:['Ani','Playwright POM framework from scratch, ~30% less maintenance. Numbers inside.'],
+   experience:['Hunter','Banking & telecom patrol: trace, video and evidence on every failure. Numbers inside.'],
    characters:['Ani',"That's us. We roam, we meet, we standup — click anyone to jump to their section."],
-   caseStudies:['Hunter','Challenge, framework, outcome — HTML report evidence, not screenshots of hope.'],
    skills:['Astra','Playwright + TypeScript first; Selenium and UFT in the toolkit too.'],
    contact:['Ani',"Like the framework? Imagine it on your regression suite. Let's talk."]
  };
