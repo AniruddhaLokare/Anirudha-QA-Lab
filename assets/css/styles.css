@@ -865,3 +865,36 @@ body.crew-hidden #crewToggle:hover{border-color:rgba(148,163,184,.7);box-shadow:
 @media(prefers-reduced-motion:reduce){
   #qaCrewDock .crewBot.crew-roaming,#aniLead.crew-roaming{transition:none}
 }
+
+/* ===== v20: robot face layout — eyes upper-middle, mouth balanced below ===== */
+/* Percentage positioning so proportions hold at every crew size
+   (row 46x42 / Ani row 60x54 / dock 38x35 / Ani lead 52x47 / mobile). */
+.crew-robot .crew-eye{
+  top:30%;
+  width:7px;height:7px;
+  opacity:1;
+  z-index:2;
+}
+.crew-robot .crew-eye.l{left:23%}
+.crew-robot .crew-eye.r{right:23%;left:auto}
+.crew-robot .crew-mouth{
+  top:68%;bottom:auto;
+  left:32%;width:36%;
+  margin-left:0;
+  height:5px;
+  z-index:2;
+}
+/* Row crew */
+.crew-avatar .crew-robot .crew-eye{top:30%}
+.crew-avatar.ani .crew-robot .crew-eye{top:30%;width:8px;height:8px}
+.crew-avatar.ani .crew-robot .crew-mouth{top:64%;left:31%;width:38%;height:11px}
+/* Floating dock (smallest faces) */
+#qaCrewDock .crewBot .crew-robot .crew-eye{top:29%;width:6px;height:6px}
+#qaCrewDock .crewBot .crew-robot .crew-eye.l{left:22%}
+#qaCrewDock .crewBot .crew-robot .crew-eye.r{right:22%;left:auto}
+#qaCrewDock .crewBot .crew-robot .crew-mouth{top:67%;left:31%;width:38%;margin-left:0}
+/* Ani lead */
+#aniLead .crew-robot .crew-eye{top:30%;width:8px;height:8px}
+#aniLead .crew-robot .crew-eye.l{left:23%}
+#aniLead .crew-robot .crew-eye.r{right:23%;left:auto}
+#aniLead .crew-robot .crew-mouth{top:63%;left:30%;width:40%;margin-left:0;height:10px}
