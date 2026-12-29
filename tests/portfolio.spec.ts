@@ -78,6 +78,27 @@ test('code-style stack replaces skills marquee', async ({ page }) => {
   await expect(stack).toContainText("'Azure Test Plans'");
 });
 
+test('skills use four compact category cards', async ({ page }) => {
+  const skills = page.locator('#skills');
+  await expect(skills.locator('.kicker')).toHaveText('05 / SKILLS');
+  const cards = skills.locator('.skill-card');
+  await expect(cards).toHaveCount(4);
+  await expect(cards.locator('h3')).toHaveText(['Automation', 'Languages', 'CI/CD', 'Tools']);
+  await expect(cards.nth(0)).toContainText('Playwright (TS/JS)');
+  await expect(cards.nth(0)).toContainText('BDD / Cucumber');
+  await expect(cards.nth(1)).toContainText('TypeScript');
+  await expect(cards.nth(1)).toContainText('SQL');
+  await expect(cards.nth(2)).toContainText('GitHub Actions');
+  await expect(cards.nth(3)).toContainText('Azure Test Plans');
+  await expect(cards.nth(3)).toContainText('Allure Reports');
+  await expect(skills.locator('.dashcard')).toHaveCount(0);
+
+  const columns = await skills.locator('.skill-grid').evaluate(el =>
+    getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
+  const viewportWidth = await page.evaluate(() => window.innerWidth);
+  expect(columns).toBe(viewportWidth <= 700 ? 1 : 2);
+});
+
 test('removed simulation sections stay removed', async ({ page }) => {
   await expect(page.locator('#realTestingLab')).toHaveCount(0);
   await expect(page.locator('#framework')).toHaveCount(0);
