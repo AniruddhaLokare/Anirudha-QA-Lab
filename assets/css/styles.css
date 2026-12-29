@@ -1132,3 +1132,20 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
   .exp-stop-icon{transition:none}
   .exp-stop:hover .exp-stop-icon{transform:none}
 }
+
+
+/* ===== v29: Experience — Enterprise stop, years, Ani at Next ===== */
+.exp-stop--enterprise .exp-stop-icon{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.55)}
+.exp-stop--enterprise.is-active .exp-stop-icon{border-color:#38bdf8;box-shadow:0 0 24px rgba(56,189,248,.5)}
+.exp-stop-years{color:#64748b;font-size:10.5px;font-weight:700;letter-spacing:.04em}
+.exp-stop.is-active .exp-stop-years{color:#7dd3fc}
+.exp-stop--telecom.is-active .exp-stop-years{color:#fdba74}
+.exp-stop-icon--ani{overflow:visible}
+.exp-next-ani{position:relative;display:block;color:#38bdf8}
+.exp-next-ani .crew-robot{width:34px;height:30px;border-width:2px;border-radius:11px}
+.exp-next-ani .crew-robot .crew-eye{top:30%;width:5px;height:5px}
+.exp-next-ani .crew-robot .crew-eye.l{left:23%}
+.exp-next-ani .crew-robot .crew-eye.r{right:23%;left:auto}
+.exp-next-ani .crew-robot .crew-mouth{bottom:18%;width:13px;height:7px;margin-left:-6.5px;background:none;border:2px solid currentColor;border-top:0;border-radius:0 0 13px 13px}
+.exp-next-crown{position:absolute;top:-13px;right:-9px;font-size:13px;transform:rotate(18deg);pointer-events:none}
+@media(max-width:700px){.exp-stop-years{font-size:9.5px}}
