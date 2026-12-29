@@ -898,3 +898,38 @@ body.crew-hidden #crewToggle:hover{border-color:rgba(148,163,184,.7);box-shadow:
 #aniLead .crew-robot .crew-eye.l{left:23%}
 #aniLead .crew-robot .crew-eye.r{right:23%;left:auto}
 #aniLead .crew-robot .crew-mouth{top:63%;left:30%;width:40%;margin-left:0;height:10px}
+
+/* ===== v21: free-roaming crew (whole page, no home spot) ===== */
+/* Dock container itself never blocks content; only members are clickable. */
+#qaCrewDock{pointer-events:none}
+#qaCrewDock .crewBot{pointer-events:auto}
+/* Members travel via transform; bobbing moves to the inner robot so it
+   does not fight the travel transform. */
+#qaCrewDock .crewBot.crew-free,#aniLead.crew-free{
+  animation:none!important;
+  transition:transform 1.5s cubic-bezier(.22,.8,.24,1),opacity .45s ease,filter .45s ease;
+  will-change:transform;
+}
+#aniLead.crew-free{transition:transform 1.5s cubic-bezier(.22,.8,.24,1),opacity .45s ease,filter .45s ease}
+#qaCrewDock .crewBot.crew-free .crew-robot,#aniLead.crew-free .crew-robot{animation:crewBob 3.2s ease-in-out infinite}
+#qaCrewDock .crewBot.hunter.crew-free .crew-robot{animation-delay:.6s}
+#qaCrewDock .crewBot.pixel.crew-free .crew-robot{animation-delay:1.2s}
+/* Walking bob while travelling to a new spot. */
+#qaCrewDock .crewBot.crew-roaming .crew-robot,#aniLead.crew-roaming .crew-robot{animation:crewWalk .28s ease-in-out infinite alternate}
+@keyframes crewWalk{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+/* Small hop when a member speaks in place. */
+#qaCrewDock .crewBot.crew-hop .crew-robot,#aniLead.crew-hop .crew-robot{animation:crewHop .6s ease}
+@keyframes crewHop{35%{transform:translateY(-9px)}}
+.crew-no-transition{transition:none!important}
+@media(max-width:760px){
+  /* Roaming stays in the bottom area on mobile (JS picks the spots);
+     Ani sized directly instead of the old scale transform. */
+  #aniLead.crew-free{width:52px;height:70px}
+  #aniLead.crew-free .crew-robot{width:44px;height:40px;margin-top:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #qaCrewDock .crewBot.crew-free,#aniLead.crew-free{transition:none}
+  #qaCrewDock .crewBot.crew-free .crew-robot,#aniLead.crew-free .crew-robot,
+  #qaCrewDock .crewBot.crew-roaming .crew-robot,#aniLead.crew-roaming .crew-robot,
+  #qaCrewDock .crewBot.crew-hop .crew-robot,#aniLead.crew-hop .crew-robot{animation:none!important}
+}

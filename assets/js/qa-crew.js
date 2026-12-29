@@ -10,27 +10,78 @@
  }
  const crew={Ani:ani,Astra:findCrew('Astra'),Hunter:findCrew('Hunter'),Pixel:findCrew('Pixel')};
 
- // Mark original crew elements so we can move them slightly and restore them.
- ['Astra','Hunter','Pixel'].forEach(n=>{
-   const e=crew[n];if(!e)return;
-   e.dataset.qaOriginal='true';
-   e.style.transition=(e.style.transition?e.style.transition+', ':'')+'transform .65s ease';
-   e.style.willChange='transform';
+ // Free-roaming crew: members wander the whole page and stay where they
+ // land — no home spot to return to.
+ Object.values(crew).forEach(e=>{if(e)e.classList.add('crew-free')});
+ const offsets={Ani:{x:0,y:0},Astra:{x:0,y:0},Hunter:{x:0,y:0},Pixel:{x:0,y:0}};
+ const spots={}; // desired viewport position per member
+ const dock=document.getElementById('qaCrewDock');
+ function dockScale(){
+   if(!dock||!dock.offsetWidth)return 1;
+   return dock.getBoundingClientRect().width/dock.offsetWidth||1;
+ }
+ function pickSpot(who){
+   const e=crew[who],r=e.getBoundingClientRect(),w=r.width||48,h=r.height||64;
+   const mobile=innerWidth<=760;
+   let best=null;
+   for(let i=0;i<10;i++){
+     const leftSide=Math.random()<0.5;
+     const x=leftSide?10+Math.random()*54:innerWidth-w-10-Math.random()*54;
+     let y;
+     if(mobile){ y=innerHeight-h-44-Math.random()*110; }
+     else{ y=96+Math.random()*Math.max(60,innerHeight-h-190); }
+     // Keep clear of the eye toggle (bottom-right corner).
+     if(!leftSide&&y>innerHeight-h-118)y=innerHeight-h-118-Math.random()*60;
+     const cand={x:Math.max(6,Math.min(innerWidth-w-6,x)),y:Math.max(84,Math.min(innerHeight-h-8,y))};
+     const clash=Object.entries(spots).some(([n,sp])=>n!==who&&Math.abs(sp.x-cand.x)<86&&Math.abs(sp.y-cand.y)<96);
+     best=cand;
+     if(!clash)break;
+   }
+   return best;
+ }
+ function moveTo(who,spot){
+   const e=crew[who];if(!e||reducedMotion)return;
+   spot=spot||pickSpot(who);spots[who]=spot;
+   const r=e.getBoundingClientRect(),off=offsets[who];
+   const naturalLeft=r.left-off.x*(who==='Ani'?1:dockScale());
+   const naturalTop=r.top-off.y*(who==='Ani'?1:dockScale());
+   const scale=who==='Ani'?1:dockScale();
+   off.x=(spot.x-naturalLeft)/scale;
+   off.y=(spot.y-naturalTop)/scale;
+   e.classList.add('crew-roaming');
+   e.style.transform=`translate(${off.x}px,${off.y}px)`;
+   setTimeout(()=>e.classList.remove('crew-roaming'),1600);
+ }
+ let resizeTimer=0;
+ addEventListener('resize',()=>{
+   clearTimeout(resizeTimer);
+   resizeTimer=setTimeout(()=>{
+     Object.keys(spots).forEach(who=>{
+       const e=crew[who];if(!e)return;
+       const r=e.getBoundingClientRect();
+       const spot={x:Math.max(6,Math.min(innerWidth-r.width-6,spots[who].x)),
+                   y:Math.max(84,Math.min(innerHeight-r.height-8,spots[who].y))};
+       e.classList.add('crew-no-transition');
+       moveTo(who,spot);
+       requestAnimationFrame(()=>e.classList.remove('crew-no-transition'));
+     });
+   },200);
  });
 
  let hide=0,busy=false,ambient=0,hovering=false;
  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
- [ani,document.getElementById('qaCrewDock')].forEach(el=>{
+ Object.values(crew).forEach(el=>{
    if(!el)return;
    el.addEventListener('mouseenter',()=>hovering=true);
    el.addEventListener('mouseleave',()=>hovering=false);
+   el.addEventListener('focus',()=>hovering=true);
+   el.addEventListener('blur',()=>hovering=false);
  });
  window.qaCrewSpeak=(who,msg,ms=3000)=>{busy=true;clearTimeout(ambient);anchorBubble(who,msg,ms);clearTimeout(window.qaCrewResumeTimer);window.qaCrewResumeTimer=setTimeout(()=>{busy=false;schedule()},ms+300)};
  const wait=n=>new Promise(r=>setTimeout(r,n));
 
  function anchorBubble(who,msg,ms=2600){
    const e=crew[who]||ani,r=e.getBoundingClientRect();
-   if(who!=='Ani' && (r.bottom<0 || r.top>innerHeight)) return anchorBubble('Ani','Team update: '+msg,ms);
    bn.textContent=who.toUpperCase();bt.textContent=msg;
    const color=who==='Astra'?'#a383ff':who==='Hunter'?'#ffc05d':who==='Pixel'?'#59ff9a':'#59e8ff';
    bubble.style.setProperty('--bubble-color',color);
@@ -48,40 +99,30 @@
    bubble.style.visibility='visible';
    clearTimeout(hide);hide=setTimeout(()=>bubble.classList.remove('show'),ms);
  }
- function aniMove(percent){
-   ani.classList.add('walk');ani.style.left=Math.max(2,Math.min(92,percent))+'%';
-   setTimeout(()=>ani.classList.remove('walk'),1200);
+ function aniMove(){ moveTo('Ani'); }
+ function nudge(who){
+   const e=crew[who];if(!e||reducedMotion)return;
+   e.classList.add('crew-hop');
+   setTimeout(()=>e.classList.remove('crew-hop'),650);
  }
- function nudge(who,x){
-   const e=crew[who];if(!e)return;
-   e.style.transform=`translateX(${x}px) translateY(-3px)`;
-   setTimeout(()=>e.style.transform='',2300);
- }
- // Roaming: a member walks off to inspect another spot, reports, returns.
+ // Free roaming: walk to a new edge spot anywhere on the page, report
+ // from there, and stay — the next roam starts from wherever they are.
  async function roam(who,msg){
    const e=crew[who];if(!e)return;
    if(reducedMotion){anchorBubble(who,msg,2600);await wait(2700);return}
-   e.classList.add('crew-roaming');
-   if(who==='Ani'){aniMove(10+Math.random()*22)}
-   else{
-     const spots={Astra:'translate(-120px,-30px)',Hunter:'translate(-190px,-14px)',Pixel:'translate(-70px,-42px)'};
-     e.style.transform=spots[who]||'translate(-90px,-24px)';
-   }
-   await wait(950);
-   anchorBubble(who,msg,2800);
-   await wait(2950);
-   if(who==='Ani'){aniMove(2)}else{e.style.transform=''}
-   await wait(950);
-   e.classList.remove('crew-roaming');
+   moveTo(who);
+   await wait(1650);
+   anchorBubble(who,msg,3000);
+   await wait(3150);
  }
  function think(msg){ani.classList.add('think');anchorBubble('Ani',msg,2300);setTimeout(()=>ani.classList.remove('think'),2500)}
  async function exchange(a,am,b,bm){
-   nudge(a,a==='Astra'?10:a==='Pixel'?-10:7);await wait(500);anchorBubble(a,am,2100);await wait(2250);
-   nudge(b,b==='Astra'?10:b==='Pixel'?-10:-7);anchorBubble(b,bm,2200);await wait(2350);
+   moveTo(a);await wait(1650);anchorBubble(a,am,2300);await wait(2450);
+   moveTo(b);await wait(1650);anchorBubble(b,bm,2400);await wait(2550);
  }
  function schedule(){
    clearTimeout(ambient);ambient=setTimeout(async()=>{
-     if(!busy && !hovering && !document.body.classList.contains('crew-hidden')){
+     if(!busy && !hovering && !document.hidden && !document.body.classList.contains('crew-hidden')){
        const scenes=[
         ()=>roam('Hunter','Patrolling the checkout flow… POM keeps this maintainable, no spaghetti selectors.'),
         ()=>roam('Astra','Booking API check: POST, GET, PUT, DELETE — all 10 tests accounted for.'),
@@ -97,38 +138,41 @@
        await scenes[Math.floor(Math.random()*scenes.length)]();
      }
      schedule();
-   },11000+Math.random()*7000)
+   },9000+Math.random()*6000)
  }
  schedule();
- setTimeout(()=>anchorBubble('Ani',"I'm Ani, Lead QA. We roam this page hunting bugs — click any of us to jump to our section.",3800),900);
+ setTimeout(()=>anchorBubble('Ani',"I'm Ani, Lead QA. We roam this whole page hunting bugs — click any of us to jump to our section.",3800),900);
+ // Scatter across the page shortly after load, one member at a time.
+ if(!reducedMotion){
+   ['Hunter','Astra','Pixel','Ani'].forEach((who,i)=>{
+     setTimeout(()=>{
+       if(!hovering&&!document.hidden&&!document.body.classList.contains('crew-hidden'))moveTo(who);
+     },2600+i*2400);
+   });
+ }
 
  // Automation Lab uses the original crew visually; no duplicate crew is created.
  const lab=document.getElementById('labRun');
  lab?.addEventListener('click',async()=>{
    if(busy)return;busy=true;clearTimeout(ambient);
-   aniMove(12);await wait(1300);anchorBubble('Ani','Team, begin with requirements and risk analysis.',2300);
-   await wait(2400);nudge('Astra',12);anchorBubble('Astra','I will prepare the UI automation and reusable checks.',2200);
-   await wait(2350);nudge('Hunter',10);anchorBubble('Hunter','I will validate API behavior and investigate failures.',2200);
-   await wait(2350);nudge('Pixel',-12);anchorBubble('Pixel','I will monitor CI/CD, regression and reporting.',2200);
+   aniMove();await wait(1650);anchorBubble('Ani','Team, begin with requirements and risk analysis.',2300);
+   await wait(2400);nudge('Astra');anchorBubble('Astra','I will prepare the UI automation and reusable checks.',2200);
+   await wait(2350);nudge('Hunter');anchorBubble('Hunter','I will validate API behavior and investigate failures.',2200);
+   await wait(2350);nudge('Pixel');anchorBubble('Pixel','I will monitor CI/CD, regression and reporting.',2200);
    await wait(2350);think('I will keep the quality gate blocked until defect verification and retest are complete.');
    await wait(2700);busy=false;schedule();
  });
 
  const portfolioRun=document.getElementById('runTests');
  portfolioRun?.addEventListener('click',()=>{
-   busy=true;clearTimeout(ambient);aniMove(18);
-   // Give the existing crew extra breathing room during live execution.
-   if(crew.Astra) crew.Astra.style.transform='translateX(-22px)';
-   if(crew.Hunter) crew.Hunter.style.transform='translateX(0px)';
-   if(crew.Pixel) crew.Pixel.style.transform='translateX(22px)';
+   busy=true;clearTimeout(ambient);aniMove();
    setTimeout(()=>anchorBubble('Ani','Astra, start the automated portfolio checks.'),1100);
-   setTimeout(()=>{nudge('Astra',12);anchorBubble('Astra','Automation started. I am validating the UI flow.')},3600);
-   setTimeout(()=>{nudge('Hunter',9);anchorBubble('Hunter','I found a failure. Reproducing it and collecting evidence.')},6500);
+   setTimeout(()=>{nudge('Astra');anchorBubble('Astra','Automation started. I am validating the UI flow.')},3600);
+   setTimeout(()=>{nudge('Hunter');anchorBubble('Hunter','I found a failure. Reproducing it and collecting evidence.')},6500);
    setTimeout(()=>think('Failure confirmed. Quality gate remains blocked until the fix is retested.'),9100);
-   setTimeout(()=>{nudge('Pixel',-12);anchorBubble('Pixel','Corrected build received. Starting regression and retest.')},11700);
+   setTimeout(()=>{nudge('Pixel');anchorBubble('Pixel','Corrected build received. Starting regression and retest.')},11700);
    setTimeout(()=>{
      anchorBubble('Ani','Retest verified. Good work team — quality gate can now pass.',3200);
-     setTimeout(()=>{if(crew.Astra)crew.Astra.style.transform='';if(crew.Hunter)crew.Hunter.style.transform='';if(crew.Pixel)crew.Pixel.style.transform=''},3400);
      busy=false;schedule()
    },14500);
  });
