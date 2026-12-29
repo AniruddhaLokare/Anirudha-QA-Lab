@@ -728,3 +728,28 @@ section[id]{scroll-margin-top:112px}
 @keyframes hiddenBugWiggle{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg) translateY(-2px)}}
 @media(max-width:640px){.crew-avatar.ani{width:68px;height:68px}.crew-avatar.ani .crew-emoji{font-size:34px}}
 @media(prefers-reduced-motion:reduce){.hidden-bug{animation:none}}
+
+/* ===== v14: robot crew (option B) + Ani lead special, crew jobs kept ===== */
+.crew-robot{position:relative;display:block;width:44px;height:40px;border:2px solid #38bdf8;border-radius:14px;background:linear-gradient(145deg,#16263a,#0b1524);box-shadow:inset 0 0 14px rgba(56,189,248,.12)}
+.crew-robot .crew-ant{position:absolute;left:50%;top:-10px;width:2px;height:9px;margin-left:-1px;background:currentColor}
+.crew-robot .crew-ant:after{content:'';position:absolute;top:-6px;left:-3px;width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 9px currentColor}
+.crew-robot .crew-eye{position:absolute;top:13px;width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor}
+.crew-robot .crew-eye.l{left:10px}.crew-robot .crew-eye.r{right:10px}
+.crew-robot .crew-mouth{position:absolute;left:50%;bottom:8px;width:16px;height:5px;margin-left:-8px;border-radius:999px;background:currentColor;opacity:.9}
+.crew-avatar.ani{color:#38bdf8}.crew-avatar.astra{color:#a78bfa}.crew-avatar.hunter{color:#fb923c}.crew-avatar.pixel{color:#34d399}
+.crew-avatar.astra .crew-robot{border-color:#a78bfa;box-shadow:inset 0 0 14px rgba(167,139,250,.14)}
+.crew-avatar.hunter .crew-robot{border-color:#fb923c;box-shadow:inset 0 0 14px rgba(251,146,60,.14)}
+.crew-avatar.pixel .crew-robot{border-color:#34d399;box-shadow:inset 0 0 14px rgba(52,211,153,.14)}
+.crew-avatar.ani .crew-robot{width:56px;height:50px;border:3px solid #38bdf8;border-radius:17px;box-shadow:0 0 22px rgba(56,189,248,.45),inset 0 0 16px rgba(56,189,248,.18)}
+.crew-avatar.ani .crew-robot .crew-eye{top:16px;width:8px;height:8px}.crew-avatar.ani .crew-robot .crew-eye.l{left:13px}.crew-avatar.ani .crew-robot .crew-eye.r{right:13px}
+.crew-avatar.ani .crew-robot .crew-mouth{bottom:10px;width:20px;margin-left:-10px}
+#qaCrewDock .crewBot.astra{color:#a78bfa}#qaCrewDock .crewBot.hunter{color:#fb923c}#qaCrewDock .crewBot.pixel{color:#34d399}
+#qaCrewDock .crewBot .crew-robot{width:48px;height:44px;margin-top:8px}
+#qaCrewDock .crewBot.astra .crew-robot{border-color:#a78bfa}
+#qaCrewDock .crewBot.hunter .crew-robot{border-color:#fb923c}
+#qaCrewDock .crewBot.pixel .crew-robot{border-color:#34d399}
+#aniLead{color:#38bdf8}
+#aniLead .crew-robot{width:62px;height:56px;margin:12px auto 0;border:3px solid #38bdf8;border-radius:18px;box-shadow:0 0 26px rgba(56,189,248,.5),inset 0 0 16px rgba(56,189,248,.18)}
+#aniLead .crew-robot .crew-eye{top:18px;width:9px;height:9px}#aniLead .crew-robot .crew-eye.l{left:14px}#aniLead .crew-robot .crew-eye.r{right:14px}
+#aniLead .crew-robot .crew-mouth{bottom:11px;width:22px;margin-left:-11px}
+@media(max-width:640px){.crew-avatar.ani .crew-robot{width:48px;height:44px}}
