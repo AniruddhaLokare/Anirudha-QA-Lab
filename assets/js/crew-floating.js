@@ -47,7 +47,6 @@
   const KEY = 'qaCrewHidden';
   function applyHidden(hidden) {
     document.body.classList.toggle('crew-hidden', hidden);
-    toggle.textContent = hidden ? 'Show crew' : 'Hide crew';
     toggle.setAttribute('aria-pressed', String(hidden));
     toggle.setAttribute('aria-label', hidden ? 'Show floating QA crew' : 'Hide floating QA crew');
   }

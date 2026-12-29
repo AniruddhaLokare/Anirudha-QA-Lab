@@ -155,10 +155,13 @@ test('playwright lab real run triggers and shows real counts', async ({ page }) 
 test('floating crew glow follows section and hide toggle works', async ({ page }) => {
   await page.locator('#caseStudies').scrollIntoViewIfNeeded();
   await expect(page.locator('#qaCrewDock .crewBot.hunter')).toHaveClass(/crew-active/);
+  await page.locator('#qaCrewDock .crewBot.pixel').hover();
+  await expect(page.locator('#qaCrewDock .crewBot.pixel')).toHaveCSS('opacity', '1');
   await page.locator('#crewToggle').click();
   await expect(page.locator('#qaCrewDock')).toBeHidden();
   await expect(page.locator('#aniLead')).toBeHidden();
-  await expect(page.locator('#crewToggle')).toHaveText('Show crew');
+  await expect(page.locator('#crewToggle .eye-off')).toBeVisible();
+  await expect(page.locator('#crewToggle .eye-on')).toBeHidden();
   await page.locator('#crewToggle').click();
   await expect(page.locator('#qaCrewDock')).toBeVisible();
 });
