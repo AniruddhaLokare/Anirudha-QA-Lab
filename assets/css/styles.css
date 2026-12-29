@@ -581,3 +581,9 @@ body{background:radial-gradient(900px 450px at 85% -10%,rgba(56,189,248,.13),tra
 .stack-code .tok-var{color:#7dd3fc}
 .stack-code .tok-str{color:#86efac}
 @media(max-width:640px){.stack-code{padding:16px 18px}.stack-code pre{font-size:12px;line-height:1.9}}
+
+/* v6: tighten hero -> stack gap (was ~124px: stats margin-bottom 26 + hero padding-bottom 64 !important + stack padding-top 34) */
+.hero.hero-refined{padding:56px 0 20px!important}
+.hero-refined .hero-stats{margin-bottom:0}
+.stack-section{padding-top:24px}
+@media(max-width:900px){.hero.hero-refined{padding:40px 0 16px!important}.stack-section{padding-top:20px}}
