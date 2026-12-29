@@ -92,11 +92,25 @@ test('mobile navigation opens and closes', async ({ page, isMobile }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('api lab run simulation completes', async ({ page }) => {
+test('api lab real run triggers and shows real counts', async ({ page }) => {
+  await page.route('**/api/trigger-api', route => route.fulfill({
+    status: 202, contentType: 'application/json',
+    body: JSON.stringify({ success: true }),
+  }));
+  await page.route('**/api/api-results', route => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify({
+      available: true, status: 'completed', conclusion: 'success',
+      runNumber: 42, passed: 10, failed: 0, skipped: 0, total: 10,
+      createdAt: new Date().toISOString(), htmlUrl: 'https://github.com/example/run/42',
+    }),
+  }));
   const card = page.locator('#projects .live-project').nth(1);
-  await card.locator('[data-run-btn]').click();
-  await expect(card.locator('[data-run-summary]')).toContainText('all passing', { timeout: 10000 });
-  await expect(card.locator('.run-line.done')).toHaveCount(6);
+  await card.locator('[data-real-run-btn]').click();
+  await expect(page.locator('.pass-hint')).toContainText('runtest');
+  await page.locator('#passphraseInput').fill('runtest');
+  await page.locator('#passphraseSubmit').click();
+  await expect(card.locator('[data-real-status]')).toContainText('10/10 passed', { timeout: 10000 });
 });
 
 test('playwright lab real run triggers and shows real counts', async ({ page }) => {

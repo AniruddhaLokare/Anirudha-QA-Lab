@@ -669,3 +669,7 @@ section[id]{scroll-margin-top:112px}
 .real-run-status{font-size:12.5px;color:#cbd5e1}
 .real-run-status:empty{display:none}
 .real-run-status a{color:#7dd3fc;font-weight:600;text-decoration:none}
+
+/* v11 passphrase hint */
+.pass-hint{font-size:13px;color:#7dd3fc;background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:10px;padding:8px 12px;margin:10px 0 0}
+.pass-hint b{color:#e2e8f0}
