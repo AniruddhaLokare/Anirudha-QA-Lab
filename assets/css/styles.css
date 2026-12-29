@@ -933,3 +933,26 @@ body.crew-hidden #crewToggle:hover{border-color:rgba(148,163,184,.7);box-shadow:
   #qaCrewDock .crewBot.crew-roaming .crew-robot,#aniLead.crew-roaming .crew-robot,
   #qaCrewDock .crewBot.crew-hop .crew-robot,#aniLead.crew-hop .crew-robot{animation:none!important}
 }
+
+/* ===== v22: crew team bond — meet chats, standup, celebration, sleep ===== */
+/* Chatting pair: gentle lean + stronger glow, side by side, never overlapping. */
+#qaCrewDock .crewBot.crew-chat,#aniLead.crew-chat{opacity:1!important;filter:none!important;z-index:9999}
+#qaCrewDock .crewBot.crew-chat .crew-robot,#aniLead.crew-chat .crew-robot{box-shadow:0 0 30px currentColor,inset 0 0 16px rgba(255,255,255,.16);filter:brightness(1.18)}
+/* Celebration: everyone jumps when real tests pass. */
+#qaCrewDock .crewBot.crew-celebrate .crew-robot,#aniLead.crew-celebrate .crew-robot{animation:crewCelebrate .55s ease-in-out 3;animation-delay:var(--celebrate-delay,0s)}
+@keyframes crewCelebrate{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px) rotate(-3deg)}70%{transform:translateY(-6px) rotate(3deg)}}
+.crew-confetti{position:fixed;inset:0;pointer-events:none;z-index:10000;overflow:hidden}
+.crew-confetti span{position:absolute;width:7px;height:11px;border-radius:2px;opacity:0;animation:crewConfetti 1.5s ease-out forwards}
+@keyframes crewConfetti{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 90px)) rotate(var(--rot))}}
+/* Sleep mode: closed eyes, 💤, no bobbing. */
+.crew-zzz{position:absolute;top:-14px;right:-8px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .5s ease;z-index:5}
+body.crew-sleeping .crew-zzz{opacity:1;animation:crewZzz 2.4s ease-in-out infinite}
+@keyframes crewZzz{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.12)}}
+body.crew-sleeping #qaCrewDock .crewBot .crew-robot,body.crew-sleeping #aniLead .crew-robot{animation:none!important;filter:saturate(.6) brightness(.85)}
+body.crew-sleeping #qaCrewDock .crewBot .crew-eye,body.crew-sleeping #aniLead .crew-eye{animation:none!important;transform:scaleY(.12)}
+body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
+@media(prefers-reduced-motion:reduce){
+  #qaCrewDock .crewBot.crew-celebrate .crew-robot,#aniLead.crew-celebrate .crew-robot{animation:none!important}
+  .crew-confetti{display:none}
+  body.crew-sleeping .crew-zzz{animation:none}
+}

@@ -182,3 +182,30 @@ test('crew roams freely across the page and stays there', async ({ page }) => {
   await expect(page.locator('#aniLead')).toBeHidden();
   await expect(page.locator('#qaCrewDock .crewBot.hunter')).toBeHidden();
 });
+
+test('crew team bond: standup row has no overlaps, celebration and sleep work', async ({ page }) => {
+  // Standup gathers everyone in a row without overlapping.
+  await page.evaluate(() => (window as any).qaCrewStandup());
+  await page.waitForTimeout(2000);
+  const boxes = await page.evaluate(() => {
+    const els = [...document.querySelectorAll('#aniLead, #qaCrewDock .crewBot')];
+    return els.map(el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+  });
+  for (let i = 0; i < boxes.length; i++) {
+    for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      const overlap = a.x < b.x + b.w - 2 && a.x + a.w - 2 > b.x && a.y < b.y + b.h - 2 && a.y + a.h - 2 > b.y;
+      expect(overlap).toBe(false);
+    }
+  }
+  // Celebration on real tests passing.
+  await page.evaluate(() => document.dispatchEvent(new CustomEvent('qa:real-run-complete', { detail: { passed: true, runNumber: 99, counts: '14/14 passed' } })));
+  await expect(page.locator('.crew-confetti span').first()).toBeAttached();
+  await expect(page.locator('#aniLead.crew-celebrate')).toHaveCount(1);
+  // Sleep mode, then wake on mouse move.
+  await page.waitForTimeout(5200);
+  await page.evaluate(() => (window as any).qaCrewSleepNow());
+  await expect(page.locator('body.crew-sleeping')).toHaveCount(1);
+  await page.mouse.move(200, 200);
+  await expect(page.locator('body.crew-sleeping')).toHaveCount(0);
+});
