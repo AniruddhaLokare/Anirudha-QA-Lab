@@ -1,6 +1,7 @@
 // Crew jobs: each member does real work on the page.
-// Pixel announces real test results, Astra reports live API CI status,
-// Hunter runs a bug-hunt game, Ani gives section tips while scrolling.
+// Pixel announces real test results, Astra reports live API CI status on
+// hover, Ani gives framework tips while scrolling. Clicking a floating
+// member navigates to their section (see crew-floating.js).
 (() => {
   const speak = (who, msg, ms) => window.qaCrewSpeak && window.qaCrewSpeak(who, msg, ms);
 
@@ -31,51 +32,26 @@
     return astraCache.text;
   }
   const astraDock = document.querySelector('#qaCrewDock .crewBot.astra');
-  astraDock?.addEventListener('click', async () => speak('Astra', await astraStatus(), 4200));
+  let astraSpokeAt = 0;
+  astraDock?.addEventListener('mouseenter', async () => {
+    if (Date.now() - astraSpokeAt < 30000) return;
+    astraSpokeAt = Date.now();
+    speak('Astra', await astraStatus(), 4200);
+  });
   const astraAvatar = document.querySelector('.crew-avatar.astra .crew-bubble');
   document.querySelector('.crew-avatar.astra')?.addEventListener('mouseenter', async () => {
     if (astraAvatar) astraAvatar.innerHTML = '<b>Astra</b>' + await astraStatus();
   });
 
-  // Hunter: bug-hunt game — 3 bugs hide on the page, click to catch.
-  const hunterDock = document.querySelector('#qaCrewDock .crewBot.hunter');
-  let huntActive = false;
-  hunterDock?.addEventListener('click', () => {
-    const remaining = document.querySelectorAll('.hidden-bug').length;
-    if (huntActive && remaining) { speak('Hunter', `${remaining} bug${remaining > 1 ? 's' : ''} still hiding — keep hunting!`, 3200); return; }
-    huntActive = true;
-    let found = 0;
-    const spots = [
-      { left: '8%', top: '22%' }, { left: '86%', top: '38%' }, { left: '45%', top: '78%' },
-    ];
-    spots.forEach((spot) => {
-      const bug = document.createElement('button');
-      bug.className = 'hidden-bug';
-      bug.type = 'button';
-      bug.textContent = '🐛';
-      bug.setAttribute('aria-label', 'Hidden bug — click to catch');
-      bug.style.left = spot.left;
-      bug.style.top = spot.top;
-      bug.addEventListener('click', () => {
-        bug.remove();
-        found += 1;
-        speak('Hunter', found < 3 ? `Bug caught! ${found}/3 — ${3 - found} to go.` : 'All 3 bugs caught! Quality gate passed ✓', 3600);
-        if (found === 3) huntActive = false;
-      });
-      document.body.appendChild(bug);
-    });
-    speak('Hunter', 'I hid 3 bugs on this page. Find and click them!', 3800);
-  });
-
   // Ani: section tips while scrolling (throttled, only after first scroll).
   const tips = {
-    about: "That's my story — 5.6 years across banking & telecom.",
-    projects: 'These projects really run — hit Run real tests and watch.',
-    experience: 'Experience & impact — the numbers behind the work.',
-    characters: "That's us, the QA crew. Click anyone!",
-    caseStudies: 'Case studies: challenge, framework, measurable outcome.',
-    skills: 'My automation toolkit — Playwright first.',
-    contact: "Like what you see? Let's talk.",
+    about: '5.6 years, banking & telecom — and yes, I still read the trace first.',
+    projects: 'These really run on GitHub Actions. Hit Run real tests — passphrase is in the hint.',
+    experience: 'Playwright POM framework from scratch, ~30% less maintenance. Numbers inside.',
+    characters: "That's us. We roam, we hunt bugs, we click through to our sections.",
+    caseStudies: 'Challenge, framework, outcome — with HTML report evidence, not screenshots of hope.',
+    skills: 'Playwright + TypeScript first, Selenium and UFT in the toolkit too.',
+    contact: 'Like the framework? Imagine what it does for your regression suite. Let\'s talk.',
   };
   let lastTip = 0, scrolled = false;
   addEventListener('scroll', () => { scrolled = true; }, { once: true, passive: true });

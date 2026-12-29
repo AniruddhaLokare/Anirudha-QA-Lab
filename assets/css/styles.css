@@ -827,3 +827,41 @@ body.crew-hidden #crewToggle .eye-on{display:none}
 body.crew-hidden #crewToggle .eye-off{display:block}
 #crewToggle:hover{border-color:rgba(52,211,153,.9);box-shadow:0 0 20px rgba(52,211,153,.5)}
 body.crew-hidden #crewToggle:hover{border-color:rgba(148,163,184,.7);box-shadow:0 0 14px rgba(148,163,184,.3)}
+
+
+/* ===== v19: smaller floating crew, eyes higher, roaming, no wave ===== */
+/* Floating members smaller: Ani ~52px robot, dock ~44px members */
+#aniLead{width:64px;height:84px;cursor:pointer}
+#aniLead .crew-robot{width:52px;height:47px;margin-top:10px;border-radius:16px}
+#aniLead .crew-crown{font-size:19px;top:-2px;right:0}
+#aniLead .crew-lead-badge{bottom:12px;font-size:8px;padding:2px 7px}
+#qaCrewDock{gap:7px;bottom:48px}
+#qaCrewDock .crewBot{width:44px;height:58px;cursor:pointer}
+#qaCrewDock .crewBot .crew-robot{width:38px;height:35px;margin-top:7px;border-radius:12px}
+#qaCrewDock .crewBot .tag{font-size:7px;margin-top:3px}
+/* Robot eyes slightly higher on the face (all crew) */
+.crew-robot .crew-eye{top:10px}
+.crew-avatar .crew-robot .crew-eye{top:11px}
+.crew-avatar.ani .crew-robot .crew-eye{top:13px}
+#qaCrewDock .crewBot .crew-robot .crew-eye{top:9px;width:6px;height:6px}
+#qaCrewDock .crewBot .crew-robot .crew-eye.l{left:9px}
+#qaCrewDock .crewBot .crew-robot .crew-eye.r{right:9px}
+#qaCrewDock .crewBot .crew-robot .crew-mouth{bottom:6px;width:13px;margin-left:-6.5px}
+#aniLead .crew-robot .crew-eye{top:13px;width:8px;height:8px}
+#aniLead .crew-robot .crew-eye.l{left:12px}
+#aniLead .crew-robot .crew-eye.r{right:12px}
+#aniLead .crew-robot .crew-mouth{bottom:8px;width:19px;margin-left:-9.5px;height:9px}
+/* Eye toggle smaller */
+#crewToggle{width:30px;height:27px;border-radius:9px;right:16px;bottom:12px}
+#crewToggle .eye-icon{width:16px;height:16px}
+/* Roaming: member walks away from dock/lead and back */
+#qaCrewDock .crewBot.crew-roaming,#aniLead.crew-roaming{animation:none!important;transition:transform .9s cubic-bezier(.22,.8,.24,1),opacity .45s ease,filter .45s ease;z-index:9999}
+#qaCrewDock .crewBot{transition:transform .9s cubic-bezier(.22,.8,.24,1),opacity .45s ease,filter .45s ease}
+@media(max-width:760px){
+  #qaCrewDock{bottom:40px;right:6px}
+  #crewToggle{right:10px;bottom:8px;width:28px;height:25px}
+  #aniLead{left:8px;bottom:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  #qaCrewDock .crewBot.crew-roaming,#aniLead.crew-roaming{transition:none}
+}
