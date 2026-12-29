@@ -999,3 +999,13 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
   .skill-card{padding:10px 6px}
   .skill-list li{font-size:12px;line-height:1.55}
 }
+
+/* ===== v26: Skills — bullet points, headings centered ===== */
+.skill-card{text-align:left;padding:12px 12px}
+.skill-card h3{text-align:center}
+.skill-list{list-style:none;margin-top:7px;padding:0 0 0 2px}
+.skill-list li{position:relative;padding-left:14px;text-align:left}
+.skill-list li::before{content:"•";position:absolute;left:0;color:var(--skill-accent);font-weight:700}
+@media(max-width:700px){
+  .skill-card{padding:10px 10px}
+}
