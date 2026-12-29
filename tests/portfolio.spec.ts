@@ -165,3 +165,20 @@ test('floating crew glow follows section and hide toggle works', async ({ page }
   await page.locator('#crewToggle').click();
   await expect(page.locator('#qaCrewDock')).toBeVisible();
 });
+
+test('crew roams freely across the page and stays there', async ({ page }) => {
+  await expect(page.locator('#qaCrewDock .crewBot.crew-free')).toHaveCount(3);
+  await expect(page.locator('#aniLead.crew-free')).toHaveCount(1);
+  // Initial scatter moves members away from their dock/lead spots.
+  await expect.poll(async () => page.evaluate(() => {
+    const els = [...document.querySelectorAll('#qaCrewDock .crewBot, #aniLead')];
+    return els.filter(el => {
+      const t = getComputedStyle(el).transform;
+      return t && t !== 'none';
+    }).length;
+  }), { timeout: 15000 }).toBeGreaterThanOrEqual(2);
+  // Eye toggle still hides the whole roaming crew.
+  await page.locator('#crewToggle').click();
+  await expect(page.locator('#aniLead')).toBeHidden();
+  await expect(page.locator('#qaCrewDock .crewBot.hunter')).toBeHidden();
+});
