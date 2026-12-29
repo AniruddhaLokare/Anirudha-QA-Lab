@@ -65,7 +65,8 @@
     if (st.bar) st.bar.style.width = passed ? '100%' : '0%';
   }
 
-  function finish(st, html, passed) {
+  function finish(st, html, passed, detail) {
+    document.dispatchEvent(new CustomEvent('qa:real-run-complete', { detail: Object.assign({ passed, title: st.title }, detail || {}) }));
     if (st.polling) { clearInterval(st.polling); st.polling = null; }
     stopWaitingAnimation(st, passed);
     setStatus(st, html);
@@ -100,7 +101,7 @@
         st.summary.classList.toggle('show', passed);
       }
       const link = data.htmlUrl ? ` · <a href="${data.htmlUrl}" target="_blank" rel="noopener noreferrer">view run ↗</a>` : '';
-      finish(st, `${passed ? '✅' : '❌'} Real run #${data.runNumber || ''} ${passed ? 'passed' : data.conclusion} — ${counts}${link}`, passed);
+      finish(st, `${passed ? '✅' : '❌'} Real run #${data.runNumber || ''} ${passed ? 'passed' : data.conclusion} — ${counts}${link}`, passed, { counts, runNumber: data.runNumber });
     } catch {
       // network blip: keep polling
     }
