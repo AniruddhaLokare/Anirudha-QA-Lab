@@ -107,8 +107,8 @@ test('api lab real run triggers and shows real counts', async ({ page }) => {
   }));
   const card = page.locator('#projects .live-project').nth(1);
   await card.locator('[data-real-run-btn]').click();
-  await expect(page.locator('.pass-hint')).toContainText('quality');
-  await page.locator('#passphraseInput').fill('quality');
+  await expect(page.locator('.pass-hint')).toContainText('runtest');
+  await page.locator('#passphraseInput').fill('runtest');
   await page.locator('#passphraseSubmit').click();
   await expect(card.locator('[data-real-status]')).toContainText('10/10 passed', { timeout: 10000 });
 });
