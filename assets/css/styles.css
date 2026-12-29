@@ -766,3 +766,25 @@ section[id]{scroll-margin-top:112px}
 .crew-avatar.ani:hover .crew-wave,#aniLead:hover .crew-wave{animation:aniWave 1.1s ease-in-out infinite}
 @keyframes aniWave{0%,100%{transform:rotate(8deg)}50%{transform:rotate(38deg)}}
 @media(prefers-reduced-motion:reduce){.crew-avatar.ani .crew-robot .crew-eye,#aniLead .crew-robot .crew-eye,.crew-wave{animation:none}}
+
+/* ===== v15: crew row spacing — no squash, Ani bigger without covering others ===== */
+#characters.crew-compact{overflow:visible}
+.crew-row{gap:30px;padding:30px 34px;overflow:visible;align-items:center}
+.crew-avatars{gap:16px;padding:14px 6px 12px;align-items:center}
+.crew-avatar{width:70px;height:70px;margin-left:0;flex:none}
+.crew-avatar.ani{width:92px;height:92px;margin-right:4px}
+.crew-avatar .crew-robot{width:46px;height:42px;border-radius:14px}
+.crew-avatar.ani .crew-robot{width:60px;height:54px;border-radius:18px}
+.crew-avatar .crew-robot .crew-eye{top:14px}
+.crew-avatar.ani .crew-robot .crew-eye{top:17px}
+.crew-crown{top:-18px;right:2px}
+.crew-wave{top:4px;right:-6px}
+.crew-bubble{z-index:20}
+.crew-avatar:first-child .crew-bubble{left:0;transform:translate(0,4px)}
+.crew-avatar:first-child:hover .crew-bubble,.crew-avatar:first-child:focus-visible .crew-bubble,.crew-avatar:first-child.show-bubble .crew-bubble{transform:translate(0,0)}
+.crew-avatar:first-child .crew-bubble:after{left:42px}
+.crew-avatar:last-child .crew-bubble{left:auto;right:0;transform:translate(0,4px)}
+.crew-avatar:last-child:hover .crew-bubble,.crew-avatar:last-child:focus-visible .crew-bubble,.crew-avatar:last-child.show-bubble .crew-bubble{transform:translate(0,0)}
+.crew-avatar:last-child .crew-bubble:after{left:auto;right:30px}
+.crew-row-text{flex:1;min-width:220px}
+@media(max-width:760px){.crew-row{flex-wrap:wrap;gap:18px;padding:26px 24px}.crew-avatars{flex-wrap:wrap;gap:12px}.crew-avatar{width:62px;height:62px}.crew-avatar.ani{width:80px;height:80px}.crew-avatar .crew-robot{width:42px;height:38px}.crew-avatar.ani .crew-robot{width:52px;height:47px}}
