@@ -78,7 +78,7 @@ test('code-style stack replaces skills marquee', async ({ page }) => {
   await expect(stack).toContainText("'Azure Test Plans'");
 });
 
-test('skills use four compact category cards', async ({ page }) => {
+test('skills use four vertical blocks in one row', async ({ page }) => {
   const skills = page.locator('#skills');
   await expect(skills.locator('.kicker')).toHaveText('05 / SKILLS');
   const cards = skills.locator('.skill-card');
@@ -96,7 +96,12 @@ test('skills use four compact category cards', async ({ page }) => {
   const columns = await skills.locator('.skill-grid').evaluate(el =>
     getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
   const viewportWidth = await page.evaluate(() => window.innerWidth);
-  expect(columns).toBe(viewportWidth <= 700 ? 1 : 2);
+  expect(columns).toBe(viewportWidth <= 700 ? 2 : 4);
+  // Skills listed one by one vertically inside each block, centered
+  await expect(cards.nth(0).locator('.skill-list li')).toHaveCount(6);
+  await expect(cards.nth(0).locator('.skill-list li').first()).toHaveText('Playwright (TS/JS)');
+  const align = await cards.nth(0).evaluate(el => getComputedStyle(el).textAlign);
+  expect(align).toBe('center');
 });
 
 test('removed simulation sections stay removed', async ({ page }) => {
