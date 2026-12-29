@@ -1009,3 +1009,69 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
 @media(max-width:700px){
   .skill-card{padding:10px 10px}
 }
+
+/* ===== v27: Contact — STATUS + CONNECT combined ===== */
+#contact.contact-section{padding:56px 0!important}
+.contact-combined{
+  max-width:860px;
+  margin:0 auto;
+  padding:36px 28px;
+  text-align:center;
+  border-radius:18px;
+  background:rgba(15,23,42,.55);
+  border:1px solid rgba(148,163,184,.22);
+  box-shadow:0 18px 44px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+#contact .contact-combined .kicker{color:#7dd3fc}
+.contact-combined h2{font-size:30px;margin:14px 0 0}
+.contact-status-pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  max-width:100%;
+  margin-top:18px;
+  padding:7px 16px;
+  border-radius:999px;
+  background:rgba(52,211,153,.12);
+  border:1px solid rgba(52,211,153,.45);
+  color:#34d399;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.06em;
+  line-height:1.45;
+}
+.contact-status-pill::before{
+  content:"";
+  flex:0 0 auto;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#34d399;
+  box-shadow:0 0 10px rgba(52,211,153,.8);
+}
+.contact-copy{max-width:620px;margin:14px auto 0;color:#94a3b8;font-size:14px;line-height:1.7}
+#contact .contact-combined .contactlinks{justify-content:center;flex-wrap:wrap;margin-top:22px}
+#contact .contact-combined .contactlinks .btn{
+  border-radius:999px;
+  padding:10px 20px;
+  font-size:14px;
+  letter-spacing:0;
+  background:rgba(255,255,255,.03);
+  border-color:rgba(148,163,184,.4);
+  box-shadow:none;
+}
+#contact .contact-combined .contactlinks .btn.primary{background:#38bdf8;border-color:#38bdf8;color:#082f49}
+#contact .contact-combined .contactlinks .btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+@media(max-width:700px){
+  #contact.contact-section{padding:40px 0!important}
+  .contact-combined{padding:28px 18px}
+  .contact-combined h2{font-size:25px}
+  .contact-status-pill{font-size:11px;padding:7px 12px}
+  #contact .contact-combined .contactlinks .btn{padding:10px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #contact .contact-combined .contactlinks .btn:hover{transform:none}
+}

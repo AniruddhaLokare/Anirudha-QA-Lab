@@ -44,6 +44,36 @@ test('recruiter links and resume asset are usable', async ({ page, request }) =>
   await expect(page.locator('#linkedin')).toHaveAttribute('href', /^https:\/\//);
 });
 
+test('contact combines status and connect in one centered block', async ({ page }) => {
+  const contact = page.locator('#contact');
+  const combined = contact.locator('.contact-combined');
+  await expect(combined).toHaveCount(1);
+  await expect(contact.locator('.contactbox')).toHaveCount(0);
+  await expect(contact).not.toContainText('STATUS');
+  await expect(contact).not.toContainText('CONNECT');
+  await expect(combined.locator('.kicker')).toHaveText('06 / CONTACT');
+  await expect(combined.locator('h2')).toHaveText("Let's build reliable software.");
+  await expect(combined.locator('#availability')).toHaveText('OPEN TO QA AUTOMATION OPPORTUNITIES');
+  await expect(combined.locator('.contact-copy')).toHaveText(
+    'Open to QA Automation / SDET opportunities and interesting engineering problems.');
+
+  const links = combined.locator('.contactlinks a');
+  await expect(links).toHaveCount(4);
+  await expect(links).toHaveText(['LinkedIn', 'GitHub', 'Email', 'Resume ↓']);
+  await expect(page.locator('#linkedin')).toHaveAttribute('href', 'https://www.linkedin.com/in/aniruddha-lokare/');
+  await expect(page.locator('#github')).toHaveAttribute('href', 'https://github.com/AniruddhaLokare');
+  await expect(page.locator('#email')).toHaveAttribute('href', 'mailto:lokareanirudha@gmail.com');
+  await expect(page.locator('#resume')).toHaveAttribute('href', /Aniruddha_Lokare_Resume\.pdf$/);
+
+  const align = await combined.evaluate(el => getComputedStyle(el).textAlign);
+  expect(align).toBe('center');
+  const linksStyle = await combined.locator('.contactlinks').evaluate(el => {
+    const s = getComputedStyle(el);
+    return { justifyContent: s.justifyContent, flexWrap: s.flexWrap };
+  });
+  expect(linksStyle).toEqual({ justifyContent: 'center', flexWrap: 'wrap' });
+});
+
 test('QA crew compact row guides to sections, dock intact', async ({ page }) => {
   const avatars = page.locator('#characters .crew-avatar');
   await expect(avatars).toHaveCount(4);
