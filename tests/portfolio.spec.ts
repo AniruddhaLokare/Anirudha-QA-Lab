@@ -60,6 +60,14 @@ test('QA crew of four is present without duplicate cards', async ({ page }) => {
   await expect(page.locator('#qaCrewDock .crewBot')).toHaveCount(3);
 });
 
+test('code-style stack replaces skills marquee', async ({ page }) => {
+  await expect(page.locator('.marquee')).toHaveCount(0);
+  const stack = page.locator('.stack-code');
+  await expect(stack).toContainText('const stack');
+  await expect(stack).toContainText("'Playwright'");
+  await expect(stack).toContainText("'Azure Test Plans'");
+});
+
 test('removed simulation sections stay removed', async ({ page }) => {
   await expect(page.locator('#realTestingLab')).toHaveCount(0);
   await expect(page.locator('#framework')).toHaveCount(0);
