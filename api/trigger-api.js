@@ -23,6 +23,15 @@ const RESERVE_EXECUTION = `
   return {1, count}
 `;
 
+async function githubError(response) {
+  let message = '';
+  try {
+    const data = await response.clone().json();
+    message = typeof data?.message === 'string' ? data.message.slice(0, 160) : '';
+  } catch {}
+  return message ? `GitHub ${response.status}: ${message}` : `GitHub ${response.status}`;
+}
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
@@ -55,8 +64,14 @@ module.exports = async function handler(req, res) {
     !redisUrl ||
     !redisToken
   ) {
+    const missing = [
+      !token && 'GITHUB_ACTIONS_TOKEN',
+      !passphrase && 'PLAYWRIGHT_TRIGGER_PASSPHRASE',
+      !redisUrl && 'KV_REST_API_URL',
+      !redisToken && 'KV_REST_API_TOKEN'
+    ].filter(Boolean);
     return res.status(503).json({
-      error: 'Server configuration incomplete'
+      error: `Server configuration incomplete (missing: ${missing.join(', ')})`
     });
   }
 
@@ -147,7 +162,11 @@ module.exports = async function handler(req, res) {
     );
 
     if (!runsResponse.ok) {
-      throw new Error('Unable to verify workflow status');
+      await redis.del(cooldownKey).catch(() => {});
+      const detail = await githubError(runsResponse);
+      return res.status(502).json({
+        error: `Unable to verify workflow status (${detail}). Check the GitHub token can access this repository.`
+      });
     }
 
     const runsData = await runsResponse.json();
@@ -157,6 +176,7 @@ module.exports = async function handler(req, res) {
     );
 
     if (activeRun) {
+      await redis.del(cooldownKey).catch(() => {});
       return res.status(409).json({
         error: 'An API test execution is already active. Please wait until it completes.'
       });
@@ -175,13 +195,18 @@ module.exports = async function handler(req, res) {
     );
 
     if (!response.ok) {
-      console.error(
-        'GitHub workflow dispatch failed:',
-        response.status
-      );
-
+      await redis.del(cooldownKey).catch(() => {});
+      const detail = await githubError(response);
+      console.error('GitHub workflow dispatch failed:', detail);
+      const hint = response.status === 403
+        ? 'The GitHub token likely lacks Actions write permission for this repository.'
+        : response.status === 404
+          ? 'Workflow or repository not accessible to the GitHub token.'
+          : response.status === 422
+            ? 'Workflow cannot be dispatched (missing workflow_dispatch or wrong ref).'
+            : 'Please try again later.';
       return res.status(502).json({
-        error: 'Unable to start workflow'
+        error: `Unable to start workflow (${detail}). ${hint}`
       });
     }
 
