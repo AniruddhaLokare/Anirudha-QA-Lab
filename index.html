@@ -151,7 +151,7 @@
 <section class="section reveal crew-compact" id="characters"><div class="wrap">
 <div class="kicker">04 / QA CREW</div>
 <div class="crew-row card">
-<div class="crew-avatars"><a class="crew-avatar ani" href="#about" data-crew="Ani" aria-label="Ani, Automation Lead. Let's ship quality — start with About →"><span class="crew-face" aria-hidden="true"><i class="crew-ant"></i><i class="crew-eye l"></i><i class="crew-eye r"></i><i class="crew-smile"></i></span><span class="crew-bubble" role="tooltip"><b>Ani</b>Let's ship quality — start with About →</span></a><a class="crew-avatar astra" href="#projects" data-crew="Astra" aria-label="Astra, Automation Engineer. I watch the API Lab — see it run →"><span class="crew-face" aria-hidden="true"><i class="crew-ant"></i><i class="crew-eye l"></i><i class="crew-eye r"></i><i class="crew-smile"></i></span><span class="crew-bubble" role="tooltip"><b>Astra</b>I watch the API Lab — see it run →</span></a><a class="crew-avatar hunter" href="#caseStudies" data-crew="Hunter" aria-label="Hunter, Defect Hunter. Bug found! My case studies are this way →"><span class="crew-face" aria-hidden="true"><i class="crew-ant"></i><i class="crew-eye l"></i><i class="crew-eye r"></i><i class="crew-smile"></i></span><span class="crew-bubble" role="tooltip"><b>Hunter</b>Bug found! My case studies are this way →</span></a><a class="crew-avatar pixel" href="#projects" data-crew="Pixel" aria-label="Pixel, CI/CD Guardian. Pipeline pass ✓ — run the real tests →"><span class="crew-face" aria-hidden="true"><i class="crew-ant"></i><i class="crew-eye l"></i><i class="crew-eye r"></i><i class="crew-smile"></i></span><span class="crew-bubble" role="tooltip"><b>Pixel</b>Pipeline pass ✓ — run the real tests →</span></a></div>
+<div class="crew-avatars"><a class="crew-avatar ani" href="#about" data-crew="Ani" aria-label="Ani, Automation Lead. Let's ship quality — start with About →"><span class="crew-emoji" aria-hidden="true">🧑‍💻</span><span class="crew-crown" aria-hidden="true">👑</span><span class="crew-lead-badge">LEAD QA</span><span class="crew-bubble" role="tooltip"><b>Ani</b>Let's ship quality — start with About →</span></a><a class="crew-avatar astra" href="#projects" data-crew="Astra" aria-label="Astra, Automation Engineer. I watch the API Lab — see it run →"><span class="crew-emoji" aria-hidden="true">🦉</span><span class="crew-bubble" role="tooltip"><b>Astra</b>I watch the API Lab — see it run →</span></a><a class="crew-avatar hunter" href="#caseStudies" data-crew="Hunter" aria-label="Hunter, Defect Hunter. Bug found! My case studies are this way →"><span class="crew-emoji" aria-hidden="true">🐛</span><span class="crew-bubble" role="tooltip"><b>Hunter</b>Bug found! My case studies are this way →</span></a><a class="crew-avatar pixel" href="#projects" data-crew="Pixel" aria-label="Pixel, CI/CD Guardian. Pipeline pass ✓ — run the real tests →"><span class="crew-emoji" aria-hidden="true">🤖</span><span class="crew-bubble" role="tooltip"><b>Pixel</b>Pipeline pass ✓ — run the real tests →</span></a></div>
 <div class="crew-row-text"><b>Ani · Astra · Hunter · Pixel</b><p>The crew follows you around the page — hover or tap anyone, they react and guide you to a section.</p></div>
 </div>
 </div></section>
@@ -179,13 +179,12 @@
 
 <div id="qaSpeech" hidden aria-hidden="true"></div>
 <div id="qaCrewDock">
-<div class="crewBot astra" data-bot="Astra"><div class="ant"></div><div class="dot"></div><div class="head"></div><div class="eye e1"></div><div class="eye e2"></div><div class="body"></div><div class="tag">ASTRA</div></div>
-<div class="crewBot hunter" data-bot="Hunter"><div class="ant"></div><div class="dot"></div><div class="head"></div><div class="eye e1"></div><div class="eye e2"></div><div class="body"></div><div class="tag">HUNTER</div></div>
-<div class="crewBot pixel" data-bot="Pixel"><div class="ant"></div><div class="dot"></div><div class="head"></div><div class="eye e1"></div><div class="eye e2"></div><div class="body"></div><div class="tag">PIXEL</div></div>
+<div class="crewBot astra" data-bot="Astra"><span class="crew-emoji" aria-hidden="true">🦉</span><div class="tag">ASTRA</div></div>
+<div class="crewBot hunter" data-bot="Hunter"><span class="crew-emoji" aria-hidden="true">🐛</span><div class="tag">HUNTER</div></div>
+<div class="crewBot pixel" data-bot="Pixel"><span class="crew-emoji" aria-hidden="true">🤖</span><div class="tag">PIXEL</div></div>
 </div>
 <div id="aniLead" aria-hidden="true">
-<i class="ant"></i><div class="hd"><i class="ey a"></i><i class="ey b"></i><i class="smile"></i></div>
-<div class="badge">QA</div><i class="leg a"></i><i class="leg b"></i><b class="nm">ANI</b>
+<span class="crew-crown" aria-hidden="true">👑</span><span class="crew-emoji" aria-hidden="true">🧑‍💻</span><span class="crew-lead-badge">LEAD QA</span><b class="nm">ANI</b>
 </div>
 <div class="crew-speech" id="crewSpeech"><b id="crewSpeechName">ANI</b><span id="crewSpeechText"></span></div>
 
@@ -194,6 +193,7 @@
 <script src="assets/js/case-studies.js"></script>
 <script src="assets/js/qa-crew.js"></script>
 <script src="assets/js/crew-row.js"></script>
+<script src="assets/js/crew-jobs.js"></script>
 <script src="assets/js/transitions.js"></script>
 <script src="assets/js/live-ci.js"></script>
 
