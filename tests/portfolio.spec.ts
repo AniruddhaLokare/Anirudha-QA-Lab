@@ -57,9 +57,14 @@ test('recruiter links and resume asset are usable', async ({ page, request }) =>
   await expect(page.locator('#linkedin')).toHaveAttribute('href', /^https:\/\//);
 });
 
-test('QA crew of four is present without duplicate cards', async ({ page }) => {
-  await expect(page.locator('#characters .character')).toHaveCount(4);
-  await expect(page.locator('#characters')).toContainText('Ani');
+test('QA crew compact row guides to sections, dock intact', async ({ page }) => {
+  const avatars = page.locator('#characters .crew-avatar');
+  await expect(avatars).toHaveCount(4);
+  await expect(page.locator('#characters')).toContainText('Ani · Astra · Hunter · Pixel');
+  await expect(avatars.nth(0)).toHaveAttribute('href', '#about');
+  await expect(avatars.nth(1)).toHaveAttribute('href', '#projects');
+  await expect(avatars.nth(2)).toHaveAttribute('href', '#caseStudies');
+  await expect(avatars.nth(3)).toHaveAttribute('href', '#projects');
   await expect(page.locator('#aniLead')).toHaveCount(1);
   await expect(page.locator('#qaCrewDock .crewBot')).toHaveCount(3);
 });
