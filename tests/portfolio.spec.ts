@@ -97,11 +97,15 @@ test('skills use four vertical blocks in one row', async ({ page }) => {
     getComputedStyle(el).gridTemplateColumns.split(' ').filter(Boolean).length);
   const viewportWidth = await page.evaluate(() => window.innerWidth);
   expect(columns).toBe(viewportWidth <= 700 ? 2 : 4);
-  // Skills listed one by one vertically inside each block, centered
+  // Skills as bullet points, left-aligned; block headings stay centered
   await expect(cards.nth(0).locator('.skill-list li')).toHaveCount(6);
   await expect(cards.nth(0).locator('.skill-list li').first()).toHaveText('Playwright (TS/JS)');
-  const align = await cards.nth(0).evaluate(el => getComputedStyle(el).textAlign);
-  expect(align).toBe('center');
+  const headingAlign = await cards.nth(0).locator('h3').evaluate(el => getComputedStyle(el).textAlign);
+  expect(headingAlign).toBe('center');
+  const itemAlign = await cards.nth(0).locator('.skill-list li').first().evaluate(el => getComputedStyle(el).textAlign);
+  expect(itemAlign).toBe('left');
+  const bullet = await cards.nth(0).locator('.skill-list li').first().evaluate(el => getComputedStyle(el, '::before').content);
+  expect(bullet).toContain('•');
   // Compact blocks: narrower container, smaller type, tighter spacing
   const gridWidth = await skills.locator('.skill-grid').evaluate(el => el.getBoundingClientRect().width);
   expect(gridWidth).toBeLessThanOrEqual(viewportWidth <= 700 ? 520 : 860);
