@@ -753,3 +753,16 @@ section[id]{scroll-margin-top:112px}
 #aniLead .crew-robot .crew-eye{top:18px;width:9px;height:9px}#aniLead .crew-robot .crew-eye.l{left:14px}#aniLead .crew-robot .crew-eye.r{right:14px}
 #aniLead .crew-robot .crew-mouth{bottom:11px;width:22px;margin-left:-11px}
 @media(max-width:640px){.crew-avatar.ani .crew-robot{width:48px;height:44px}}
+
+/* ===== v15: Ani alive (blink/smile/wave), blue only for Ani ===== */
+.crew-avatar.astra .crew-robot,#qaCrewDock .crewBot.astra .crew-robot{background:linear-gradient(145deg,#241a3a,#120d24)}
+.crew-avatar.hunter .crew-robot,#qaCrewDock .crewBot.hunter .crew-robot{background:linear-gradient(145deg,#2e1d10,#1a1008)}
+.crew-avatar.pixel .crew-robot,#qaCrewDock .crewBot.pixel .crew-robot{background:linear-gradient(145deg,#0f2a1e,#081a12)}
+.crew-avatar.ani .crew-robot .crew-eye,#aniLead .crew-robot .crew-eye{animation:aniBlink 4.2s infinite;transform-origin:center}
+@keyframes aniBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.crew-avatar.ani .crew-robot .crew-mouth,#aniLead .crew-robot .crew-mouth{height:11px;background:transparent;border:3px solid currentColor;border-top:none;border-radius:0 0 22px 22px;opacity:1}
+.crew-wave{position:absolute;top:2px;right:-16px;font-size:22px;transform-origin:70% 80%;animation:aniWave 1.1s ease-in-out 3;pointer-events:none;z-index:3}
+#aniLead .crew-wave{top:16px;right:-4px;font-size:24px}
+.crew-avatar.ani:hover .crew-wave,#aniLead:hover .crew-wave{animation:aniWave 1.1s ease-in-out infinite}
+@keyframes aniWave{0%,100%{transform:rotate(8deg)}50%{transform:rotate(38deg)}}
+@media(prefers-reduced-motion:reduce){.crew-avatar.ani .crew-robot .crew-eye,#aniLead .crew-robot .crew-eye,.crew-wave{animation:none}}

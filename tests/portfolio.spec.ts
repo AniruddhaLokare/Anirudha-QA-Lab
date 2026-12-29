@@ -75,6 +75,7 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(page.locator('#characters')).toContainText('👑');
   await expect(page.locator('#characters')).toContainText('LEAD QA');
   await expect(page.locator('#aniLead')).toContainText('LEAD QA');
+  await expect(page.locator('.crew-wave')).toHaveCount(2); // Ani alive: row + lead only
   // Hunter bug-hunt job
   await page.locator('#qaCrewDock .crewBot.hunter').click();
   await expect(page.locator('.hidden-bug')).toHaveCount(3);
