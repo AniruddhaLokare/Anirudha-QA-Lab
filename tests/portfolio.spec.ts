@@ -32,19 +32,6 @@ test('live projects link to both GitHub labs', async ({ page }) => {
   await expect(page.locator('#projects')).not.toContainText('Allure');
 });
 
-test('case studies switch and reveal workflow details', async ({ page }) => {
-  const portfolio = new PortfolioPage(page);
-  const tabs = page.locator('#caseStudies .case-tab');
-  expect(await tabs.count()).toBeGreaterThanOrEqual(2);
-  await portfolio.openCase(1);
-  const panel = page.locator('#caseStudies .case-panel.active');
-  const steps = panel.locator('.case-step');
-  expect(await steps.count()).toBeGreaterThan(2);
-  await steps.nth(1).click();
-  await expect(steps.nth(1)).toHaveClass(/active/);
-  await expect(panel.locator('.case-detail p')).not.toBeEmpty();
-});
-
 test('recruiter links and resume asset are usable', async ({ page, request }) => {
   const resume = page.locator('#resume');
   await expect(resume).toHaveAttribute('download', /\.pdf$/);
@@ -63,7 +50,7 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(page.locator('#characters')).toContainText('Ani · Astra · Hunter · Pixel');
   await expect(avatars.nth(0)).toHaveAttribute('href', '#about');
   await expect(avatars.nth(1)).toHaveAttribute('href', '#skills');
-  await expect(avatars.nth(2)).toHaveAttribute('href', '#caseStudies');
+  await expect(avatars.nth(2)).toHaveAttribute('href', '#experience');
   await expect(avatars.nth(3)).toHaveAttribute('href', '#projects');
   await expect(page.locator('#aniLead')).toHaveCount(1);
   await expect(page.locator('#qaCrewDock .crewBot')).toHaveCount(3);
@@ -77,9 +64,9 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(page.locator('#aniLead')).toContainText('LEAD QA');
   await expect(page.locator('.crew-wave')).toHaveCount(0); // waving hand removed
   await expect(page.locator('.hidden-bug')).toHaveCount(0); // bug-hunt game removed
-  // Clicking floating Hunter navigates to Case Studies (no bug hunt)
+  // Clicking floating Hunter navigates to Experience (no bug hunt)
   await page.locator('#qaCrewDock .crewBot.hunter').click();
-  await expect(page).toHaveURL(/#caseStudies$/);
+  await expect(page).toHaveURL(/#experience$/);
   await expect(page.locator('.hidden-bug')).toHaveCount(0);
 });
 
@@ -94,6 +81,7 @@ test('code-style stack replaces skills marquee', async ({ page }) => {
 test('removed simulation sections stay removed', async ({ page }) => {
   await expect(page.locator('#realTestingLab')).toHaveCount(0);
   await expect(page.locator('#framework')).toHaveCount(0);
+  await expect(page.locator('#caseStudies')).toHaveCount(0);
 });
 
 test('no horizontal overflow on the viewport', async ({ page }) => {
@@ -153,7 +141,7 @@ test('playwright lab real run triggers and shows real counts', async ({ page }) 
 });
 
 test('floating crew glow follows section and hide toggle works', async ({ page }) => {
-  await page.locator('#caseStudies').scrollIntoViewIfNeeded();
+  await page.locator('#experience').scrollIntoViewIfNeeded();
   await expect(page.locator('#qaCrewDock .crewBot.hunter')).toHaveClass(/crew-active/);
   await page.locator('#qaCrewDock .crewBot.pixel').hover();
   await expect(page.locator('#qaCrewDock .crewBot.pixel')).toHaveCSS('opacity', '1');

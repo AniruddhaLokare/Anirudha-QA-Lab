@@ -76,32 +76,6 @@ window.PORTFOLIO_DATA = {
     }
   ],
 
-  // Edit, add, or remove case studies here. Each step has a label and description.
-  caseStudies: [
-  {
-   title:'Playwright + TypeScript POM Framework',sub:'Enterprise banking / application automation',
-   intro:'A maintainable automation foundation created from scratch across 3+ modules.',
-   steps:[
-    ['CHALLENGE','Scale UI automation across multiple modules without creating difficult-to-maintain scripts.'],
-    ['APPROACH','Use reusable Playwright + TypeScript automation with a Page Object Model structure.'],
-    ['ARCHITECTURE','Separate page behavior and test flow so common actions can be reused across scenarios.'],
-    ['VALIDATION','Build end-to-end checks while extending validation through API and database testing where required.'],
-    ['CI/CD','Integrate execution with Jenkins, Azure DevOps and GitHub Actions for continuous validation.'],
-    ['IMPACT','Reduced script-maintenance effort by approximately 30% across the framework.']
-   ],impact:['3+ modules','Playwright + TypeScript','POM','~30% lower maintenance']
-  },
-  {
-   title:'CI/CD Test Pipeline',sub:'Jenkins · Azure DevOps · GitHub Actions',
-   intro:'Automated suites wired into delivery pipelines so every build gets fast, visible quality feedback.',
-   steps:[
-    ['CHALLENGE','Manual regression was slow and defects surfaced late in the release cycle.'],
-    ['APPROACH','Integrate UI, API and backend suites into Jenkins and Azure DevOps pipelines.'],
-    ['EXECUTION','Trigger automated runs on build/schedule, including unattended overnight regression.'],
-    ['REPORTING','Publish Allure reports and Azure Test Plans for test-health and sprint-quality visibility.'],
-    ['IMPACT','Faster defect detection and repeatable, evidence-backed release decisions.']
-   ],impact:['Jenkins','Azure DevOps','GitHub Actions','Allure Reports']
-  }
- ],
 
   education: [
     { qualification: "Bachelor of Information Technology", year: "2021", institute: "DKTE Society's Textile & Engineering Institute, Ichalkaranji", result: "CGPA 7.9" },

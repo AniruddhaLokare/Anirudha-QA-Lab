@@ -17,9 +17,8 @@
   const sectionMember = {
     about: 'Ani',
     projects: 'Pixel',
-    experience: 'Ani',
+    experience: 'Hunter',
     characters: 'Ani',
-    caseStudies: 'Hunter',
     skills: 'Astra',
     contact: 'Ani',
   };
@@ -64,7 +63,7 @@
 // Click a floating member -> scroll to their section.
 (() => {
   const targets = { aniLead: 'about' };
-  const dockTargets = { astra: 'skills', hunter: 'caseStudies', pixel: 'projects' };
+  const dockTargets = { astra: 'skills', hunter: 'experience', pixel: 'projects' };
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function go(id) {
     const el = document.getElementById(id);
