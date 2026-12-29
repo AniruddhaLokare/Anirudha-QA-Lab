@@ -1,4 +1,4 @@
-// Experience journey: Telecom -> Banking -> Next. Detail card shows top
+// Experience journey: Telecom -> Enterprise -> Next. Detail card shows top
 // points first; "Show more" reveals every remaining highlight and the
 // related impact achievements, so no existing data is lost.
 window.addEventListener('DOMContentLoaded', () => {
@@ -12,14 +12,14 @@ window.addEventListener('DOMContentLoaded', () => {
     e.domain.toLowerCase().includes(domain));
   const stops = [
     {
-      key: 'telecom', icon: '📡', label: 'Telecom', meta: '2021 · UFT',
+      key: 'telecom', icon: '📡', label: 'Telecom', meta: '2021 · UFT', years: '1.5 yrs',
       accent: 'telecom', entry: byDomain('telecom'),
       impact: ['100+ UFT cases', '3+ cases / sprint', 'Regression · PLT · E2E'],
       achievementIndexes: [4]
     },
     {
-      key: 'banking', icon: '🏦', label: 'Banking', meta: '2023 · Playwright',
-      accent: 'banking', entry: byDomain('banking'),
+      key: 'enterprise', icon: '🏢', label: 'Enterprise', meta: '2023 · Playwright', years: '3+ yrs',
+      accent: 'enterprise', entry: byDomain('enterprise'), domainLabel: 'Enterprise',
       impact: ['115+ test cases', '~30% less maintenance', '3+ modules'],
       achievementIndexes: [0, 1, 2, 3, 5, 6]
     }
@@ -36,10 +36,11 @@ window.addEventListener('DOMContentLoaded', () => {
       <span class="exp-stop-icon" aria-hidden="true">${stop.icon}</span>
       <span class="exp-stop-label">${stop.label}</span>
       <span class="exp-stop-meta">${stop.meta}</span>
+      <span class="exp-stop-years">${stop.years}</span>
     </button>`).join('') + `
     <span class="exp-journey-line exp-journey-line--next" aria-hidden="true"></span>
     <a class="exp-stop exp-stop--next" href="#contact" aria-label="Next stop: your team? Go to Contact">
-      <span class="exp-stop-icon" aria-hidden="true">🚀</span>
+      <span class="exp-stop-icon exp-stop-icon--ani" aria-hidden="true"><span class="exp-next-ani"><span class="crew-robot"><span class="crew-ant"></span><span class="crew-eye l"></span><span class="crew-eye r"></span><span class="crew-mouth"></span></span><span class="exp-next-crown">👑</span></span></span>
       <span class="exp-stop-label">Next</span>
       <span class="exp-stop-meta">Your team?</span>
     </a>`;
@@ -57,7 +58,7 @@ window.addEventListener('DOMContentLoaded', () => {
       <div class="exp-detail-head">
         <div>
           <h3>${esc(e.role)} · ${esc(e.company)}</h3>
-          <div class="exp-detail-domain">${esc(e.domain)} · ${esc(e.period)}</div>
+          <div class="exp-detail-domain">${esc(stop.domainLabel || e.domain)} · ${esc(e.period)}</div>
         </div>
         <div class="exp-impact-pills" aria-label="Impact">
           ${stop.impact.map(x => `<span>${esc(x)}</span>`).join('')}
@@ -112,7 +113,7 @@ window.addEventListener('DOMContentLoaded', () => {
       select(buttons[next].dataset.expStop, true);
     });
   });
-  select('banking'); // current role by default
+  select('enterprise'); // current role by default
 
   const ed = document.getElementById('educationMini');
   if (ed) (d.education || []).forEach(e => ed.insertAdjacentHTML('beforeend',

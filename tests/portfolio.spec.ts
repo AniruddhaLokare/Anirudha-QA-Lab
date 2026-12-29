@@ -12,18 +12,23 @@ test('profile and content render from editable data', async ({ page }) => {
   await expect(page.locator('#skillGroups')).not.toBeEmpty();
 });
 
-test('experience journey: Banking default, Telecom switch, show more, Next to Contact', async ({ page }) => {
+test('experience journey: Enterprise default, Telecom switch, show more, Next to Contact', async ({ page }) => {
   const exp = page.locator('#experience');
   const stops = exp.locator('[data-exp-stop]');
   await expect(stops).toHaveCount(2);
   await expect(stops.nth(0)).toContainText('Telecom');
-  await expect(stops.nth(1)).toContainText('Banking');
-  // Banking (current role) selected by default with top points + impact pills.
+  await expect(stops.nth(1)).toContainText('Enterprise');
+  await expect(stops.nth(1)).toContainText('🏢');
+  await expect(stops.nth(0)).toContainText('1.5 yrs');
+  await expect(stops.nth(1)).toContainText('3+ yrs');
+  // Enterprise (current role) selected by default with top points + impact pills.
   await expect(stops.nth(1)).toHaveAttribute('aria-pressed', 'true');
   const detail = exp.locator('#experienceDetailCard');
   await expect(detail).toContainText('Automation Test Engineer · Accenture');
-  await expect(detail).toContainText('Banking / Enterprise Applications · Jan 2023 – Present');
+  await expect(detail).toContainText('Enterprise · Jan 2023 – Present');
   await expect(detail.locator('.exp-impact-pills')).toContainText('115+ test cases');
+  await expect(detail.locator('.exp-tools')).toContainText('Playwright');
+  await expect(detail.locator('.exp-tools')).toContainText('TypeScript');
   await expect(detail.locator('.exp-points > li')).toHaveCount(5);
   await expect(detail.locator('#experienceMore')).toBeHidden();
   // Show more reveals remaining highlights + impact achievements (no data loss).
@@ -44,6 +49,7 @@ test('experience journey: Banking default, Telecom switch, show more, Next to Co
   // Next stop goes to Contact.
   const next = exp.locator('.exp-stop--next');
   await expect(next).toContainText('Your team?');
+  await expect(next.locator('.exp-next-ani .crew-robot')).toHaveCount(1);
   await expect(next).toHaveAttribute('href', '#contact');
   await next.click();
   await expect(page).toHaveURL(/#contact$/);
