@@ -94,7 +94,7 @@
 <section class="section reveal" id="projects"><div class="wrap">
 <div class="section-head"><div><div class="kicker">02 / LIVE PROJECTS</div><h2>Watch them run.</h2></div><div class="muted">Open source on GitHub</div></div>
 <div class="live-projects">
-<article class="card live-project project-cyan run-card" data-run-card data-real-card>
+<article class="card live-project project-cyan run-card" data-run-card data-real-card data-trigger-url="/api/trigger-playwright" data-results-url="/api/playwright-results" data-run-title="Run real Playwright tests" data-summary-fallback="7 tests × 2 browsers">
 <div class="run-head"><b>🎭 Playwright Automation Lab</b><span class="live-badge">● LIVE</span></div>
 <p class="run-desc">End-to-end UI automation on SauceDemo — Page Object Model, Chromium + Firefox, HTML reporting, trace &amp; video on failure.</p>
 <div class="run-terminal" aria-live="polite">
@@ -114,7 +114,7 @@
 <div class="real-run-status" data-real-status aria-live="polite"></div>
 </div>
 </article>
-<article class="card live-project project-purple run-card" data-run-card>
+<article class="card live-project project-purple run-card" data-run-card data-real-card data-trigger-url="/api/trigger-api" data-results-url="/api/api-results" data-run-title="Run real API tests" data-summary-fallback="10 API tests">
 <div class="run-head"><b>🔌 API Automation Lab</b><span class="live-badge">● LIVE</span></div>
 <p class="run-desc">REST API automation on Restful Booker — authenticated CRUD, schema &amp; status validation, negative scenarios, reusable API clients.</p>
 <div class="run-terminal" aria-live="polite">
@@ -128,16 +128,17 @@
 <div class="run-progress"><div class="run-bar" data-run-bar></div></div>
 </div>
 <div class="run-actions">
-<button class="btn primary run-btn" type="button" data-run-btn>▶ Run simulation</button>
+<button class="btn primary run-btn" type="button" data-real-run-btn>▶ Run real tests</button>
 <a class="btn run-ghost" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab" target="_blank" rel="noopener noreferrer">GitHub →</a>
 </div>
 <div class="run-evidence">
 <div>📊 <a href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">HTML Report</a> <span class="run-meta">CI artifact</span></div>
 <div class="ci-status" id="ciApi" aria-live="polite">CI status: checking GitHub…</div>
+<div class="real-run-status" data-real-status aria-live="polite"></div>
 </div>
 </article>
 </div>
-<p class="run-note">Playwright Lab runs for real on GitHub Actions (passphrase required). API Lab run is an animated preview — CI status above is live.</p>
+<p class="run-note">Both labs run for real on GitHub Actions — click Run real tests and enter the passphrase (hint is in the popup). CI status above is live.</p>
 </div></section>
 
 <section class="professional-story" id="experience">
@@ -199,8 +200,9 @@
 
 <dialog class="pass-modal" id="passphraseModal" aria-labelledby="passTitle">
 <form method="dialog" class="pass-form" id="passphraseForm">
-<h3 id="passTitle">Run real Playwright tests</h3>
+<h3 id="passTitle">Run real tests</h3>
 <p>This triggers the actual GitHub Actions workflow. Enter the demo passphrase to continue.</p>
+<p class="pass-hint">Hint: the passphrase is <b>quality</b></p>
 <label for="passphraseInput">Passphrase</label>
 <input id="passphraseInput" type="password" autocomplete="current-password" required>
 <div class="pass-error" id="passphraseError" role="alert"></div>
