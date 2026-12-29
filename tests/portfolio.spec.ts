@@ -160,7 +160,8 @@ test('floating crew glow follows section and hide toggle works', async ({ page }
   await page.locator('#crewToggle').click();
   await expect(page.locator('#qaCrewDock')).toBeHidden();
   await expect(page.locator('#aniLead')).toBeHidden();
-  await expect(page.locator('#crewToggle')).toHaveText('🙈');
+  await expect(page.locator('#crewToggle .eye-off')).toBeVisible();
+  await expect(page.locator('#crewToggle .eye-on')).toBeHidden();
   await page.locator('#crewToggle').click();
   await expect(page.locator('#qaCrewDock')).toBeVisible();
 });

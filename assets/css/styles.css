@@ -817,3 +817,13 @@ body.crew-hidden #qaCrewDock,body.crew-hidden #aniLead,body.crew-hidden .crew-sp
 #crewToggle{right:18px;bottom:14px;width:38px;height:34px;padding:0;display:flex;align-items:center;justify-content:center;font-size:17px;line-height:1}
 @media(max-width:760px){#qaCrewDock{bottom:46px}#crewToggle{right:10px;bottom:8px;width:34px;height:30px;font-size:15px;padding:0}}
 @media(prefers-reduced-motion:reduce){#qaCrewDock .crewBot .crew-robot,#aniLead .crew-robot{transition:none}#qaCrewDock .crewBot:hover .crew-robot,#aniLead:hover .crew-robot{transform:none}}
+
+/* ===== v18: robot-style SVG eye toggle (green ON / grey+red slash OFF) ===== */
+#crewToggle{border-radius:12px;background:linear-gradient(145deg,#14202e,#0b141f);border:1px solid rgba(52,211,153,.55);box-shadow:0 0 14px rgba(52,211,153,.28)}
+#crewToggle .eye-icon{display:block}
+#crewToggle .eye-off{display:none}
+body.crew-hidden #crewToggle{border-color:rgba(148,163,184,.4);box-shadow:none}
+body.crew-hidden #crewToggle .eye-on{display:none}
+body.crew-hidden #crewToggle .eye-off{display:block}
+#crewToggle:hover{border-color:rgba(52,211,153,.9);box-shadow:0 0 20px rgba(52,211,153,.5)}
+body.crew-hidden #crewToggle:hover{border-color:rgba(148,163,184,.7);box-shadow:0 0 14px rgba(148,163,184,.3)}
