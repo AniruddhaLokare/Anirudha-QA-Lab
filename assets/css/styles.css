@@ -529,3 +529,46 @@ main,.footer{position:relative;z-index:1}
 .hero-c-strip i{color:var(--cyan);font-style:normal;margin:0 6px}
 @media(max-width:640px){.hero-c{padding:56px 0 52px}.hero-c-strip{letter-spacing:.14em;line-height:2}}
 @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}.hero-c h1 span{animation:none}}
+
+/* Refined hero + floating glass nav (v4) */
+body{background:radial-gradient(900px 450px at 85% -10%,rgba(56,189,248,.13),transparent),radial-gradient(700px 400px at 0% 110%,rgba(99,102,241,.11),transparent),#0a0f1c}
+.orb{opacity:.35}
+.nav{position:sticky;top:14px;z-index:30;background:transparent;border:none;box-shadow:none;padding:0 14px}
+.navin{height:auto;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:10px 20px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.brand{font-size:15px;letter-spacing:.2px;text-transform:none}
+.brand span{color:#38bdf8}
+.navlinks{align-items:center}
+.nav-resume{background:#e2e8f0!important;color:#0a0f1c!important;border-radius:999px;padding:7px 16px;font-weight:700}
+.nav .status{display:none}
+.hero-refined{min-height:auto;padding:64px 0 72px;background:none;text-align:left}
+.hero-split{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.07);color:#34d399;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:1.5px}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:#34d399}
+.hero-refined .hero-c-eyebrow{letter-spacing:.24em;color:#7dd3fc;margin:20px 0 0;font-size:12px}
+.hero-refined h1{font-size:clamp(34px,4.6vw,54px);font-weight:750;line-height:1.15;letter-spacing:-.5px;margin:14px 0}
+.hero-refined h1 span{color:#7dd3fc;background:none;-webkit-text-fill-color:#7dd3fc;animation:none}
+.hero-refined .hero-c-sub{margin:0;max-width:480px;color:#94a3b8;line-height:1.65}
+.hero-refined-btns{margin-top:24px}
+.hero-primary{background:#38bdf8;color:#082f49;border:none;border-radius:10px;padding:12px 24px;font-size:14px;font-weight:700;box-shadow:none}
+.hero-outline{border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:12px 24px;font-size:14px;background:transparent}
+.hero-stats{display:flex;gap:24px;margin-top:28px;color:#94a3b8;font-size:13px;flex-wrap:wrap}
+.hero-stats b{color:#e2e8f0;font-size:16px}
+.code-panel{background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.16);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.45);overflow:hidden;backdrop-filter:blur(10px)}
+.code-panel-bar{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid rgba(148,163,184,.12);background:rgba(255,255,255,.02)}
+.win-dot{width:10px;height:10px;border-radius:50%;background:#475569}
+.code-panel-title{color:#64748b;font-size:11px;font-family:ui-monospace,SFMono-Regular,monospace;margin-left:6px}
+.code-body{margin:0;padding:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.95;color:#cbd5e1;overflow-x:auto}
+.tok-kw{color:#c4b5fd}.tok-str{color:#86efac}.tok-fn{color:#7dd3fc}
+.hero-pipeline{padding:14px 18px 18px;border-top:1px solid rgba(148,163,184,.12);font-family:ui-monospace,SFMono-Regular,monospace}
+.hero-pipeline-steps{display:flex;align-items:center;gap:8px;font-size:11px}
+.pipe-step{color:#94a3b8;white-space:nowrap;transition:color .4s ease}
+.pipe-step.pipe-done{color:#34d399}
+.pipe-step.pipe-active{color:#7dd3fc}
+.pipe-step.pipe-pending{color:#64748b}
+.pipe-line{flex:1;height:1px;background:rgba(148,163,184,.25)}
+.hero-pipeline-meta{color:#64748b;font-size:11px;margin-top:10px}
+.card{background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.14);backdrop-filter:blur(10px)}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr;gap:32px}.hero-refined{padding:44px 0 56px}}
+@media(max-width:640px){.nav{top:10px;padding:0 10px}.navin{padding:9px 16px;border-radius:24px}}
+@media(prefers-reduced-motion:reduce){.code-line{opacity:1!important;transition:none!important}}
+@media(max-width:850px){.navlinks{top:66px;background:rgba(15,23,42,.92);border:1px solid rgba(148,163,184,.18);border-radius:18px;backdrop-filter:blur(14px)}}
