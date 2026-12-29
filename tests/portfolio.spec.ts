@@ -7,7 +7,7 @@ test('profile and content render from editable data', async ({ page }) => {
   const portfolio = new PortfolioPage(page);
   await portfolio.expectProfile();
   await expect(page.locator('.hero-c-sub')).toContainText('5.6 years');
-  await expect(page.locator('.hero-c-strip')).toContainText('115+ TESTS');
+  await expect(page.locator('.hero-stats')).toContainText('115+');
   await expect(page.locator('#experienceTimeline')).not.toBeEmpty();
   await expect(page.locator('#skillGroups')).not.toBeEmpty();
 });
