@@ -631,3 +631,26 @@ body{background:radial-gradient(900px 450px at 85% -10%,rgba(56,189,248,.13),tra
 .hero-refined .hero-stats{margin-bottom:0}
 .stack-section{padding-top:24px}
 @media(max-width:900px){.hero.hero-refined{padding:40px 0 16px!important}.stack-section{padding-top:20px}}
+
+/* v9: Live Projects cleanup — equal cards, muted buttons, nav offset */
+section[id]{scroll-margin-top:112px}
+#projects{scroll-margin-top:112px}
+.live-projects{align-items:stretch}
+.live-project.run-card{padding:26px 28px 24px;height:100%}
+.run-head{padding-bottom:14px}
+.run-head b{font-size:17px;letter-spacing:-.01em}
+.run-card .live-badge{flex:none}
+.run-desc{min-height:66px;margin:14px 0 16px}
+.run-terminal{min-height:196px;display:flex;flex-direction:column}
+.run-terminal .run-progress{margin-top:10px}
+.run-summary{margin-top:auto;padding-top:8px}
+.run-actions{margin-top:16px}
+.run-card .btn{padding:11px 18px;border-radius:10px;font-size:13px;letter-spacing:0;box-shadow:none!important;transform:none}
+.run-card .btn:hover{transform:none;filter:brightness(1.08)}
+.run-card .btn.primary,.project-purple .run-card .btn.primary,.run-card.project-purple .btn.primary{background:#38bdf8;color:#082f49;border:1px solid #38bdf8}
+.run-ghost{background:transparent;border:1px solid rgba(148,163,184,.32);color:#e2e8f0}
+.run-evidence{margin-top:auto;padding-top:14px;line-height:1.9}
+.run-evidence>div{padding:3px 0}
+.run-evidence>div+div{border-top:1px solid rgba(148,163,184,.08)}
+.run-note{margin-top:18px}
+@media(max-width:760px){.live-project.run-card{padding:22px 20px}.run-desc{min-height:0}.run-terminal{min-height:0}section[id],#projects{scroll-margin-top:96px}}
