@@ -2,11 +2,11 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "ANIRUDDHA LOKARE",
     role: "QA AUTOMATION ENGINEER",
-    tagline: "Building reliable automation from UI to API to CI/CD.",
-    intro: "QA Automation Engineer with 5+ years of hands-on experience across enterprise banking and telecom applications, focused on scalable automation, early defect detection and reliable release validation.",
+    tagline: "5.6 years across banking & telecom at Accenture — Playwright + TypeScript frameworks, API automation and CI/CD pipelines that catch defects early and keep releases reliable.",
+    intro: "QA Automation Engineer with 5.6 years at Accenture across enterprise banking and telecom. I design scalable Playwright + TypeScript frameworks, extend coverage beyond the UI with API and SQL validation, and wire suites into CI/CD for fast, trustworthy release feedback.",
     availability: "OPEN TO QA AUTOMATION OPPORTUNITIES",
     location: "Pune, India",
-    yearsExperience: "5+",
+    yearsExperience: "5.6",
     email: "lokareanirudha@gmail.com",
     linkedin: "https://www.linkedin.com/in/aniruddhalokare/",
     github: "https://github.com/AniruddhaLokare",
@@ -25,19 +25,17 @@ window.PORTFOLIO_DATA = {
   },
 
   stats: [
-    { value: "5+", label: "Years QA Automation" },
+    { value: "5.6", label: "Years QA Automation" },
     { value: "115+", label: "Automated Test Cases" },
-    { value: "100+", label: "UFT / VBScript Tests" },
-    { value: "30%", label: "Lower Framework Maintenance" }
+    { value: "30%", label: "Less Framework Maintenance" },
+    { value: "2", label: "Live Automation Projects" }
   ],
 
   achievements: [
     "Architected a Playwright + TypeScript POM framework from scratch across 3+ modules, reducing script maintenance by approximately 30%.",
     "Delivered 115+ automated test cases across Shell, Java-Selenium and end-to-end automation.",
     "Built API test scripts using Postman and Playwright API automation to extend coverage beyond the UI.",
-    "Integrated automated suites with Jenkins and Azure DevOps for continuous validation and faster defect detection.",
-    "Configured Allure Reports and Azure Test Plans for test-health and sprint-quality visibility.",
-    "Developed 100+ HP-UFT/VBScript tests while consistently delivering 3+ new automated cases per sprint."
+    "Integrated automated suites with Jenkins and Azure DevOps for continuous validation and faster defect detection."
   ],
 
   experience: [
@@ -87,79 +85,23 @@ window.PORTFOLIO_DATA = {
     ['CI/CD','Integrate execution with Jenkins, Azure DevOps and GitHub Actions for continuous validation.'],
     ['IMPACT','Reduced script-maintenance effort by approximately 30% across the framework.']
    ],impact:['3+ modules','Playwright + TypeScript','POM','~30% lower maintenance']
-  },
+  },,
   {
-   title:'Enterprise Regression Automation',sub:'UI regression and end-to-end validation',
-   intro:'A combined Playwright and Selenium automation approach supporting repeatable release validation.',
+   title:'CI/CD Test Pipeline',sub:'Jenkins · Azure DevOps · GitHub Actions',
+   intro:'Automated suites wired into delivery pipelines so every build gets fast, visible quality feedback.',
    steps:[
-    ['CHALLENGE','Provide dependable regression coverage across enterprise application workflows.'],
-    ['APPROACH','Automate critical end-to-end and regression scenarios using the right UI automation stack.'],
-    ['AUTOMATION','Maintain 25+ Playwright E2E cases alongside 50+ Java-Selenium regression scripts.'],
-    ['QUALITY','Align automated runs with sprint testing and release-validation activities.'],
-    ['CI/CD','Execute suites through Jenkins / pipeline workflows and publish test-health information.'],
-    ['IMPACT','Delivered broad reusable UI automation coverage with faster repeatable validation.']
-   ],impact:['25+ Playwright E2E','50+ Selenium scripts','Jenkins','Allure']
-  },
-  {
-   title:'API, SQL & Backend Quality Validation',sub:'Beyond-the-UI quality engineering',
-   intro:'Extended automated validation into services, databases and backend operational workflows.',
-   steps:[
-    ['CHALLENGE','UI checks alone cannot verify service responses, stored data and backend processing.'],
-    ['APPROACH','Combine Playwright API automation, Postman, SQL and Shell-based validation.'],
-    ['API','Validate endpoints, response codes and expected service behavior.'],
-    ['DATA','Use SQL checks to verify database values and data integrity behind application flows.'],
-    ['BACKEND','Use Shell automation and Control-M scheduled workflows for backend/report validation.'],
-    ['IMPACT','Expanded automated quality coverage beyond browser-level testing.']
-   ],impact:['Playwright API','Postman','SQL','40+ Shell tests']
-  },
-  {
-   title:'Telecom UFT Automation Suite',sub:'Enterprise telecom regression automation',
-   intro:'A reusable UFT/VBScript suite supporting regression, E2E and unattended execution.',
-   steps:[
-    ['CHALLENGE','Maintain repeatable automation across multiple telecom workflows and sprint releases.'],
-    ['APPROACH','Build reusable HP-UFT/VBScript tests, functions and libraries.'],
-    ['DATA','Drive Cucumber/BDD scenarios using external Excel and CSV test data.'],
-    ['DEFECTS','Track and collaborate on identified defects using ALM and Agile workflows.'],
-    ['CI/CD','Use Jenkins for unattended / overnight automated execution.'],
-    ['IMPACT','Developed and maintained 100+ UFT tests while delivering 3+ new automated cases per sprint.']
-   ],impact:['100+ UFT tests','3+ cases / sprint','VBScript','Jenkins + ALM']
+    ['CHALLENGE','Manual regression was slow and defects surfaced late in the release cycle.'],
+    ['APPROACH','Integrate UI, API and backend suites into Jenkins and Azure DevOps pipelines.'],
+    ['EXECUTION','Trigger automated runs on build/schedule, including unattended overnight regression.'],
+    ['REPORTING','Publish Allure reports and Azure Test Plans for test-health and sprint-quality visibility.'],
+    ['IMPACT','Faster defect detection and repeatable, evidence-backed release decisions.']
+   ],impact:['Jenkins','Azure DevOps','GitHub Actions','Allure Reports']
   }
  ],
-
-  projects: [
-    {
-      title: "Playwright POM Automation Framework",
-      stack: ["Playwright", "TypeScript", "POM", "Azure DevOps"],
-      description: "Scalable automation framework created from scratch across 3+ modules with reusable page objects and CI/CD execution.",
-      result: "~30% reduction in script-maintenance effort."
-    },
-    {
-      title: "Enterprise Regression Automation",
-      stack: ["Selenium", "Java", "Playwright", "Jenkins"],
-      description: "Combined UI regression coverage using Playwright end-to-end tests and Java-Selenium regression suites.",
-      result: "25+ Playwright E2E cases and 50+ Java-Selenium regression scripts."
-    },
-    {
-      title: "Backend & API Quality Validation",
-      stack: ["Playwright API", "Postman", "SQL", "Shell"],
-      description: "API, database and backend validation covering endpoints, response codes, data integrity and operational workflows.",
-      result: "Expanded automated coverage beyond UI testing."
-    },
-    {
-      title: "Telecom UFT Automation Suite",
-      stack: ["HP-UFT", "VBScript", "Cucumber", "ALM", "Jenkins"],
-      description: "Reusable automated regression suite supporting data-driven testing and unattended execution.",
-      result: "100+ UFT tests with 3+ new automated cases delivered per sprint."
-    }
-  ],
 
   education: [
     { qualification: "Bachelor of Information Technology", year: "2021", institute: "DKTE Society's Textile & Engineering Institute, Ichalkaranji", result: "CGPA 7.9" },
     { qualification: "Diploma in Computer Science", year: "2018", institute: "Sharad Institute of Technology Polytechnic, Yadrav", result: "80%" }
   ],
 
-  framework: ["TEST SCENARIOS", "PAGE OBJECT MODEL", "PLAYWRIGHT / SELENIUM", "API + SQL VALIDATION", "TEST DATA", "CI/CD PIPELINE", "ALLURE REPORT"],
-  pipeline: ["GIT PUSH","BUILD","UI TESTS","API TESTS","REGRESSION","ALLURE REPORT","PASS"],
-  bugLifecycle: ["FOUND","ANALYZE","REPRODUCE","LOG","FIX","RETEST","REGRESSION","CLOSED"],
-  portfolioTests: ["Portfolio loads","Navigation works","Skills render","Projects render","Resume link available","Contact links available"]
 };

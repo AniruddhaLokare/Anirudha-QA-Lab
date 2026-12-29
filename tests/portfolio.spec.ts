@@ -6,8 +6,8 @@ test.beforeEach(async ({ page }) => { await new PortfolioPage(page).open(); });
 test('profile and content render from editable data', async ({ page }) => {
   const portfolio = new PortfolioPage(page);
   await portfolio.expectProfile();
+  await expect(page.locator('#stats')).toContainText('5.6');
   await expect(page.locator('#experienceTimeline')).not.toBeEmpty();
-  await expect(page.locator('#projectsGrid')).not.toBeEmpty();
   await expect(page.locator('#skillGroups')).not.toBeEmpty();
 });
 
@@ -18,10 +18,19 @@ test('all navigation destinations exist', async ({ page }) => {
   }
 });
 
+test('live projects link to both GitHub labs', async ({ page }) => {
+  const cards = page.locator('#projects .live-project');
+  await expect(cards).toHaveCount(2);
+  await expect(cards.nth(0)).toContainText('Playwright Automation Lab');
+  await expect(cards.nth(0).locator('a[href*="Ani-Playwright-Automation-Lab"]')).toHaveCount(1);
+  await expect(cards.nth(1)).toContainText('API Automation Lab');
+  await expect(cards.nth(1).locator('a[href*="Ani-API-Automation-Lab"]')).toHaveCount(1);
+});
+
 test('case studies switch and reveal workflow details', async ({ page }) => {
   const portfolio = new PortfolioPage(page);
   const tabs = page.locator('#caseStudies .case-tab');
-  expect(await tabs.count()).toBeGreaterThanOrEqual(4);
+  expect(await tabs.count()).toBeGreaterThanOrEqual(2);
   await portfolio.openCase(1);
   const panel = page.locator('#caseStudies .case-panel.active');
   const steps = panel.locator('.case-step');
@@ -43,17 +52,16 @@ test('recruiter links and resume asset are usable', async ({ page, request }) =>
   await expect(page.locator('#linkedin')).toHaveAttribute('href', /^https:\/\//);
 });
 
-test('original QA crew is present without duplicate cards', async ({ page }) => {
-  await expect(page.locator('#characters .character')).toHaveCount(3);
+test('QA crew of four is present without duplicate cards', async ({ page }) => {
+  await expect(page.locator('#characters .character')).toHaveCount(4);
+  await expect(page.locator('#characters')).toContainText('Ani');
   await expect(page.locator('#aniLead')).toHaveCount(1);
   await expect(page.locator('#qaCrewDock .crewBot')).toHaveCount(3);
 });
 
-test('simulated test runner displays its disclaimer and starts', async ({ page }) => {
-  await expect(page.locator('#realTestingLab')).toContainText('simulation');
-  await page.locator('#qaRunV3').click();
-  await expect(page.locator('#qaRunV3')).toBeDisabled();
-  await expect(page.locator('#testRows .testrow')).toHaveCount(8);
+test('removed simulation sections stay removed', async ({ page }) => {
+  await expect(page.locator('#realTestingLab')).toHaveCount(0);
+  await expect(page.locator('#framework')).toHaveCount(0);
 });
 
 test('no horizontal overflow on the viewport', async ({ page }) => {
@@ -67,6 +75,6 @@ test('mobile navigation opens and closes', async ({ page, isMobile }) => {
   await expect(toggle).toBeVisible();
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await page.locator('#primaryNav a[href="#contact"]').click();
+  await page.locator('#primaryNav a[href="#skills"]').click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
