@@ -513,3 +513,19 @@ main,.footer{position:relative;z-index:1}
 .footer{border-top:1px solid rgba(157,124,255,.22)}
 @media(max-width:760px){.orb{opacity:.35}.project-head{margin:0 -30px 14px}}
 @media(prefers-reduced-motion:reduce){.orb,.marquee-track,.char,.crewBot,.project-icon,.live-badge,.hero h1 span{animation:none!important}.card:hover,.btn.primary:hover{transform:none}}
+
+/* Hero C — centered quote */
+.hero-c{min-height:auto;padding:84px 0 72px;text-align:center;background:radial-gradient(800px 400px at 50% -10%,rgba(30,58,95,.85),transparent 70%)}
+.hero-c-in{display:flex;flex-direction:column;align-items:center}
+.hero-mascot{margin-bottom:20px;animation:heroBob 3.2s ease-in-out infinite}
+@keyframes heroBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.hero-c-eyebrow{letter-spacing:.32em;margin-bottom:14px}
+.hero-c h1{font-size:clamp(38px,6vw,68px);line-height:1.08}
+.hero-c-sub{color:var(--muted);font-size:clamp(14px,2vw,17px);max-width:560px;line-height:1.7;margin:6px auto 0}
+.hero-c-btns{justify-content:center;margin-top:28px}
+.hero-c-primary{background:linear-gradient(90deg,var(--cyan),var(--purple,#a78bfa));color:#0b1020;border:none;border-radius:999px;padding:14px 28px;font-size:14px;box-shadow:0 8px 30px rgba(73,217,255,.25)}
+.hero-c-outline{border-radius:999px;padding:14px 28px;font-size:14px;background:transparent}
+.hero-c-strip{margin-top:30px;color:#7d93a5;font-size:12px;letter-spacing:.22em}
+.hero-c-strip i{color:var(--cyan);font-style:normal;margin:0 6px}
+@media(max-width:640px){.hero-c{padding:56px 0 52px}.hero-c-strip{letter-spacing:.14em;line-height:2}}
+@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}.hero-c h1 span{animation:none}}
