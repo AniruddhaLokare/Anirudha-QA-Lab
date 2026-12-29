@@ -595,3 +595,39 @@ body{background:radial-gradient(900px 450px at 85% -10%,rgba(56,189,248,.13),tra
 .about-card strong{display:block;color:#e2e8f0;margin:6px 0 4px;font-size:15px}
 .about-card span{color:#94a3b8;font-size:13px;line-height:1.6}
 @media(max-width:860px){.about-grid{grid-template-columns:1fr}}
+
+/* v8: Live Projects run-simulation cards */
+.run-card{display:flex;flex-direction:column}
+.run-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.14)}
+.run-head b{font-size:16px}
+.run-card .live-badge{position:static}
+.run-desc{color:#94a3b8;font-size:13px;line-height:1.65;margin:14px 0}
+.run-terminal{background:rgba(2,6,16,.55);border:1px solid rgba(148,163,184,.14);border-radius:12px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:2.1;color:#94a3b8}
+.run-line{opacity:.55;transition:opacity .3s}
+.run-line.running{opacity:1;color:#e2e8f0}
+.run-line.done{opacity:1}
+.run-mark{display:inline-block;width:16px;color:#64748b}
+.run-line.running .run-mark{color:#7dd3fc}
+.run-line.done .run-mark{color:#34d399}
+.run-meta{color:#64748b;font-size:11px}
+.m-get{color:#7dd3fc}.m-post{color:#facc15}.m-put{color:#a78bfa}.m-del{color:#f87171}
+.run-summary{color:#64748b;margin-top:2px}
+.run-summary.show{color:#34d399}
+.run-progress{height:5px;background:rgba(148,163,184,.15);border-radius:999px;margin-top:10px;overflow:hidden}
+.run-bar{height:100%;width:0;background:#38bdf8;border-radius:999px;transition:width .45s ease}
+.project-purple .run-bar{background:#a78bfa}
+.run-actions{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.run-btn{cursor:pointer;border:0}
+.run-btn:disabled{opacity:.65;cursor:default}
+.run-ghost{border:1px solid rgba(148,163,184,.3);color:#e2e8f0;background:transparent}
+.run-evidence{border-top:1px solid rgba(148,163,184,.14);margin-top:16px;padding-top:12px;font-size:12.5px;color:#94a3b8;line-height:2}
+.run-evidence a{color:#7dd3fc;font-weight:600;text-decoration:none}
+.run-evidence a:hover{text-decoration:underline}
+.run-note{color:#64748b;font-size:12px;text-align:center;margin-top:16px}
+@media (prefers-reduced-motion:reduce){.run-bar,.run-line{transition:none}}
+
+/* v6: tighten hero -> stack gap (was ~124px: stats margin-bottom 26 + hero padding-bottom 64 !important + stack padding-top 34) */
+.hero.hero-refined{padding:56px 0 20px!important}
+.hero-refined .hero-stats{margin-bottom:0}
+.stack-section{padding-top:24px}
+@media(max-width:900px){.hero.hero-refined{padding:40px 0 16px!important}.stack-section{padding-top:20px}}
