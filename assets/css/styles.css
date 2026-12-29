@@ -788,3 +788,20 @@ section[id]{scroll-margin-top:112px}
 .crew-avatar:last-child .crew-bubble:after{left:auto;right:30px}
 .crew-row-text{flex:1;min-width:220px}
 @media(max-width:760px){.crew-row{flex-wrap:wrap;gap:18px;padding:26px 24px}.crew-avatars{flex-wrap:wrap;gap:12px}.crew-avatar{width:62px;height:62px}.crew-avatar.ani{width:80px;height:80px}.crew-avatar .crew-robot{width:42px;height:38px}.crew-avatar.ani .crew-robot{width:52px;height:47px}}
+
+/* ===== v16: floating crew alive — bobbing, blink, section glow, hide toggle ===== */
+#aniLead{animation:crewBob 3.4s ease-in-out infinite}
+#qaCrewDock .crewBot .crew-robot .crew-eye{animation:aniBlink 4.6s infinite;transform-origin:center}
+#qaCrewDock .crewBot.hunter .crew-robot .crew-eye{animation-delay:1.3s}
+#qaCrewDock .crewBot.pixel .crew-robot .crew-eye{animation-delay:2.6s}
+#qaCrewDock .crewBot,#aniLead{transition:opacity .45s ease,filter .45s ease}
+body.crew-has-active #qaCrewDock .crewBot:not(.crew-active),body.crew-has-active #aniLead:not(.crew-active){opacity:.45;filter:saturate(.55)}
+#qaCrewDock .crewBot.crew-active .crew-robot,#aniLead.crew-active .crew-robot{box-shadow:0 0 34px currentColor,inset 0 0 18px rgba(255,255,255,.14);filter:brightness(1.18)}
+#qaCrewDock .crewBot.crew-active .tag{opacity:1}
+#crewToggle{position:fixed;right:18px;bottom:104px;z-index:9999;background:rgba(15,23,42,.72);color:#cbd5e1;border:1px solid rgba(148,163,184,.35);border-radius:999px;padding:5px 12px;font-size:11px;font-weight:600;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#crewToggle:hover{color:#fff;border-color:rgba(125,211,252,.6)}
+#crewToggle:focus-visible{outline:2px solid #59e8ff;outline-offset:3px}
+body.crew-hidden #qaCrewDock,body.crew-hidden #aniLead,body.crew-hidden .crew-speech{display:none!important}
+@media(max-width:760px){#crewToggle{right:10px;bottom:82px;font-size:10px;padding:4px 10px}#aniLead{animation:aniLeadBobMobile 3.4s ease-in-out infinite}}
+@keyframes aniLeadBobMobile{0%,100%{transform:scale(.72) translateY(0)}50%{transform:scale(.72) translateY(-8px)}}
+@media(prefers-reduced-motion:reduce){#aniLead,#qaCrewDock .crewBot,#qaCrewDock .crewBot .crew-robot .crew-eye{animation:none!important}#qaCrewDock .crewBot,#aniLead{transition:none}}
