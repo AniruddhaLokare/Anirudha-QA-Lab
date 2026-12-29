@@ -49,7 +49,8 @@ test('experience journey: Enterprise default, Telecom switch, show more, Next to
   // Next stop goes to Contact.
   const next = exp.locator('.exp-stop--next');
   await expect(next).toContainText('Your team?');
-  await expect(next.locator('.exp-next-ani .crew-robot')).toHaveCount(1);
+  await expect(next).toContainText('🚀');
+  await expect(next.locator('.exp-next-ani')).toHaveCount(0);
   await expect(next).toHaveAttribute('href', '#contact');
   await next.click();
   await expect(page).toHaveURL(/#contact$/);

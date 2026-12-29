@@ -40,7 +40,7 @@ window.addEventListener('DOMContentLoaded', () => {
     </button>`).join('') + `
     <span class="exp-journey-line exp-journey-line--next" aria-hidden="true"></span>
     <a class="exp-stop exp-stop--next" href="#contact" aria-label="Next stop: your team? Go to Contact">
-      <span class="exp-stop-icon exp-stop-icon--ani" aria-hidden="true"><span class="exp-next-ani"><span class="crew-robot"><span class="crew-ant"></span><span class="crew-eye l"></span><span class="crew-eye r"></span><span class="crew-mouth"></span></span><span class="exp-next-crown">👑</span></span></span>
+      <span class="exp-stop-icon" aria-hidden="true">🚀</span>
       <span class="exp-stop-label">Next</span>
       <span class="exp-stop-meta">Your team?</span>
     </a>`;

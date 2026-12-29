@@ -1149,3 +1149,7 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
 .exp-next-ani .crew-robot .crew-mouth{bottom:18%;width:13px;height:7px;margin-left:-6.5px;background:none;border:2px solid currentColor;border-top:0;border-radius:0 0 13px 13px}
 .exp-next-crown{position:absolute;top:-13px;right:-9px;font-size:13px;transform:rotate(18deg);pointer-events:none}
 @media(max-width:700px){.exp-stop-years{font-size:9.5px}}
+
+/* ===== v30: Next stop rocket (Ani reverted) ===== */
+.exp-stop--next .exp-stop-icon{border-style:dashed;border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.1)}
+.exp-next-ani,.exp-next-crown{display:none}
