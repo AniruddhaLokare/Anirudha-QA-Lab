@@ -12,6 +12,43 @@ test('profile and content render from editable data', async ({ page }) => {
   await expect(page.locator('#skillGroups')).not.toBeEmpty();
 });
 
+test('experience journey: Banking default, Telecom switch, show more, Next to Contact', async ({ page }) => {
+  const exp = page.locator('#experience');
+  const stops = exp.locator('[data-exp-stop]');
+  await expect(stops).toHaveCount(2);
+  await expect(stops.nth(0)).toContainText('Telecom');
+  await expect(stops.nth(1)).toContainText('Banking');
+  // Banking (current role) selected by default with top points + impact pills.
+  await expect(stops.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  const detail = exp.locator('#experienceDetailCard');
+  await expect(detail).toContainText('Automation Test Engineer · Accenture');
+  await expect(detail).toContainText('Banking / Enterprise Applications · Jan 2023 – Present');
+  await expect(detail.locator('.exp-impact-pills')).toContainText('115+ test cases');
+  await expect(detail.locator('.exp-points > li')).toHaveCount(5);
+  await expect(detail.locator('#experienceMore')).toBeHidden();
+  // Show more reveals remaining highlights + impact achievements (no data loss).
+  await detail.locator('.exp-more-btn').click();
+  await expect(detail.locator('.exp-more-btn')).toHaveAttribute('aria-expanded', 'true');
+  await expect(detail.locator('#experienceMore')).toBeVisible();
+  await expect(detail).toContainText('Control-M');
+  await expect(detail).toContainText('Impact highlights');
+  await expect(detail).toContainText('Muse');
+  // Switch to Telecom by keyboard-friendly button.
+  await stops.nth(0).click();
+  await expect(stops.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(detail).toContainText('Telecom Services · Aug 2021 – Dec 2022');
+  await expect(detail.locator('.exp-impact-pills')).toContainText('100+ UFT cases');
+  await detail.locator('.exp-more-btn').click();
+  await expect(detail).toContainText('Agile ceremonies');
+  await expect(detail).toContainText('3+ automated cases per sprint');
+  // Next stop goes to Contact.
+  const next = exp.locator('.exp-stop--next');
+  await expect(next).toContainText('Your team?');
+  await expect(next).toHaveAttribute('href', '#contact');
+  await next.click();
+  await expect(page).toHaveURL(/#contact$/);
+});
+
 test('all navigation destinations exist', async ({ page }) => {
   for (const href of await page.locator('#primaryNav a[href^="#"]').evaluateAll(links => links.map(link => link.getAttribute('href')))) {
     expect(href).toBeTruthy();
