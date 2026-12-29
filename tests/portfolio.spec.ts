@@ -151,3 +151,14 @@ test('playwright lab real run triggers and shows real counts', async ({ page }) 
   await page.locator('#passphraseSubmit').click();
   await expect(card.locator('[data-real-status]')).toContainText('14/14 passed', { timeout: 10000 });
 });
+
+test('floating crew glow follows section and hide toggle works', async ({ page }) => {
+  await page.locator('#caseStudies').scrollIntoViewIfNeeded();
+  await expect(page.locator('#qaCrewDock .crewBot.hunter')).toHaveClass(/crew-active/);
+  await page.locator('#crewToggle').click();
+  await expect(page.locator('#qaCrewDock')).toBeHidden();
+  await expect(page.locator('#aniLead')).toBeHidden();
+  await expect(page.locator('#crewToggle')).toHaveText('Show crew');
+  await page.locator('#crewToggle').click();
+  await expect(page.locator('#qaCrewDock')).toBeVisible();
+});
