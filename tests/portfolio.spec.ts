@@ -102,6 +102,15 @@ test('skills use four vertical blocks in one row', async ({ page }) => {
   await expect(cards.nth(0).locator('.skill-list li').first()).toHaveText('Playwright (TS/JS)');
   const align = await cards.nth(0).evaluate(el => getComputedStyle(el).textAlign);
   expect(align).toBe('center');
+  // Compact blocks: narrower container, smaller type, tighter spacing
+  const gridWidth = await skills.locator('.skill-grid').evaluate(el => el.getBoundingClientRect().width);
+  expect(gridWidth).toBeLessThanOrEqual(viewportWidth <= 700 ? 520 : 860);
+  const itemStyle = await cards.nth(0).locator('.skill-list li').first().evaluate(el => {
+    const s = getComputedStyle(el);
+    return { fontSize: parseFloat(s.fontSize), lineHeight: parseFloat(s.lineHeight) };
+  });
+  expect(itemStyle.fontSize).toBeLessThanOrEqual(12.5);
+  expect(itemStyle.lineHeight).toBeLessThanOrEqual(21);
 });
 
 test('removed simulation sections stay removed', async ({ page }) => {
