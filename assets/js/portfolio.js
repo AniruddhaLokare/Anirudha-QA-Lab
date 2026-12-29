@@ -22,8 +22,9 @@
     `<div class="card stat stat-${i}"><span class="stat-icon" aria-hidden="true">${statIcons[i % statIcons.length]}</span><strong>${x.value}</strong><div>${x.label}</div></div>`).join('');
 
   const skillGroups = $('#skillGroups');
-  if (skillGroups) skillGroups.innerHTML = Object.entries(d.skills).map(([k, v]) =>
-    `<div class="card dashcard"><div class="kicker">${k.toUpperCase()}</div><div class="tags" style="margin-top:18px">${v.map(x => `<span class="tag">${x}</span>`).join('')}</div></div>`).join('');
+  const skillAccents = ['automation', 'languages', 'cicd', 'tools'];
+  if (skillGroups) skillGroups.innerHTML = Object.entries(d.skills).map(([k, v], i) =>
+    `<article class="card skill-card skill-card--${skillAccents[i] || 'tools'}"><h3>${k}</h3><p>${v.join(' · ')}</p></article>`).join('');
 
   const linkedin = $('#linkedin'); if (linkedin) linkedin.href = d.profile.linkedin;
   const github = $('#github');

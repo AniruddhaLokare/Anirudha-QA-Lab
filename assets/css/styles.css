@@ -924,3 +924,49 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
   .crew-confetti{display:none}
   body.crew-sleeping .crew-zzz{animation:none}
 }
+
+/* ===== v23: Skills — four compact glass cards (design A) ===== */
+#skills.skills-section{padding:56px 0;scroll-margin-top:112px}
+#skills .section-head{margin-bottom:20px}
+#skills .section-head .kicker{color:#38bdf8}
+#skills .section-head h2{font-size:32px}
+.skill-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.skill-card{
+  --skill-accent:#38bdf8;
+  min-height:112px;
+  padding:16px 18px;
+  border-radius:14px;
+  background:rgba(15,23,42,.55);
+  border:1px solid color-mix(in srgb,var(--skill-accent) 28%,transparent);
+  box-shadow:0 16px 38px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+.skill-card--automation{--skill-accent:#38bdf8}
+.skill-card--languages{--skill-accent:#a78bfa}
+.skill-card--cicd{--skill-accent:#34d399}
+.skill-card--tools{--skill-accent:#fb923c}
+.skill-card:hover{
+  transform:translateY(-3px);
+  border-color:color-mix(in srgb,var(--skill-accent) 52%,transparent);
+  box-shadow:0 20px 44px rgba(0,0,0,.3),0 0 24px color-mix(in srgb,var(--skill-accent) 14%,transparent);
+}
+.skill-card h3{
+  margin:0;
+  color:var(--skill-accent);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+}
+.skill-card p{margin:8px 0 0;color:#94a3b8;font-size:14px;line-height:1.75}
+@media(max-width:700px){
+  #skills.skills-section{padding:44px 0;scroll-margin-top:96px}
+  #skills .section-head h2{font-size:28px}
+  .skill-grid{grid-template-columns:1fr;gap:10px}
+  .skill-card{min-height:0;padding:14px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  .skill-card:hover{transform:none}
+}
+

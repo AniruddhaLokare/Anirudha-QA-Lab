@@ -16,13 +16,10 @@ window.PORTFOLIO_DATA = {
   heroSkills: ["PLAYWRIGHT + TYPESCRIPT", "SELENIUM + JAVA", "API AUTOMATION", "CI/CD"],
 
   skills: {
-    "Automation Tools": ["Playwright (TS/JS)", "Selenium (Java)", "HP-UFT (VBScript)", "Postman"],
-    "Frameworks": ["Page Object Model", "BDD", "Cucumber", "Data-Driven Testing"],
+    "Automation": ["Playwright (TS/JS)", "Selenium (Java)", "HP-UFT (VBScript)", "Page Object Model", "BDD / Cucumber", "Data-Driven Testing"],
     "Languages": ["TypeScript", "JavaScript", "Java", "VBScript", "Shell Scripting", "SQL"],
-    "CI/CD & DevOps": ["Jenkins", "Azure DevOps Pipelines", "GitHub Actions", "Git"],
-    "Test Management": ["Azure Test Plans", "JIRA", "HP ALM"],
-    "Reporting & Tools": ["Allure Reports", "Control-M", "VS Code", "UNIX Commands"],
-    "Methodologies": ["Agile (Scrum)", "SDLC", "STLC"]
+    "CI/CD": ["Jenkins", "Azure DevOps Pipelines", "GitHub Actions", "Git"],
+    "Tools": ["Postman", "JIRA", "Azure Test Plans", "HP ALM", "Allure Reports", "Control-M", "VS Code", "UNIX Commands", "Agile (Scrum)", "SDLC / STLC"]
   },
 
   stats: [
