@@ -67,11 +67,15 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(avatars.nth(3)).toHaveAttribute('href', '#projects');
   await expect(page.locator('#aniLead')).toHaveCount(1);
   await expect(page.locator('#qaCrewDock .crewBot')).toHaveCount(3);
-  // Emoji crew look + Ani lead special
-  await expect(page.locator('#characters .crew-emoji')).toHaveCount(4);
+  // Robot crew look (option B) + Ani lead special
+  await expect(page.locator('#characters .crew-robot')).toHaveCount(4);
+  await expect(page.locator('#characters .crew-emoji')).toHaveCount(0);
+  await expect(page.locator('#qaCrewDock .crew-robot')).toHaveCount(3);
+  await expect(page.locator('#aniLead .crew-robot')).toHaveCount(1);
   await expect(page.locator('#characters')).toContainText('👑');
   await expect(page.locator('#characters')).toContainText('LEAD QA');
   await expect(page.locator('#aniLead')).toContainText('LEAD QA');
+  await expect(page.locator('.crew-wave')).toHaveCount(2); // Ani alive: row + lead only
   // Hunter bug-hunt job
   await page.locator('#qaCrewDock .crewBot.hunter').click();
   await expect(page.locator('.hidden-bug')).toHaveCount(3);
