@@ -17,8 +17,9 @@
   if (heroSkills) heroSkills.innerHTML = d.heroSkills.map(x => `<span class="chip">${x}</span>`).join('');
 
   const stats = $('#stats');
-  if (stats) stats.innerHTML = d.stats.map(x =>
-    `<div class="card stat"><strong>${x.value}</strong><div>${x.label}</div></div>`).join('');
+  const statIcons = ['🚀', '✅', '⚡', '🛰️'];
+  if (stats) stats.innerHTML = d.stats.map((x, i) =>
+    `<div class="card stat stat-${i}"><span class="stat-icon" aria-hidden="true">${statIcons[i % statIcons.length]}</span><strong>${x.value}</strong><div>${x.label}</div></div>`).join('');
 
   const skillGroups = $('#skillGroups');
   if (skillGroups) skillGroups.innerHTML = Object.entries(d.skills).map(([k, v]) =>
