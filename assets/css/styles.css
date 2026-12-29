@@ -654,3 +654,18 @@ section[id]{scroll-margin-top:112px}
 .run-evidence>div+div{border-top:1px solid rgba(148,163,184,.08)}
 .run-note{margin-top:18px}
 @media(max-width:760px){.live-project.run-card{padding:22px 20px}.run-desc{min-height:0}.run-terminal{min-height:0}section[id],#projects{scroll-margin-top:96px}}
+
+/* v10: real Playwright trigger — passphrase modal + live status */
+.pass-modal{border:1px solid rgba(148,163,184,.25);background:#0b1220;color:#e2e8f0;border-radius:16px;padding:0;max-width:min(420px,92vw);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.pass-modal::backdrop{background:rgba(2,6,16,.7);backdrop-filter:blur(4px)}
+.pass-form{padding:24px}
+.pass-form h3{margin:0 0 8px;font-size:18px}
+.pass-form p{color:#94a3b8;font-size:13px;line-height:1.6;margin:0 0 16px}
+.pass-form label{display:block;font-size:12px;letter-spacing:1px;color:#94a3b8;margin-bottom:6px}
+.pass-form input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(148,163,184,.3);border-radius:10px;padding:11px 14px;color:#e2e8f0;font-size:14px}
+.pass-form input:focus{outline:2px solid #38bdf8;outline-offset:1px}
+.pass-error{color:#f87171;font-size:13px;min-height:20px;margin-top:10px}
+.pass-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.real-run-status{font-size:12.5px;color:#cbd5e1}
+.real-run-status:empty{display:none}
+.real-run-status a{color:#7dd3fc;font-weight:600;text-decoration:none}
