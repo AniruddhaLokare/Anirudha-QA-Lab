@@ -3,12 +3,12 @@ window.PORTFOLIO_DATA = {
     name: "ANIRUDDHA LOKARE",
     role: "QA AUTOMATION ENGINEER",
     tagline: "5.6 years across banking & telecom at Accenture — Playwright + TypeScript frameworks, API automation and CI/CD pipelines that catch defects early and keep releases reliable.",
-    intro: "QA Automation Engineer with 5.6 years at Accenture across enterprise banking and telecom. I design scalable Playwright + TypeScript frameworks, extend coverage beyond the UI with API and SQL validation, and wire suites into CI/CD for fast, trustworthy release feedback.",
+    intro: "QA Automation Engineer with 5.6 years of hands-on experience in UI, API and backend testing across enterprise projects at Accenture. Skilled in Playwright (TS/JS), Selenium (Java), Postman and Playwright API automation — well-versed in POM frameworks, BDD/Cucumber, SQL validation, Shell scripting and Agile delivery.",
     availability: "OPEN TO QA AUTOMATION OPPORTUNITIES",
-    location: "Pune, India",
+    location: "Hinjewadi, Pune",
     yearsExperience: "5.6",
     email: "lokareanirudha@gmail.com",
-    linkedin: "https://www.linkedin.com/in/aniruddhalokare/",
+    linkedin: "https://www.linkedin.com/in/aniruddha-lokare/",
     github: "https://github.com/AniruddhaLokare",
     resume: "Aniruddha_Lokare_Resume.pdf"
   },
@@ -16,12 +16,13 @@ window.PORTFOLIO_DATA = {
   heroSkills: ["PLAYWRIGHT + TYPESCRIPT", "SELENIUM + JAVA", "API AUTOMATION", "CI/CD"],
 
   skills: {
-    "Automation Tools": ["Playwright (TS/JS)", "Selenium (Java)", "HP-UFT (VBScript)"],
+    "Automation Tools": ["Playwright (TS/JS)", "Selenium (Java)", "HP-UFT (VBScript)", "Postman"],
     "Frameworks": ["Page Object Model", "BDD", "Cucumber", "Data-Driven Testing"],
     "Languages": ["TypeScript", "JavaScript", "Java", "VBScript", "Shell Scripting", "SQL"],
     "CI/CD & DevOps": ["Jenkins", "Azure DevOps Pipelines", "GitHub Actions", "Git"],
     "Test Management": ["Azure Test Plans", "JIRA", "HP ALM"],
-    "Reporting & Tools": ["Allure Reports", "Control-M", "VS Code", "UNIX Commands"]
+    "Reporting & Tools": ["Allure Reports", "Control-M", "VS Code", "UNIX Commands"],
+    "Methodologies": ["Agile (Scrum)", "SDLC", "STLC"]
   },
 
   stats: [
@@ -35,7 +36,10 @@ window.PORTFOLIO_DATA = {
     "Architected a Playwright + TypeScript POM framework from scratch across 3+ modules, reducing script maintenance by approximately 30%.",
     "Delivered 115+ automated test cases across Shell, Java-Selenium and end-to-end automation.",
     "Built API test scripts using Postman and Playwright API automation to extend coverage beyond the UI.",
-    "Integrated automated suites with Jenkins and Azure DevOps for continuous validation and faster defect detection."
+    "Integrated automated suites with Jenkins and Azure DevOps for continuous validation and faster defect detection.",
+    "Developed 100+ HP-UFT/VBScript test cases in telecom, consistently delivering 3+ automated cases per sprint.",
+    "Configured Allure Reports and Azure Test Plans for real-time test health and sprint quality visibility.",
+    "Leveraged Muse for AI-assisted scripting, improving development speed and code consistency."
   ],
 
   experience: [
@@ -85,7 +89,7 @@ window.PORTFOLIO_DATA = {
     ['CI/CD','Integrate execution with Jenkins, Azure DevOps and GitHub Actions for continuous validation.'],
     ['IMPACT','Reduced script-maintenance effort by approximately 30% across the framework.']
    ],impact:['3+ modules','Playwright + TypeScript','POM','~30% lower maintenance']
-  },,
+  },
   {
    title:'CI/CD Test Pipeline',sub:'Jenkins · Azure DevOps · GitHub Actions',
    intro:'Automated suites wired into delivery pipelines so every build gets fast, visible quality feedback.',
