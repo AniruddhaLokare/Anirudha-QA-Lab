@@ -24,7 +24,7 @@
   const skillGroups = $('#skillGroups');
   const skillAccents = ['automation', 'languages', 'cicd', 'tools'];
   if (skillGroups) skillGroups.innerHTML = Object.entries(d.skills).map(([k, v], i) =>
-    `<article class="card skill-card skill-card--${skillAccents[i] || 'tools'}"><h3>${k}</h3><p>${v.join(' · ')}</p></article>`).join('');
+    `<article class="card skill-card skill-card--${skillAccents[i] || 'tools'}"><h3>${k}</h3><ul class="skill-list">${v.map(x => `<li>${x}</li>`).join('')}</ul></article>`).join('');
 
   const linkedin = $('#linkedin'); if (linkedin) linkedin.href = d.profile.linkedin;
   const github = $('#github');
