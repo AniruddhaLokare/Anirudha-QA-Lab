@@ -4,7 +4,7 @@ export class PortfolioPage {
   constructor(readonly page: Page) {}
   async open() { await this.page.goto('/'); }
   async expectProfile() {
-    await expect(this.page.locator('#name')).toContainText('ANIRUDDHA');
+    await expect(this.page.locator('#name')).toContainText('test automation');
     await expect(this.page.locator('#role')).toContainText('QA');
   }
   async openCase(index: number) {

@@ -1,82 +1,40 @@
-# Aniruddha QA Lab — Editable VS Code / Antigravity Project
+# Aniruddha Lokare — QA Automation Lab
 
-A standalone static portfolio, extracted from the latest editable QA Lab source. No build tools or dependencies are needed to view or deploy it.
+Portfolio of **Aniruddha Lokare**, QA Automation Engineer (5.6 years, Accenture — banking & telecom).
+Playwright + TypeScript frameworks, API automation and CI/CD.
 
-## Open locally
+**Live site:** <!-- TODO: add deployed URL --> _(add Vercel URL here after deploy)_
 
-1. Extract this ZIP and open **the folder** in VS Code or Antigravity IDE.
-2. On Windows, double-click `run_portfolio.bat`; alternatively open `index.html` in your browser.
-3. To preview with an IDE extension, use Live Server (optional). No npm install is required.
+## Highlights
 
-## Project files
+- **Live projects:** [Playwright Automation Lab](https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab) and [API Automation Lab](https://github.com/AniruddhaLokare/Ani-API-Automation-Lab), with live GitHub Actions CI status shown on the page.
+- **Experience & impact:** banking (2023–present) and telecom (2021–22), 115+ automated tests, ~30% lower framework maintenance.
+- **Case studies:** Playwright POM framework and CI/CD test pipeline.
+- **QA crew:** Ani, Astra, Hunter and Pixel — the quality team behind the lab.
+- **Self-tested:** this site has its own Playwright + TypeScript test suite, run in GitHub Actions on every push.
 
-```text
-Aniruddha_QA_Lab_Professional_VSCode_Source/
-├── index.html                  # Semantic HTML structure and sections
-├── content/
-│   └── data.js                 # Your editable personal/project content
-├── assets/
-│   ├── css/
-│   │   └── styles.css          # Complete original styling, same rule order
-│   └── js/
-│       ├── experience.js       # Experience, education and impact cards
-│       ├── case-studies.js     # Interactive case studies
-│       ├── portfolio.js        # Main data-driven page rendering
-│       ├── test-runner.js      # Portfolio test simulation
-│       ├── qa-crew.js          # Ani, Astra, Hunter, Pixel behaviors
-│       ├── transitions.js      # Reveal transitions
-│       ├── mobile-nav.js       # Mobile menu
-│       └── page-meta.js        # Title and page metadata
-├── Aniruddha_Lokare_Resume.pdf
-├── run_portfolio.bat
-├── .vscode/settings.json
-└── README.md
-```
+## Tech
 
-## Edit your portfolio
+Static HTML/CSS/JavaScript (no build step), content driven from `content/data.js`, deployed on Vercel.
+Tests: Playwright (`tests/portfolio.spec.ts`), CI: `.github/workflows/playwright.yml`.
 
-- **Name, role, intro, contact, skills, achievements, experience, projects, case studies:** `content/data.js`.
-- **Website layout, sections and text not driven by data:** `index.html`.
-- **Colors, spacing, animation and mobile styling:** `assets/css/styles.css`.
-- **QA characters and conversations:** `assets/js/qa-crew.js`.
-- **Interactive demo test flow:** `assets/js/test-runner.js`.
-- **Case study interaction:** `assets/js/case-studies.js`.
-- **Resume:** replace `Aniruddha_Lokare_Resume.pdf` (or update `profile.resume` in `content/data.js`).
-
-**Tip:** Make a backup or commit changes to Git before large edits. The `profile.github` value is currently `#`; add your real GitHub URL to show the GitHub link.
-
-## Deploy to Vercel
-
-Upload/import the project folder as a **static site**, with no framework preset, build command or output directory. The root `index.html` is the entry point. `run_portfolio.bat` is Windows-only and not used online.
-
-## Accuracy
-
-The clickable portfolio tests, bug lifecycle and test outputs are *demonstrations/simulations*, not live tests of an actual production backend. Keep this distinction when presenting to recruiters.
-
-## Migration notes
-
-This is a **structural refactor**, not a visual redesign. The original CSS rules were moved in the same order and existing JavaScript execution positions were retained. `content/data.js` is loaded before the scripts that use it, fixing a prior load-order risk. No QA characters or features were intentionally removed.
-
-
-## Real Playwright + TypeScript test suite
-
-The portfolio itself is still a standalone HTML/CSS/JS site. npm is **only** needed to run real browser tests. The interactive website test runner remains a clearly labeled simulation.
-
-In VS Code or Antigravity, open a terminal in this project and run:
+## Run locally
 
 ```bash
 npm install
 npx playwright install chromium
-npm test
-npm run test:report
+npm start        # preview the site
+npm test         # run the Playwright suite
 ```
 
-Additional commands: `npm run test:headed`, `npm run test:ui`, `npm run test:chromium`, `npm run test:mobile`. The test framework starts its own local web server on port 4173. The original `run_portfolio.bat` still works without npm.
+## Edit content
 
-Tests cover profile/data, navigation, case-study interactions, recruiter links, PDF, crew count, simulation trigger, mobile menu, and viewport overflow. Reports/screenshots/traces are generated by Playwright; they are real automated browser checks, separate from the illustrative portfolio simulation.
+Name, stats, skills, experience and case studies live in `content/data.js`.
+Layout is in `index.html`, styling in `assets/css/styles.css`, behaviour in `assets/js/`.
+Replace `Aniruddha_Lokare_Resume.pdf` to update the resume download.
 
-GitHub Actions workflow: `.github/workflows/playwright.yml`.
+## Contact
 
-
-## Guided Auto Tour
-Open the portfolio with `?tour=1` to enable recording-only navigation. See [AUTO_TOUR_GUIDE.md](AUTO_TOUR_GUIDE.md).
+- LinkedIn: https://www.linkedin.com/in/aniruddhalokare/
+- GitHub: https://github.com/AniruddhaLokare
+- Email: lokareanirudha@gmail.com
