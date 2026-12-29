@@ -1,4 +1,5 @@
-// Floating crew: scroll-section glow + hide/show toggle (session only).
+// Floating crew: scroll-section glow, click-to-section navigation,
+// hide/show toggle (session only).
 (() => {
   const dock = document.getElementById('qaCrewDock');
   const lead = document.getElementById('aniLead');
@@ -58,4 +59,27 @@
     applyHidden(hidden);
     try { sessionStorage.setItem(KEY, hidden ? '1' : '0'); } catch { /* ignore */ }
   });
+})();
+
+// Click a floating member -> scroll to their section.
+(() => {
+  const targets = { aniLead: 'about' };
+  const dockTargets = { astra: 'skills', hunter: 'caseStudies', pixel: 'projects' };
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + id);
+  }
+  function wire(el, id) {
+    if (!el) return;
+    el.addEventListener('click', () => go(id));
+    el.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(id); }
+    });
+  }
+  wire(document.getElementById('aniLead'), targets.aniLead);
+  Object.entries(dockTargets).forEach(([cls, id]) =>
+    wire(document.querySelector('#qaCrewDock .crewBot.' + cls), id));
 })();

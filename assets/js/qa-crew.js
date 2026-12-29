@@ -18,7 +18,13 @@
    e.style.willChange='transform';
  });
 
- let hide=0,busy=false,ambient=0;
+ let hide=0,busy=false,ambient=0,hovering=false;
+ const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ [ani,document.getElementById('qaCrewDock')].forEach(el=>{
+   if(!el)return;
+   el.addEventListener('mouseenter',()=>hovering=true);
+   el.addEventListener('mouseleave',()=>hovering=false);
+ });
  window.qaCrewSpeak=(who,msg,ms=3000)=>{busy=true;clearTimeout(ambient);anchorBubble(who,msg,ms);clearTimeout(window.qaCrewResumeTimer);window.qaCrewResumeTimer=setTimeout(()=>{busy=false;schedule()},ms+300)};
  const wait=n=>new Promise(r=>setTimeout(r,n));
 
@@ -51,6 +57,23 @@
    e.style.transform=`translateX(${x}px) translateY(-3px)`;
    setTimeout(()=>e.style.transform='',2300);
  }
+ // Roaming: a member walks off to inspect another spot, reports, returns.
+ async function roam(who,msg){
+   const e=crew[who];if(!e)return;
+   if(reducedMotion){anchorBubble(who,msg,2600);await wait(2700);return}
+   e.classList.add('crew-roaming');
+   if(who==='Ani'){aniMove(10+Math.random()*22)}
+   else{
+     const spots={Astra:'translate(-120px,-30px)',Hunter:'translate(-190px,-14px)',Pixel:'translate(-70px,-42px)'};
+     e.style.transform=spots[who]||'translate(-90px,-24px)';
+   }
+   await wait(950);
+   anchorBubble(who,msg,2800);
+   await wait(2950);
+   if(who==='Ani'){aniMove(2)}else{e.style.transform=''}
+   await wait(950);
+   e.classList.remove('crew-roaming');
+ }
  function think(msg){ani.classList.add('think');anchorBubble('Ani',msg,2300);setTimeout(()=>ani.classList.remove('think'),2500)}
  async function exchange(a,am,b,bm){
    nudge(a,a==='Astra'?10:a==='Pixel'?-10:7);await wait(500);anchorBubble(a,am,2100);await wait(2250);
@@ -58,26 +81,26 @@
  }
  function schedule(){
    clearTimeout(ambient);ambient=setTimeout(async()=>{
-     if(!busy){
+     if(!busy && !hovering && !document.body.classList.contains('crew-hidden')){
        const scenes=[
-        ()=>exchange('Astra','Hunter, UI checks are ready. Please cover the negative paths.','Hunter','Got it. I will reproduce and document anything suspicious.'),
-        ()=>exchange('Pixel','Astra, CI/CD is healthy and the regression slot is ready.','Astra','Perfect. I will hand over after smoke validation.'),
-        async()=>{think('Reviewing coverage and risk before the next execution...');await wait(2500);anchorBubble('Hunter','I am checking the previous failure pattern too.',2200)},
-        ()=>exchange('Hunter','Pixel, the defect is verified. Can you prepare the retest run?','Pixel','Yes. I will trigger regression after the corrected build arrives.'),
-        ()=>exchange('Astra','Hunter, the Booking API CRUD suite is ready for review.','Hunter','I will validate GET, POST, PUT and DELETE responses with Playwright assertions.'),
-        ()=>exchange('Ani','Hunter, how are protected API requests authenticated?','Hunter','AuthClient generates a token before authenticated booking operations.'),
-        ()=>exchange('Hunter','Astra, the API returned an unexpected status code.','Astra','Let us check status and response-body assertions, then capture the failure.'),
-        ()=>exchange('Ani','How do we keep booking test data isolated?','Hunter','We use dynamic booking data and try/finally cleanup after each scenario.'),
-        ()=>exchange('Pixel','GitHub Actions is running the API automation workflow.','Astra','Great! We can review the actual execution logs and Playwright report.'),
-        ()=>exchange('Ani','Hunter, have we covered negative API scenarios?','Hunter','Yes, invalid booking IDs and authentication failures are part of the checks.')
+        ()=>roam('Hunter','Patrolling the checkout flow… POM keeps this maintainable, no spaghetti selectors.'),
+        ()=>roam('Astra','Booking API check: POST, GET, PUT, DELETE — all 10 tests accounted for.'),
+        ()=>exchange('Ani','Pixel, CI status?','Pixel','GitHub Actions green. 7 UI tests × Chromium + Firefox = 14 executions.'),
+        ()=>roam('Pixel','Just watched the pipeline. HTML report attached — evidence, not vibes.'),
+        ()=>exchange('Hunter','A test failed. Panic?','Ani','Never. Trace, video and screenshot are retained on failure. Read the trace.'),
+        ()=>roam('Astra','Negative cases covered: invalid booking ID, bad auth. APIs lie; assertions don\'t.'),
+        ()=>exchange('Pixel','TypeScript caught a typo before runtime again.','Ani','That is why the framework is typed end to end.'),
+        async()=>{think('Reviewing coverage and risk before the next execution...');await wait(2500);anchorBubble('Hunter','Login, sorting, cart, checkout — SauceDemo suite is tight.',2200)},
+        ()=>roam('Ani','Framework from scratch, 3+ modules, ~30% less maintenance. Worth the walk.'),
+        ()=>exchange('Astra','Auth token generated, booking created, cleaned up in finally.','Hunter','Isolated test data. No flaky leftovers on my watch.')
        ];
        await scenes[Math.floor(Math.random()*scenes.length)]();
      }
      schedule();
-   },9500+Math.random()*6500)
+   },11000+Math.random()*7000)
  }
  schedule();
- setTimeout(()=>anchorBubble('Ani',"I'm Ani, the QA Lead. I'll coordinate the existing QA crew while you explore.",3800),900);
+ setTimeout(()=>anchorBubble('Ani',"I'm Ani, Lead QA. We roam this page hunting bugs — click any of us to jump to our section.",3800),900);
 
  // Automation Lab uses the original crew visually; no duplicate crew is created.
  const lab=document.getElementById('labRun');

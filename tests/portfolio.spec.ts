@@ -62,7 +62,7 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(avatars).toHaveCount(4);
   await expect(page.locator('#characters')).toContainText('Ani · Astra · Hunter · Pixel');
   await expect(avatars.nth(0)).toHaveAttribute('href', '#about');
-  await expect(avatars.nth(1)).toHaveAttribute('href', '#projects');
+  await expect(avatars.nth(1)).toHaveAttribute('href', '#skills');
   await expect(avatars.nth(2)).toHaveAttribute('href', '#caseStudies');
   await expect(avatars.nth(3)).toHaveAttribute('href', '#projects');
   await expect(page.locator('#aniLead')).toHaveCount(1);
@@ -75,12 +75,12 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   await expect(page.locator('#characters')).toContainText('👑');
   await expect(page.locator('#characters')).toContainText('LEAD QA');
   await expect(page.locator('#aniLead')).toContainText('LEAD QA');
-  await expect(page.locator('.crew-wave')).toHaveCount(2); // Ani alive: row + lead only
-  // Hunter bug-hunt job
+  await expect(page.locator('.crew-wave')).toHaveCount(0); // waving hand removed
+  await expect(page.locator('.hidden-bug')).toHaveCount(0); // bug-hunt game removed
+  // Clicking floating Hunter navigates to Case Studies (no bug hunt)
   await page.locator('#qaCrewDock .crewBot.hunter').click();
-  await expect(page.locator('.hidden-bug')).toHaveCount(3);
-  await page.locator('.hidden-bug').first().click();
-  await expect(page.locator('.hidden-bug')).toHaveCount(2);
+  await expect(page).toHaveURL(/#caseStudies$/);
+  await expect(page.locator('.hidden-bug')).toHaveCount(0);
 });
 
 test('code-style stack replaces skills marquee', async ({ page }) => {
