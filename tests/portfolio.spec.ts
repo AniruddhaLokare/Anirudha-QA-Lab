@@ -92,9 +92,29 @@ test('mobile navigation opens and closes', async ({ page, isMobile }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('live project run simulation completes', async ({ page }) => {
-  const card = page.locator('#projects .live-project').first();
+test('api lab run simulation completes', async ({ page }) => {
+  const card = page.locator('#projects .live-project').nth(1);
   await card.locator('[data-run-btn]').click();
   await expect(card.locator('[data-run-summary]')).toContainText('all passing', { timeout: 10000 });
-  await expect(card.locator('.run-line.done')).toHaveCount(2);
+  await expect(card.locator('.run-line.done')).toHaveCount(6);
+});
+
+test('playwright lab real run triggers and shows real counts', async ({ page }) => {
+  await page.route('**/api/trigger-playwright', route => route.fulfill({
+    status: 202, contentType: 'application/json',
+    body: JSON.stringify({ success: true }),
+  }));
+  await page.route('**/api/playwright-results', route => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify({
+      available: true, status: 'completed', conclusion: 'success',
+      runNumber: 99, passed: 14, failed: 0, skipped: 0, total: 14,
+      createdAt: new Date().toISOString(), htmlUrl: 'https://github.com/example/run/99',
+    }),
+  }));
+  const card = page.locator('#projects .live-project').first();
+  await card.locator('[data-real-run-btn]').click();
+  await page.locator('#passphraseInput').fill('test-passphrase');
+  await page.locator('#passphraseSubmit').click();
+  await expect(card.locator('[data-real-status]')).toContainText('14/14 passed', { timeout: 10000 });
 });
