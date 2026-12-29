@@ -23,9 +23,13 @@ test('live projects link to both GitHub labs', async ({ page }) => {
   const cards = page.locator('#projects .live-project');
   await expect(cards).toHaveCount(2);
   await expect(cards.nth(0)).toContainText('Playwright Automation Lab');
-  await expect(cards.nth(0).locator('a[href*="Ani-Playwright-Automation-Lab"]')).toHaveCount(1);
+  await expect(cards.nth(0).locator('a[href*="Ani-Playwright-Automation-Lab"]').first()).toBeVisible();
+  await expect(cards.nth(0)).toContainText('7 tests × 2 browsers');
+  await expect(cards.nth(0)).toContainText('login.spec.ts');
   await expect(cards.nth(1)).toContainText('API Automation Lab');
-  await expect(cards.nth(1).locator('a[href*="Ani-API-Automation-Lab"]')).toHaveCount(1);
+  await expect(cards.nth(1).locator('a[href*="Ani-API-Automation-Lab"]').first()).toBeVisible();
+  await expect(cards.nth(1)).toContainText('10 API tests');
+  await expect(page.locator('#projects')).not.toContainText('Allure');
 });
 
 test('case studies switch and reveal workflow details', async ({ page }) => {
@@ -86,4 +90,11 @@ test('mobile navigation opens and closes', async ({ page, isMobile }) => {
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
   await page.locator('#primaryNav a[href="#skills"]').click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+});
+
+test('live project run simulation completes', async ({ page }) => {
+  const card = page.locator('#projects .live-project').first();
+  await card.locator('[data-run-btn]').click();
+  await expect(card.locator('[data-run-summary]')).toContainText('all passing', { timeout: 10000 });
+  await expect(card.locator('.run-line.done')).toHaveCount(2);
 });

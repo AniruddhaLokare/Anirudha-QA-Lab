@@ -92,27 +92,51 @@
 </div></section>
 
 <section class="section reveal" id="projects"><div class="wrap">
-<div class="section-head"><div><div class="kicker">02 / LIVE PROJECTS</div><h2>Real frameworks, running in CI.</h2></div><div class="muted">Open source on GitHub</div></div>
+<div class="section-head"><div><div class="kicker">02 / LIVE PROJECTS</div><h2>Watch them run.</h2></div><div class="muted">Open source on GitHub</div></div>
 <div class="live-projects">
-<article class="card live-project project-cyan">
-<div class="project-head"><span class="project-icon">🎭</span></div>
-<div class="live-badge">● LIVE</div>
-<h3>Playwright Automation Lab</h3>
-<p>End-to-end UI automation framework — Page Object Model, fixtures, parallel execution and HTML reporting, running on GitHub Actions.</p>
-<div class="tags"><span class="tag">Playwright</span><span class="tag">TypeScript</span><span class="tag">POM</span><span class="tag">GitHub Actions</span></div>
+<article class="card live-project project-cyan run-card" data-run-card>
+<div class="run-head"><b>🎭 Playwright Automation Lab</b><span class="live-badge">● LIVE</span></div>
+<p class="run-desc">End-to-end UI automation on SauceDemo — Page Object Model, Chromium + Firefox, HTML reporting, trace &amp; video on failure.</p>
+<div class="run-terminal" aria-live="polite">
+<div class="run-line" data-run-line><span class="run-mark">○</span> login.spec.ts <span class="run-meta">3 tests</span></div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> shopping.spec.ts <span class="run-meta">4 tests</span></div>
+<div class="run-summary" data-run-summary>7 tests × 2 browsers</div>
+<div class="run-progress"><div class="run-bar" data-run-bar></div></div>
+</div>
+<div class="run-actions">
+<button class="btn primary run-btn" type="button" data-run-btn>▶ Run simulation</button>
+<a class="btn run-ghost" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab" target="_blank" rel="noopener noreferrer">GitHub →</a>
+</div>
+<div class="run-evidence">
+<div>📊 <a href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">HTML Report</a> <span class="run-meta">CI artifact</span></div>
+<div>🎥 Trace / Video <span class="run-meta">retained on failure</span></div>
 <div class="ci-status" id="ciPlaywright" aria-live="polite">CI status: checking GitHub…</div>
-<a class="btn primary" href="https://github.com/AniruddhaLokare/Ani-Playwright-Automation-Lab" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
+</div>
 </article>
-<article class="card live-project project-purple">
-<div class="project-head"><span class="project-icon">🔌</span></div>
-<div class="live-badge">● LIVE</div>
-<h3>API Automation Lab</h3>
-<p>REST API test framework — authenticated CRUD, schema and status validation, negative scenarios and reusable API clients.</p>
-<div class="tags"><span class="tag">Playwright API</span><span class="tag">TypeScript</span><span class="tag">REST</span><span class="tag">GitHub Actions</span></div>
+<article class="card live-project project-purple run-card" data-run-card>
+<div class="run-head"><b>🔌 API Automation Lab</b><span class="live-badge">● LIVE</span></div>
+<p class="run-desc">REST API automation on Restful Booker — authenticated CRUD, schema &amp; status validation, negative scenarios, reusable API clients.</p>
+<div class="run-terminal" aria-live="polite">
+<div class="run-line" data-run-line><span class="run-mark">○</span> <span class="m-post">POST</span> /auth</div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> <span class="m-post">POST</span> /booking</div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> <span class="m-get">GET</span> /booking/:id</div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> <span class="m-put">PUT</span> /booking/:id</div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> <span class="m-del">DELETE</span> /booking/:id</div>
+<div class="run-line" data-run-line><span class="run-mark">○</span> negative scenarios <span class="run-meta">3 tests</span></div>
+<div class="run-summary" data-run-summary>10 API tests</div>
+<div class="run-progress"><div class="run-bar" data-run-bar></div></div>
+</div>
+<div class="run-actions">
+<button class="btn primary run-btn" type="button" data-run-btn>▶ Run simulation</button>
+<a class="btn run-ghost" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab" target="_blank" rel="noopener noreferrer">GitHub →</a>
+</div>
+<div class="run-evidence">
+<div>📊 <a href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab/actions" target="_blank" rel="noopener noreferrer">HTML Report</a> <span class="run-meta">CI artifact</span></div>
 <div class="ci-status" id="ciApi" aria-live="polite">CI status: checking GitHub…</div>
-<a class="btn primary" href="https://github.com/AniruddhaLokare/Ani-API-Automation-Lab" target="_blank" rel="noopener noreferrer">VIEW ON GITHUB ↗</a>
+</div>
 </article>
 </div>
+<p class="run-note">Run is an animated preview of the real test suites — CI status above is live from GitHub Actions.</p>
 </div></section>
 
 <section class="professional-story" id="experience">
@@ -171,6 +195,7 @@
 <script src="assets/js/qa-crew.js"></script>
 <script src="assets/js/transitions.js"></script>
 <script src="assets/js/live-ci.js"></script>
+<script src="assets/js/project-run.js"></script>
 <script src="assets/js/mobile-nav.js"></script>
 <script src="assets/js/hero-panel.js"></script>
 <script src="assets/js/page-meta.js"></script>
