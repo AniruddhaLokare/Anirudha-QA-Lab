@@ -95,8 +95,10 @@ test('contact combines status and connect in one centered block', async ({ page 
   await expect(contact.locator('.contactbox')).toHaveCount(0);
   await expect(contact).not.toContainText('STATUS');
   await expect(contact).not.toContainText('CONNECT');
-  await expect(combined.locator('.kicker')).toHaveText('06 / CONTACT');
-  await expect(combined.locator('h2')).toHaveText("Let's build reliable software.");
+  await expect(contact.locator('.section-head .kicker')).toHaveText('06 / CONTACT');
+  await expect(contact.locator('.section-head h2')).toHaveText("Let's build reliable software.");
+  await expect(combined.locator('.kicker')).toHaveCount(0);
+  await expect(combined.locator('h2')).toHaveCount(0);
   await expect(combined.locator('#availability')).toHaveText('OPEN TO QA AUTOMATION OPPORTUNITIES');
   await expect(combined.locator('.contact-copy')).toHaveText(
     'Open to QA Automation / SDET opportunities and interesting engineering problems.');
@@ -122,6 +124,7 @@ test('QA crew compact row guides to sections, dock intact', async ({ page }) => 
   const avatars = page.locator('#characters .crew-avatar');
   await expect(avatars).toHaveCount(4);
   await expect(page.locator('#characters')).toContainText('Ani · Astra · Hunter · Pixel');
+  await expect(page.locator('#characters .section-head h2')).toHaveText('Meet the crew.');
   await expect(avatars.nth(0)).toHaveAttribute('href', '#about');
   await expect(avatars.nth(1)).toHaveAttribute('href', '#skills');
   await expect(avatars.nth(2)).toHaveAttribute('href', '#experience');

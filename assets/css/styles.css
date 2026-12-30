@@ -1153,3 +1153,38 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
 /* ===== v30: Next stop rocket (Ani reverted) ===== */
 .exp-stop--next .exp-stop-icon{border-style:dashed;border-color:rgba(52,211,153,.65);background:rgba(52,211,153,.1)}
 .exp-next-ani,.exp-next-crown{display:none}
+
+
+/* ===== v31: Portfolio polishing — uniform rhythm + heading system ===== */
+/* Remove the old 58px separator that inflated every section gap. */
+#about::after,#experience::after,#skills::after,#projects::after,#framework::after,#automationLab::after,#realTestingLab::after{
+  content:none!important;display:none!important;margin:0!important;
+}
+/* One section rhythm everywhere (numbered sections 01-06). */
+#about,#projects,#characters,#skills,#contact{padding:56px 0!important;scroll-margin-top:112px}
+#experience.professional-story{
+  width:min(1180px,92%);margin:0 auto!important;padding:56px 0!important;scroll-margin-top:112px;
+}
+/* One heading system: kicker 11px, H2 34px, 8px kicker->H2, 24px head->content,
+   all left-aligned on the same 1180px line (.wrap / #experience width). */
+#about .section-head,#projects .section-head,#characters .section-head,
+#skills .section-head,#contact .section-head{margin-bottom:24px;text-align:left}
+#about .kicker,#projects .kicker,#experience .ps-head .kicker,
+#characters .kicker,#skills .kicker,#contact .kicker{
+  font-size:11px;letter-spacing:.18em;margin:0;text-align:left;
+}
+#about h2,#projects h2,#experience .ps-head h2,#characters h2,#skills h2,#contact h2{
+  font-size:34px;line-height:1.15;letter-spacing:-.04em;margin:8px 0 0;text-align:left;
+}
+#experience .ps-head p{margin:8px 0 0}
+#experience .exp-journey{margin-top:24px}
+/* Skills cards align with the heading's left edge instead of a centered 860px grid. */
+#skills .skill-grid{max-width:none;margin:0}
+/* Contact card content stays centered; only its heading moved out, left-aligned. */
+#contact .contact-combined{text-align:center}
+@media(max-width:700px){
+  #about,#projects,#characters,#skills,#contact{padding:40px 0!important;scroll-margin-top:96px}
+  #experience.professional-story{padding:40px 0!important;scroll-margin-top:96px}
+  #about h2,#projects h2,#experience .ps-head h2,#characters h2,#skills h2,#contact h2{font-size:28px}
+  #skills .skill-grid{max-width:none}
+}
