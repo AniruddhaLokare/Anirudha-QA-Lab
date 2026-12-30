@@ -1162,8 +1162,11 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
 }
 /* One section rhythm everywhere (numbered sections 01-06). */
 #about,#projects,#characters,#skills,#contact{padding:56px 0!important;scroll-margin-top:112px}
+/* Experience is a card, so it keeps inner horizontal padding (28px desktop /
+   16px mobile, as in v28); without it the heading/subline sit flush on the
+   card's left edge. Heading style stays in the shared system below. */
 #experience.professional-story{
-  width:min(1180px,92%);margin:0 auto!important;padding:56px 0!important;scroll-margin-top:112px;
+  width:min(1180px,92%);margin:0 auto!important;padding:56px 28px!important;scroll-margin-top:112px;
 }
 /* One heading system: kicker 11px, H2 34px, 8px kicker->H2, 24px head->content,
    all left-aligned on the same 1180px line (.wrap / #experience width). */
@@ -1184,7 +1187,7 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
 #contact .contact-combined{text-align:center}
 @media(max-width:700px){
   #about,#projects,#characters,#skills,#contact{padding:40px 0!important;scroll-margin-top:96px}
-  #experience.professional-story{padding:40px 0!important;scroll-margin-top:96px}
+  #experience.professional-story{padding:40px 16px!important;scroll-margin-top:96px}
   #about h2,#projects h2,#experience .ps-head h2,#characters h2,#skills h2,#contact h2{font-size:28px}
   #skills .skill-grid{max-width:none}
 }
