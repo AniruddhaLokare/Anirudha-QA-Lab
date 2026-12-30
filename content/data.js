@@ -8,7 +8,7 @@ window.PORTFOLIO_DATA = {
     location: "Hinjewadi, Pune",
     yearsExperience: "5.6",
     email: "lokareanirudha@gmail.com",
-    linkedin: "https://www.linkedin.com/in/aniruddha-lokare/",
+    linkedin: "https://www.linkedin.com/in/aniruddhalokare/",
     github: "https://github.com/AniruddhaLokare",
     resume: "Aniruddha_Lokare_Resume.pdf"
   },

@@ -106,7 +106,7 @@ test('contact combines status and connect in one centered block', async ({ page 
   const links = combined.locator('.contactlinks a');
   await expect(links).toHaveCount(4);
   await expect(links).toHaveText(['LinkedIn', 'GitHub', 'Email', 'Resume ↓']);
-  await expect(page.locator('#linkedin')).toHaveAttribute('href', 'https://www.linkedin.com/in/aniruddha-lokare/');
+  await expect(page.locator('#linkedin')).toHaveAttribute('href', 'https://www.linkedin.com/in/aniruddhalokare/');
   await expect(page.locator('#github')).toHaveAttribute('href', 'https://github.com/AniruddhaLokare');
   await expect(page.locator('#email')).toHaveAttribute('href', 'mailto:lokareanirudha@gmail.com');
   await expect(page.locator('#resume')).toHaveAttribute('href', /Aniruddha_Lokare_Resume\.pdf$/);
