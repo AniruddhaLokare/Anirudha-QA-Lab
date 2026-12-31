@@ -313,3 +313,16 @@ test('crew team bond: standup row has no overlaps, celebration and sleep work', 
   await page.mouse.move(200, 200);
   await expect(page.locator('body.crew-sleeping')).toHaveCount(0);
 });
+
+test('scroll animations reveal sections and count stats up', async ({ page }) => {
+  await expect(page.locator('html.scroll-anim')).toHaveCount(1);
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await expect(page.locator('#skills')).toHaveClass(/inview/);
+  await expect(page.locator('.hero-stats b').first()).toHaveText('115+');
+});
+
+test('experience heading sits outside the card like other sections', async ({ page }) => {
+  await expect(page.locator('#experience .ps-head h2')).toHaveText('Experience & Impact');
+  await expect(page.locator('#experience .exp-card .ps-head')).toHaveCount(0);
+  await expect(page.locator('#experience .exp-card #experienceJourney')).toHaveCount(1);
+});
