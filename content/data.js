@@ -76,7 +76,7 @@ window.PORTFOLIO_DATA = {
 
   education: [
     { qualification: "Bachelor of Information Technology", year: "2021", institute: "DKTE Society's Textile & Engineering Institute, Ichalkaranji", result: "CGPA 7.9" },
-    { qualification: "Diploma in Computer Science", year: "2018", institute: "Sharad Institute of Technology Polytechnic, Yadrav", result: "80%" }
+    { qualification: "Diploma in Computer Science", year: "2018", institute: "Sharad Institute of Technology Polytechnic, Yadrav", result: "76.44%" }
   ],
 
 };
