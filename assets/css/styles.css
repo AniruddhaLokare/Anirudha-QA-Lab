@@ -1191,3 +1191,20 @@ body.crew-sleeping #qaCrewDock .crewBot,body.crew-sleeping #aniLead{opacity:.75}
   #about h2,#projects h2,#experience .ps-head h2,#characters h2,#skills h2,#contact h2{font-size:28px}
   #skills .skill-grid{max-width:none}
 }
+
+/* Scroll animations (approved mockup): fade-up + stagger + count-up.
+   Hidden state only under html.scroll-anim (set by JS, never for reduced motion). */
+html.scroll-anim section.reveal:not(.inview),html.scroll-anim section#experience:not(.inview){opacity:0!important;transform:translateY(24px)!important}
+html.scroll-anim section.reveal,html.scroll-anim section#experience{transition:opacity .7s ease,transform .7s ease}
+html.scroll-anim .stagger-item{opacity:0}
+html.scroll-anim .inview .stagger-item{animation:qaFadeUp .7s ease both;animation-delay:var(--d,0s)}
+@keyframes qaFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){html.scroll-anim section.reveal,html.scroll-anim section#experience,html.scroll-anim .stagger-item{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}}
+
+/* Experience heading outside the card, like other sections (01-06). */
+#experience{padding:56px 0!important;scroll-margin-top:112px}
+#experience .ps-head{margin-bottom:24px;text-align:left}
+#experience .ps-head p{max-width:760px;color:#748b9c;font-size:12px;line-height:1.65}
+#experience .exp-card{max-width:none;margin:0;padding:28px}
+#experience .exp-journey{margin-top:0}
+@media(max-width:700px){#experience{padding:40px 0!important;scroll-margin-top:96px}#experience .exp-card{padding:16px}}
