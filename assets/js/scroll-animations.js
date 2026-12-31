@@ -1,7 +1,30 @@
-// Scroll animations: fade-up reveal (once), staggered cards, stats count-up.
-// No-JS / reduced-motion: nothing is hidden and final values stay as authored.
+// Scroll animations: fade-up reveal (once), staggered cards, stats count-up,
+// heading underline grow, and the top scroll progress bar.
+// No-JS / reduced-motion: nothing is hidden, the underline shows in full,
+// final values stay as authored, and the progress bar still tracks scroll
+// (it is an indicator, updated instantly with no transition).
 (() => {
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Scroll progress bar: thin sky bar at the very top, scaleX = scroll %.
+  const bar = document.createElement('div');
+  bar.className = 'scroll-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  const fill = document.createElement('span');
+  bar.appendChild(fill);
+  document.body.appendChild(bar);
+  let ticking = false;
+  const updateBar = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    fill.style.transform = `scaleX(${p})`;
+  };
+  const queueBar = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBar); } };
+  window.addEventListener('scroll', queueBar, { passive: true });
+  window.addEventListener('resize', queueBar);
+  updateBar();
+
   if (reduced || !('IntersectionObserver' in window)) return;
   document.documentElement.classList.add('scroll-anim');
 

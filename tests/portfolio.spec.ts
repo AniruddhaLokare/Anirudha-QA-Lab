@@ -326,3 +326,20 @@ test('experience heading sits outside the card like other sections', async ({ pa
   await expect(page.locator('#experience .exp-card .ps-head')).toHaveCount(0);
   await expect(page.locator('#experience .exp-card #experienceJourney')).toHaveCount(1);
 });
+
+test('heading underline grows in and scroll progress bar tracks scroll', async ({ page }) => {
+  await expect(page.locator('.scroll-progress')).toHaveCount(1);
+  const scaleX = () => page.locator('.scroll-progress span').evaluate(el => {
+    const m = getComputedStyle(el).transform.match(/matrix\(([^,]+)/);
+    return m ? parseFloat(m[1]) : 0;
+  });
+  expect(await scaleX()).toBeLessThan(0.05);
+  await page.locator('#skills').scrollIntoViewIfNeeded();
+  await expect(page.locator('#skills')).toHaveClass(/inview/);
+  // Underline (::after) reaches full width after the grow transition.
+  await expect.poll(() => page.locator('#skills h2').evaluate(el => {
+    const m = getComputedStyle(el, '::after').transform.match(/matrix\(([^,]+)/);
+    return m ? parseFloat(m[1]) : 1;
+  }), { timeout: 3000 }).toBeGreaterThan(0.95);
+  expect(await scaleX()).toBeGreaterThan(0.3);
+});
