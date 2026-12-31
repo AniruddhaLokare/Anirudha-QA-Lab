@@ -1208,3 +1208,29 @@ html.scroll-anim .inview .stagger-item{animation:qaFadeUp .7s ease both;animatio
 #experience .exp-card{max-width:none;margin:0;padding:28px}
 #experience .exp-journey{margin-top:0}
 @media(max-width:700px){#experience{padding:40px 0!important;scroll-margin-top:96px}#experience .exp-card{padding:16px}}
+
+/* ===== v32: Heading underline + scroll progress bar (approved mockups) ===== */
+/* Thin sky progress bar pinned to the very top; width driven by JS scaleX. */
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:10001;pointer-events:none;background:transparent}
+.scroll-progress span{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);transform:scaleX(0);transform-origin:0 50%}
+/* Gradient underline under each numbered section H2 (01-06).
+   Default (no-JS / reduced-motion): full line, no animation.
+   With scroll animations on, it grows left-to-right when the section
+   first scrolls into view (.inview, added once by scroll-animations.js). */
+#about h2::after,#projects h2::after,#experience .ps-head h2::after,
+#characters h2::after,#skills h2::after,#contact h2::after{
+  content:"";display:block;width:180px;max-width:60%;height:3px;margin-top:12px;
+  border-radius:99px;background:linear-gradient(90deg,#38bdf8,#22c55e);
+  transform-origin:0 50%;
+}
+html.scroll-anim #about:not(.inview) h2::after,html.scroll-anim #projects:not(.inview) h2::after,
+html.scroll-anim #experience:not(.inview) .ps-head h2::after,html.scroll-anim #characters:not(.inview) h2::after,
+html.scroll-anim #skills:not(.inview) h2::after,html.scroll-anim #contact:not(.inview) h2::after{transform:scaleX(0)}
+html.scroll-anim #about h2::after,html.scroll-anim #projects h2::after,
+html.scroll-anim #experience .ps-head h2::after,html.scroll-anim #characters h2::after,
+html.scroll-anim #skills h2::after,html.scroll-anim #contact h2::after{transition:transform 1s ease .25s}
+@media(prefers-reduced-motion:reduce){
+  .scroll-progress span{transition:none!important}
+  #about h2::after,#projects h2::after,#experience .ps-head h2::after,
+  #characters h2::after,#skills h2::after,#contact h2::after{transform:none!important;transition:none!important}
+}
