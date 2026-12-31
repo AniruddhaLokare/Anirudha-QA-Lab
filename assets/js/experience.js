@@ -1,4 +1,4 @@
-// Experience journey: Telecom -> Enterprise -> Next. Detail card shows top
+// Experience journey: Telecom -> Banking/Enterprise -> Next. Detail card shows top
 // points first; "Show more" reveals every remaining highlight and the
 // related impact achievements, so no existing data is lost.
 window.addEventListener('DOMContentLoaded', () => {
@@ -18,8 +18,8 @@ window.addEventListener('DOMContentLoaded', () => {
       achievementIndexes: [4]
     },
     {
-      key: 'enterprise', icon: '🏢', label: 'Enterprise', meta: '2023 · Playwright', years: '3+ yrs',
-      accent: 'enterprise', entry: byDomain('enterprise'), domainLabel: 'Enterprise',
+      key: 'enterprise', icon: '🏢', label: 'Banking/Enterprise', meta: '2023 · Playwright', years: '3+ yrs',
+      accent: 'enterprise', entry: byDomain('enterprise'), domainLabel: 'Banking/Enterprise',
       impact: ['115+ test cases', '~30% less maintenance', '3+ modules'],
       achievementIndexes: [0, 1, 2, 3, 5, 6]
     }
